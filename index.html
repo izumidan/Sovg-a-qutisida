@@ -273,6 +273,42 @@
   @keyframes rollin{from{transform:translateX(-120%)}to{transform:none}}
   .left-pill{align-self:center;background:var(--white);border-radius:18px;padding:10px 22px;margin-top:14px;font-size:16px;color:var(--ink)}
   .left-pill b{font-size:30px;font-weight:700;color:#2F4A6B;margin-right:6px}
+  /* ================= TORT ================= */
+  .cake-card{background:#FFFDF6;border-radius:28px;padding:10px 6px 4px;margin-bottom:12px;touch-action:none}
+  .ctabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .ctab{background:var(--white);border-radius:999px;padding:9px 16px;font-size:15.5px;font-weight:500;color:var(--ink)}
+  .ctab.sel{background:var(--accent);color:#fff}
+  .shape-row{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+  .shp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:14px;outline:2.5px solid transparent}
+  .shp svg{width:40px;height:40px;background:var(--chip);border-radius:12px;padding:4px}
+  .shp span{font-size:10.5px;color:var(--muted);line-height:1.1;text-align:center}
+  .shp.sel{outline-color:var(--accent)}
+  .cream-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 2px}
+  .crm{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .crm i{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.06);outline:2.5px solid transparent;outline-offset:3px}
+  .crm.sel i{outline-color:var(--accent)}
+  .crm span{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.1}
+  .decor-pal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 2px}
+  .dpal{display:flex;flex-direction:column;align-items:center;gap:3px;touch-action:none}
+  .dpal svg{width:40px;height:40px;background:var(--chip);border-radius:12px;padding:5px}
+  .dpal span{font-size:10px;color:var(--muted);text-align:center;line-height:1.1}
+  .hint{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.45}
+  .foil-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .foil{background:var(--chip);border-radius:16px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13.5px;color:var(--muted);outline:2.5px solid transparent;outline-offset:1px}
+  .foil span{font-size:26px;font-weight:700;line-height:1.1}
+  .foil.sel{outline-color:var(--accent);color:var(--ink)}
+  .num-in{width:72px;border:1.5px solid #E6DCC8;border-radius:14px;padding:10px;font-size:20px;font-weight:600;text-align:center;color:var(--ink);background:#fff;outline:none}
+  .tgl{display:flex;align-items:center;gap:10px;flex:0 0 auto !important}
+  .tgl span{display:flex;flex-direction:column;text-align:right;font-size:14.5px;color:var(--ink)}
+  .tgl span b{font-weight:500} .tgl small{font-size:12px;color:var(--muted)}
+  .tgl input{display:none}
+  .tgl i{width:52px;height:30px;border-radius:15px;background:#D8CFBD;position:relative;transition:background .2s}
+  .tgl i:after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+  .tgl input:checked + i{background:var(--accent)}
+  .tgl input:checked + i:after{left:25px}
+  .wish-card{background:#fff;border-radius:18px;padding:14px 16px 10px;transform:rotate(-1deg);box-shadow:var(--shadow)}
+  .wish-card textarea{width:100%;border:none;outline:none;resize:none;height:84px;font-family:'Patrick Hand','Fredoka',cursive;font-size:21px;line-height:1.35;color:#2F3346;background:transparent}
+  .wish-card .wsign{text-align:right;font-family:'Patrick Hand',cursive;font-size:19px;color:#3A5A7A}
 </style>
 </head>
 <body>
@@ -487,6 +523,23 @@
       <div class="left-pill" id="onwayLeft"></div>
     </div>
     <div class="bottom-btn"><button class="btn" id="homeBtn">Bosh sahifaga</button></div>
+  </section>
+
+
+  <!-- ============ 10–12 TORT BEZATISH ============ -->
+  <section class="screen" id="scr-cake">
+    <div class="head">
+      <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><h1>Tort bezatish</h1><p id="cTo"></p></div>
+    </div>
+    <span class="mode-pill" data-pill></span>
+    <div class="cake-card" id="cakeBox"></div>
+    <div class="ctabs" id="cakeTabs">
+      <button class="ctab" data-t="shape">Shakl</button><button class="ctab" data-t="tiers">Qavat</button><button class="ctab" data-t="cream">Krem</button>
+      <button class="ctab" data-t="decor">Bezak</button><button class="ctab" data-t="top">Ustiga</button><button class="ctab" data-t="balloon">Shar</button>
+    </div>
+    <div class="panel" id="cakePanel"></div>
+    <div class="bottom-btn"><button class="btn" id="cDone">Tayyor</button></div>
   </section>
 
   <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
@@ -1266,6 +1319,7 @@ function renderGiftGrid(){
     b.innerHTML=`<span class="chk">✓</span>${t.svg}<span style="color:${t.ink}">${t.name}</span>`;
     b.onclick=()=>{ sClick();
       if(t.id==='letter'){ openLetter(); return; }
+      if(t.id==='cake'){ loadFonts(); openCake(); return; }
       toast(`"${t.name}" 3-qadamning keyingi qismida qo'shiladi`); };
     grid.appendChild(b); });
   const has=Object.keys(state.draft.items).length;
@@ -1435,6 +1489,179 @@ document.getElementById('homeBtn').onclick=()=>{ sClick(); state.friend=null;
   // "Bosh sahifaga": do'st sahifasiga qaytib, yuborilgan sovg'ani ko'rsatadi
   while(navStack.length && navStack[navStack.length-1]!=='friend') navStack.pop();
   renderFriend(); renderFriends(); if(navStack.length){ navStack.pop(); show('friend',false); } else show('friends',false); };
+
+
+/* =========================================================
+   TORT BEZATISH
+   ========================================================= */
+const CREAMS = [
+  {n:'Oppoq qaymoq',h:'#FFF8EE'},{n:'Atirgul',h:'#F4C6CF'},{n:'Qulupnay',h:'#F3A9B5'},{n:'Shaftoli',h:'#F7CDB0'},
+  {n:'Vanil',h:'#F6E7C1'},{n:'Limon',h:'#F6E58D'},{n:'Pista',h:'#D6E4B5'},{n:'Yalpiz',h:'#C8E6D3'},
+  {n:'Osmon',h:'#C9E0F2'},{n:'Lavanda',h:'#DCCBEA'},{n:'Shokolad',h:'#8B5E3C'},{n:'Sutli qahva',h:'#C8A27E'}
+];
+const SHAPES = [{id:'round',n:'Dumaloq'},{id:'square',n:'Kvadrat'},{id:'rect',n:"To'g'ri to'rtb."},{id:'oval',n:'Oval'},{id:'tri',n:'Uchburchak'},{id:'star',n:'Yulduz'}];
+const FOILS = {oltin:{n:'Oltin',c:'#E3B65A',d:'#B8892E',l:'#F5DA8A'}, kumush:{n:'Kumush',c:'#C9CDD6',d:'#8E94A3',l:'#EEF0F4'}, atirgul:{n:'Atirgul',c:'#EBA6B5',d:'#C27585',l:'#F7D3DB'}};
+const PASTEL_B = ['#F4C6CF','#C9E0F2','#DCCBEA','#C8E6D3','#F7CDB0','#F6E7C1'];
+
+// Bezaklar (14 ta) — markazi 0,0 da, ~18px
+const DECOR = {
+  qulupnay:{n:'Qulupnay',s:`<path d="M0 9 C-9 2 -8 -6 0 -5 C8 -6 9 2 0 9Z" fill="#E0505F"/><path d="M-5 -5 L0 -9 L5 -5 L0 -3Z" fill="#6E9B56"/><g fill="#FCE3A6"><circle cx="-3" cy="-1" r=".9"/><circle cx="2.5" cy="0" r=".9"/><circle cx="-.5" cy="3.5" r=".9"/></g>`},
+  gilos:{n:'Gilos',s:`<path d="M0 -2 Q2 -10 8 -12" stroke="#6E8B3E" stroke-width="1.6" fill="none"/><circle cx="0" cy="3" r="6" fill="#C8243C"/><circle cx="-2" cy="1" r="1.6" fill="#fff" opacity=".5"/>`},
+  apelsin:{n:'Apelsin',s:`<path d="M-9 3 A9 9 0 0 1 9 3Z" fill="#F2A84B"/><path d="M-7 3 A7 7 0 0 1 7 3Z" fill="#F8C77A"/><path d="M0 3 L0 -4 M0 3 L-5 -1 M0 3 L5 -1" stroke="#F2A84B" stroke-width="1"/>`},
+  kivi:{n:'Kivi',s:`<circle r="8" fill="#8A6A3A"/><circle r="7" fill="#8DBE4A"/><circle r="3" fill="#E9F2C9"/><g fill="#2F2B2B">${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${4.8*Math.cos(i*.785)}" cy="${4.8*Math.sin(i*.785)}" r=".7"/>`).join('')}</g>`},
+  kokmeva:{n:"Ko'k meva",s:`<circle cx="-4" cy="2" r="4" fill="#4A5BA8"/><circle cx="4" cy="2" r="4" fill="#3E4E98"/><circle cx="0" cy="-4" r="4" fill="#5566B5"/><circle cx="0" cy="-5" r="1" fill="#2A3570"/>`},
+  malina:{n:'Malina',s:`<g fill="#E0506A">${[[-3,-3],[3,-3],[0,-6],[-4,2],[4,2],[0,0],[0,5]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2"/>`).join('')}</g>`},
+  banan:{n:'Banan',s:`<path d="M-9 0 Q0 -10 9 0 Q0 -5 -9 0Z" fill="#F4DB6E"/><path d="M-9 0 Q0 -10 9 0" stroke="#D9B84A" stroke-width="1" fill="none"/>`},
+  uzum:{n:'Uzum',s:`<g fill="#9A6BB8">${[[-4,-3],[4,-3],[0,-6],[-2,2],[2,2],[0,6]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.6"/>`).join('')}</g><path d="M0 -9 V-12" stroke="#6E8B3E" stroke-width="1.6"/>`},
+  anor:{n:'Anor',s:`<g fill="#C8243C"><circle cx="-4" cy="1" r="3"/><circle cx="3" cy="-2" r="3"/><circle cx="2" cy="5" r="2.6"/></g><g fill="#fff" opacity=".5"><circle cx="-5" cy="0" r=".8"/><circle cx="2" cy="-3" r=".8"/></g>`},
+  bantik:{n:'Bantik',s:`<path d="M0 0 L-10 -6 L-10 6Z M0 0 L10 -6 L10 6Z" fill="#E8899B"/><path d="M-2 1 L-6 10 M2 1 L6 10" stroke="#E8899B" stroke-width="2.4"/><circle r="3" fill="#C9677A"/>`},
+  kremgul:{n:'Krem gul',s:`<circle r="8" fill="#F7C9D3"/><path d="M0 -5 A5 5 0 1 1 -4 3 A3 3 0 1 0 2 -1" stroke="#E79AAC" stroke-width="1.6" fill="none"/>`},
+  shokolad:{n:'Shokolad',s:`<rect x="-9" y="-6" width="9" height="7" rx="1" fill="#6B4226" transform="rotate(-12)"/><rect x="1" y="-3" width="8" height="7" rx="1" fill="#8B5E3C" transform="rotate(14)"/>`},
+  sepkilar:{n:'Sepkilar',s:`${[[-7,-3,30,'#F3A9B5'],[0,-6,-20,'#9CC3E6'],[6,-1,60,'#F6E58D'],[-3,4,-50,'#91AF72'],[5,6,10,'#DCCBEA']].map(p=>`<rect x="${p[0]-3}" y="${p[1]-1}" width="6" height="2" rx="1" fill="${p[3]}" transform="rotate(${p[2]} ${p[0]} ${p[1]})"/>`).join('')}`},
+  makaron:{n:'Makaron',s:`<ellipse cx="0" cy="-4" rx="9" ry="4" fill="#BFDDF0"/><rect x="-8" y="-2" width="16" height="3" rx="1.5" fill="#FFF6EC"/><ellipse cx="0" cy="4" rx="9" ry="4" fill="#A9CFEA"/>`}
+};
+
+function shapePts(shape,w,cx,cy){
+  const f=.36; let pts=[];
+  const poly=(arr)=>arr.map(([x,y])=>[cx+x*w,cy+y*w*f]);
+  if(shape==='round'||shape==='oval'){ const sx=shape==='oval'?.58:.5, sy=shape==='oval'?.4:.5;
+    for(let i=0;i<48;i++){ const a=i/48*Math.PI*2; pts.push([Math.cos(a)*sx,Math.sin(a)*sy]); } pts=poly(pts); }
+  else if(shape==='square') pts=poly([[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]);
+  else if(shape==='rect') pts=poly([[-.62,-.36],[.62,-.36],[.62,.36],[-.62,.36]]);
+  else if(shape==='tri') pts=poly([[0,-.58],[.6,.46],[-.6,.46]]);
+  else { for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?.27:.58; pts.push([Math.cos(a)*r,Math.sin(a)*r]); } pts=poly(pts); }
+  return pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+}
+const TIER_W=[[200],[200,148],[204,156,110]], TIER_H=[[70],[62,54],[56,48,42]];
+function cakeLayout(c){ const n=c.tiers, W=TIER_W[n-1].map(w=>c.shape==='rect'||c.shape==='oval'?w*.9:w), H=TIER_H[n-1]; let yb=262; const L=[];
+  for(let i=0;i<n;i++){ const top=yb-H[i]; L.push({w:W[i],h:H[i],yb,top}); yb=top+2; } return L; }
+
+function foilShape(kind,cx,cy,F,text){
+  const g=`<defs><linearGradient id="fg${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F.l}"/><stop offset=".55" stop-color="${F.c}"/><stop offset="1" stop-color="${F.d}"/></linearGradient></defs>`, fill=`url(#fg${kind})`;
+  if(kind==='num') return g+`<text x="${cx}" y="${cy}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${text.length>2?52:66}" fill="${fill}" stroke="${F.d}" stroke-width="3" paint-order="stroke">${esc(text)}</text>`;
+  if(kind==='moon') return g+`<path d="M${cx+10} ${cy-46} A40 40 0 1 0 ${cx+38} ${cy+18} A31 31 0 1 1 ${cx+10} ${cy-46}Z" fill="${fill}" stroke="${F.d}" stroke-width="2.5"/>`;
+  if(kind==='sheep') return g+`<g stroke="${F.d}" stroke-width="2.5" fill="${fill}">${[[-14,-10,16],[2,-16,16],[16,-8,15],[8,6,16],[-10,6,15]].map(c=>`<circle cx="${cx+c[0]}" cy="${cy+c[1]}" r="${c[2]}"/>`).join('')}<ellipse cx="${cx-32}" cy="${cy-6}" rx="12" ry="14"/></g>`;
+  if(kind==='cap') return g+`<g stroke="${F.d}" stroke-width="2.5" fill="${fill}"><path d="M${cx-24} ${cy-4} V${cy+14} Q${cx} ${cy+28} ${cx+24} ${cy+14} V${cy-4}Z"/><path d="M${cx} ${cy-30} L${cx+46} ${cy-10} L${cx} ${cy+10} L${cx-46} ${cy-10}Z"/></g>`;
+  if(kind==='flower') return g+`<g stroke="${F.d}" stroke-width="2.5" fill="${fill}">${[0,1,2,3,4].map(k=>{const a=k/5*Math.PI*2-Math.PI/2;return `<circle cx="${cx+20*Math.cos(a)}" cy="${cy+20*Math.sin(a)}" r="16"/>`}).join('')}<circle cx="${cx}" cy="${cy}" r="12"/></g>`;
+  // oqqush
+  const neck=`M${cx+16} ${cy+2} Q${cx+4} ${cy-24} ${cx+14} ${cy-40} Q${cx+22} ${cy-52} ${cx+30} ${cy-42}`;
+  return g+`<g><path d="${neck}" fill="none" stroke="${F.d}" stroke-width="13" stroke-linecap="round"/><path d="${neck}" fill="none" stroke="${F.c}" stroke-width="8" stroke-linecap="round"/>
+    <path d="M${cx-36} ${cy+10} Q${cx-40} ${cy-14} ${cx-8} ${cy-8} L${cx+20} ${cy-2} Q${cx+30} ${cy+14} ${cx+12} ${cy+22} Q${cx-18} ${cy+28} ${cx-36} ${cy+10}Z" fill="${fill}" stroke="${F.d}" stroke-width="2.5"/>
+    <path d="M${cx-22} ${cy+4} Q${cx-8} ${cy-4} ${cx+6} ${cy+6}" stroke="${F.l}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="${cx+30}" cy="${cy-42}" r="7" fill="${fill}" stroke="${F.d}" stroke-width="2.5"/><path d="M${cx+36} ${cy-44} l9 3 -9 3z" fill="#E1A473"/><circle cx="${cx+31}" cy="${cy-44}" r="1.5" fill="#3B2E2C"/></g>`;
+}
+const DAY_FOIL={ramazon:'moon',qurbon:'sheep',graduation:'cap',random:'flower',wedding:'swan'};
+
+function cakeSVG(c,opts={}){
+  const L=cakeLayout(c); let s='';
+  // mayda pastel sharlar (orqada)
+  if(c.balloon.extra){ const P=[[70,70,24],[118,46,26],[168,40,25],[212,58,24],[44,120,22],[256,108,22],[92,112,20],[232,150,20],[60,175,19]];
+    P.forEach((p,i)=>{ const col=PASTEL_B[i%PASTEL_B.length]; s+=`<path d="M${p[0]} ${p[1]+p[2]*1.12} Q${p[0]+6} ${p[1]+70} ${150+(p[0]-150)*.35} 210" stroke="#CFC6B8" stroke-width="1.2" fill="none"/><g class="${opts.anim?'floaty':''}" style="animation-delay:${i*.25}s">${balloon(p[0],p[1],p[2],col)}</g>`; }); }
+  s+=`<ellipse cx="170" cy="${L[0].yb+6}" rx="${L[0].w*.68}" ry="${L[0].w*.13}" fill="#E8DCC6"/><ellipse cx="170" cy="${L[0].yb+3}" rx="${L[0].w*.64}" ry="${L[0].w*.12}" fill="#F7F0E2"/>`;
+  L.forEach((t,i)=>{ const col=c.cream[i]||c.cream[0], side=shade(col,isDark(col)?.85:.9), rim=shade(col,.96);
+    for(let k=0;k<=t.h;k+=2) s+=`<polygon points="${shapePts(c.shape,t.w,170,t.yb-k)}" fill="${k<t.h*.15?shade(col,isDark(col)?.78:.84):side}"/>`;
+    s+=`<polygon points="${shapePts(c.shape,t.w,170,t.top+5)}" fill="${rim}"/><polygon points="${shapePts(c.shape,t.w,170,t.top)}" fill="${col}"/>`;
+    // krem tomchilari
+    if(c.shape==='round'||c.shape==='oval'){ const n=7; for(let k=0;k<n;k++){ const x=170-t.w*.42+k*(t.w*.84/(n-1)); s+=`<ellipse cx="${x}" cy="${t.top+t.w*.18*(1-Math.pow((x-170)/(t.w*.5),2))*.5+7}" rx="${t.w*.05}" ry="5" fill="${col}"/>`; } }
+  });
+  // ustiga yozuv (sham tayoqchalarda)
+  const T=L[L.length-1], txt=c.top.text||'';
+  if(txt){ const fs=txt.length>6?18:txt.length>3?22:30, y=T.top-22;
+    s+=`<g class="${opts.anim!==false?'twinkle':''}"><path d="M${170-txt.length*fs*.16} ${y+4} V${T.top+2} M${170+txt.length*fs*.16} ${y+4} V${T.top+2}" stroke="#C9A45A" stroke-width="2"/>
+      <text x="170" y="${y}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${fs}" fill="#E3B65A" stroke="#B8892E" stroke-width="1.6" paint-order="stroke">${esc(txt)}</text>
+      <path d="M${170+txt.length*fs*.3+6} ${y-fs*.8} l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#F5DA8A"/></g>`; }
+  // bezaklar
+  c.decor.forEach((d,i)=>{ const D0=DECOR[d.k]; if(D0) s+=`<g class="dec-item" data-i="${i}" transform="translate(${d.x} ${d.y}) scale(1.15)">${D0.s}<rect x="-12" y="-12" width="24" height="24" fill="transparent"/></g>`; });
+  // asosiy shar
+  if(c.balloon.color && !(state.day==='birthday' && !c.balloon.num)){ const F=FOILS[c.balloon.color], kind=state.day==='birthday'?'num':DAY_FOIL[state.day];
+    const bx=274, by=state.day==='birthday'?96:88;
+    s+=`<path d="M${bx} ${by+(kind==='num'?8:30)} Q${bx-8} ${by+90} ${bx-24} 250" stroke="#9AA8B6" stroke-width="1.6" fill="none"/><g class="${opts.anim?'floaty':''}">${foilShape(kind,bx,by,F,c.balloon.num||'?')}</g>`; }
+  return `<svg viewBox="0 0 340 300" id="${opts.id||''}" style="width:100%;display:block;touch-action:none;overflow:visible">${s}</svg>`;
+}
+
+function openCake(){
+  const f=curFriend(), ex=state.draft.items.cake;
+  const defTop = isHayit()?'Hayitlik':f.name;
+  state.cake = ex ? JSON.parse(JSON.stringify(ex)) : { shape:'round', tiers:2, cream:['#F4C6CF','#F4C6CF','#F4C6CF'], decor:[], top:{mode:'name',text:defTop}, balloon:{color:'oltin',num:'',extra:true}, wish:'' };
+  state.cakeTab='shape'; state.creamTier='all';
+  document.getElementById('cTo').textContent=`${f.name}ga`;
+  renderCake(); renderCakePanel(); show('cake');
+}
+function renderCake(){ document.getElementById('cakeBox').innerHTML=cakeSVG(state.cake,{id:'cakeSvg'}); }
+function chips(arr,cur,attr){ return arr.map(([v,l])=>`<button class="chip${String(cur)===String(v)?' sel':''}" data-${attr}="${v}">${l}</button>`).join(''); }
+function renderCakePanel(){
+  const c=state.cake, P=document.getElementById('cakePanel'), tab=state.cakeTab;
+  document.querySelectorAll('#cakeTabs .ctab').forEach(b=>b.classList.toggle('sel',b.dataset.t===tab));
+  let h='';
+  if(tab==='shape'){ h=`<h4>Shakli</h4><div class="shape-row">${SHAPES.map(sh=>`<button class="shp${c.shape===sh.id?' sel':''}" data-s="${sh.id}"><svg viewBox="0 0 40 40">${shapeIcon(sh.id)}</svg><span>${sh.n}</span></button>`).join('')}</div>`; }
+  if(tab==='tiers'){ h=`<h4>Qavati</h4><div class="chips" style="grid-template-columns:repeat(3,1fr)">${chips([[1,'1 qavat'],[2,'2 qavat'],[3,'3 qavat']],c.tiers,'tr')}</div>`; }
+  if(tab==='cream'){ const opts=[['all','Hammasi']].concat(Array.from({length:c.tiers},(_,i)=>[i,i===0?'1-qavat (pastki)':`${i+1}-qavat`]));
+    const curCol = state.creamTier==='all'?c.cream[0]:c.cream[state.creamTier];
+    h=`<h4>Qaysi qavat?</h4><div class="chips" style="grid-template-columns:repeat(${Math.min(opts.length,4)},1fr);margin-bottom:14px">${chips(opts,state.creamTier,'ct')}</div>
+       <h4>Krem rangi <small>· har qavat alohida</small></h4><div class="cream-grid">${CREAMS.map(k=>`<button class="crm${curCol===k.h?' sel':''}" data-c="${k.h}"><i style="background:${k.h}"></i><span>${k.n}</span></button>`).join('')}</div>`; }
+  if(tab==='decor'){ h=`<h4>Bezaklar <small>· tortga sudrab qo'ying</small></h4><div class="decor-pal">${Object.entries(DECOR).map(([k,d])=>`<button class="dpal" data-k="${k}"><svg viewBox="-14 -14 28 28">${d.s}</svg><span>${d.n}</span></button>`).join('')}</div>
+       <p class="hint">Bossangiz tortga tushadi, keyin barmog'ingiz bilan suring. Olib tashlash uchun bezakni tortdan tashqariga suring.${c.decor.length?` <button class="link-btn red" id="decClear">Hammasini olib tashlash</button>`:''}</p>`; }
+  if(tab==='top'){ if(isHayit()) h=`<h4>Tort ustiga</h4><p class="hint" style="margin-top:0">Hayitda tort ustiga oltin rangli <b>"Hayitlik"</b> yozuvi qo'yiladi ✨</p>`;
+    else if(state.day==='birthday') h=`<h4>Tort ustiga <small>· oltin rangda, tayoqchada</small></h4><div class="chips" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px">${chips([['name','Ism'],['num','Raqam']],c.top.mode,'tm')}</div>
+       <div class="field" style="margin:0"><input id="topTxt" ${c.top.mode==='num'?'inputmode="numeric" maxlength="3" placeholder="22"':'maxlength="12" placeholder="Ism"'} value="${esc(c.top.text)}"></div>`;
+    else h=`<h4>Tort ustiga <small>· ism, oltin rangda</small></h4><div class="field" style="margin:0"><input id="topTxt" maxlength="12" placeholder="Ism" value="${esc(c.top.text)}"></div>`; }
+  if(tab==='balloon'){ const lbl={birthday:'raqam',ramazon:'hilol oy',qurbon:"qo'y",graduation:'qalpoqcha',random:'gul',wedding:'oq oqqush'}[state.day];
+    h=`<h4>Tort yoniga shar <small>· ixtiyoriy, ${lbl} shaklida</small></h4><div class="foil-row">${Object.entries(FOILS).map(([k,F])=>`<button class="foil${c.balloon.color===k?' sel':''}" data-f="${k}"><span style="color:${F.c};-webkit-text-stroke:1.5px ${F.d}">${state.day==='birthday'?(c.balloon.num||'22'):'★'}</span>${F.n}</button>`).join('')}<button class="foil${!c.balloon.color?' sel':''}" data-f=""><span style="color:#B9AE9C">✕</span>Sharsiz</button></div>
+       <div class="row" style="align-items:center;margin-top:12px">${state.day==='birthday'?`<div style="display:flex;align-items:center;gap:8px;flex:1"><span style="color:var(--muted)">Raqam:</span><input id="balNum" inputmode="numeric" maxlength="3" value="${esc(c.balloon.num)}" placeholder="22" class="num-in"></div>`:'<div></div>'}
+       <label class="tgl"><span><b>Shar qo'shish</b><small>mayda sharlar bilan</small></span><input type="checkbox" id="balExtra" ${c.balloon.extra?'checked':''}><i></i></label></div>`; }
+  P.innerHTML=h;
+  P.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ sClick(); c.shape=b.dataset.s; renderCake(); renderCakePanel(); });
+  P.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{ sClick(); c.tiers=+b.dataset.tr; if(state.creamTier!=='all'&&state.creamTier>=c.tiers) state.creamTier='all'; renderCake(); renderCakePanel(); });
+  P.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{ sClick(); state.creamTier=b.dataset.ct==='all'?'all':+b.dataset.ct; renderCakePanel(); });
+  P.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ sClick(); if(state.creamTier==='all') c.cream=[b.dataset.c,b.dataset.c,b.dataset.c]; else c.cream[state.creamTier]=b.dataset.c; renderCake(); renderCakePanel(); });
+  P.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{ sClick(); c.top.mode=b.dataset.tm; c.top.text=c.top.mode==='num'?(c.balloon.num||''):curFriend().name; renderCake(); renderCakePanel(); });
+  const tt=document.getElementById('topTxt'); if(tt) tt.oninput=e=>{ let v=e.target.value; if(c.top.mode==='num'&&state.day==='birthday') v=v.replace(/\D/g,''); e.target.value=v; c.top.text=v; renderCake(); };
+  P.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ sClick(); c.balloon.color=b.dataset.f||null; renderCake(); renderCakePanel(); });
+  const bn=document.getElementById('balNum'); if(bn) bn.oninput=e=>{ e.target.value=e.target.value.replace(/\D/g,''); c.balloon.num=e.target.value; renderCake(); };
+  const be=document.getElementById('balExtra'); if(be) be.onchange=e=>{ sClick(); c.balloon.extra=e.target.checked; renderCake(); };
+  const dc=document.getElementById('decClear'); if(dc) dc.onclick=()=>{ sClick(); c.decor=[]; renderCake(); renderCakePanel(); };
+  P.querySelectorAll('.dpal').forEach(initPalDrag);
+}
+function shapeIcon(id){ const st='fill="#F4C6CF" stroke="#D98A9C" stroke-width="2"';
+  return {round:`<circle cx="20" cy="20" r="15" ${st}/>`, square:`<rect x="6" y="6" width="28" height="28" rx="3" ${st}/>`, rect:`<rect x="3" y="11" width="34" height="18" rx="3" ${st}/>`,
+    oval:`<ellipse cx="20" cy="20" rx="17" ry="11" ${st}/>`, tri:`<path d="M20 5 L36 33 H4Z" ${st} stroke-linejoin="round"/>`,
+    star:`<path d="M20 3 L24.5 14.5 L37 15 L27 22.5 L30.5 35 L20 27.5 L9.5 35 L13 22.5 L3 15 L15.5 14.5Z" ${st} stroke-linejoin="round"/>`}[id]; }
+document.querySelectorAll('#cakeTabs .ctab').forEach(b=>b.onclick=()=>{ sClick(); state.cakeTab=b.dataset.t; renderCakePanel(); });
+
+/* --- Bezaklarni sudrash --- */
+function svgPoint(e){ const svg=document.getElementById('cakeSvg'); const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+function insideCake(e){ const r=document.getElementById('cakeBox').getBoundingClientRect(); return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom; }
+function defaultSpot(){ const L=cakeLayout(state.cake), T=L[L.length-1], n=state.cake.decor.length;
+  const a=n*2.4, r=T.w*.3; return {x:170+Math.cos(a)*r, y:T.top+Math.sin(a)*r*.36}; }
+function initPalDrag(btn){
+  btn.addEventListener('pointerdown',e=>{ e.preventDefault(); const k=btn.dataset.k, sx=e.clientX, sy=e.clientY; let item=null;
+    const move=ev=>{ if(!item && Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){ if(state.cake.decor.length>=24){ toast('Bezaklar yetarli 🙂'); return; } item={k,x:0,y:0}; state.cake.decor.push(item); }
+      if(item){ const p=svgPoint(ev); item.x=p.x; item.y=p.y; renderCake(); } };
+    const up=ev=>{ document.removeEventListener('pointermove',move); document.removeEventListener('pointerup',up);
+      if(!item){ if(state.cake.decor.length>=24){ toast('Bezaklar yetarli 🙂'); return; } const p=defaultSpot(); state.cake.decor.push({k,x:p.x,y:p.y}); sClick(); haptic(); renderCake(); renderCakePanel(); return; }
+      if(!insideCake(ev)) state.cake.decor.pop(); else { sClick(); haptic(); }
+      renderCake(); renderCakePanel(); };
+    document.addEventListener('pointermove',move); document.addEventListener('pointerup',up); });
+}
+document.getElementById('cakeBox').addEventListener('pointerdown',e=>{
+  const g=e.target.closest('.dec-item'); if(!g) return; e.preventDefault(); const i=+g.dataset.i, item=state.cake.decor[i];
+  const move=ev=>{ const p=svgPoint(ev); item.x=p.x; item.y=p.y; renderCake(); };
+  const up=ev=>{ document.removeEventListener('pointermove',move); document.removeEventListener('pointerup',up);
+    if(!insideCake(ev)){ state.cake.decor.splice(state.cake.decor.indexOf(item),1); toast('Bezak olib tashlandi'); renderCakePanel(); } renderCake(); };
+  document.addEventListener('pointermove',move); document.addEventListener('pointerup',up);
+});
+
+/* --- Tilak kartochkasi va Tayyor --- */
+document.getElementById('cDone').onclick=()=>{
+  sClick(); const c=state.cake;
+  if(state.day==='birthday' && c.balloon.color && !c.balloon.num){ state.cakeTab='balloon'; renderCakePanel(); toast('Shar uchun raqamni yozing'); return; }
+  openSheet(`<h3>Tilak kartochkasi</h3><p class="c" style="margin-bottom:12px">Tort yonida turadigan qisqa tilak</p>
+    <div class="wish-card"><textarea id="wishTxt" maxlength="120" placeholder="Yangi yoshing ham shu tortdek shirin va rang-barang bo'lsin!">${esc(c.wish)}</textarea><div class="wsign">— ${esc(prof().name||(tgUser&&tgUser.first_name)||'')}</div></div>
+    <p class="c" style="font-size:13px;margin-top:6px"><span id="wishCnt">${c.wish.length}</span>/120 · ixtiyoriy</p>
+    <button class="btn" id="cakeSave" style="margin-top:12px">Tortni tayyorlash</button>`);
+  const w=document.getElementById('wishTxt'); w.oninput=()=>document.getElementById('wishCnt').textContent=w.value.length;
+  document.getElementById('cakeSave').onclick=()=>{ c.wish=w.value.trim(); state.draft.items.cake=JSON.parse(JSON.stringify(c)); sPaper(); closeSheet(); back(); renderGiftGrid(); };
+};
 
 /* =========================================================
    SOZLAMALAR
