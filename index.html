@@ -8,8 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Emojilar har qanday telefon va kompyuterda bir xil ko'rinishi uchun -->
-<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap&text=%E2%98%81%E2%98%95%E2%9C%A8%E2%AD%90%F0%9F%8C%99%F0%9F%8C%B5%F0%9F%8C%B8%F0%9F%8C%BF%F0%9F%8D%93%F0%9F%8E%80%F0%9F%8E%81%F0%9F%8E%82%F0%9F%8E%88%F0%9F%8E%93%F0%9F%90%91%F0%9F%92%8D%F0%9F%92%8E%F0%9F%93%9A%F0%9F%A4%AB%F0%9F%A7%81%F0%9F%AB%96%EF%B8%8F" rel="stylesheet">
+
 <style>
   :root{
     --bg:#F8F2E0; --accent:#4E5B2C; --ink:#3B2E2C; --muted:#6E6259; --white:#FFFFFF;
@@ -17,7 +16,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
-  body{font-family:'Fredoka','Noto Color Emoji',system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .45s ease;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+  body{font-family:'Fredoka','SQEmoji',system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .45s ease;overflow-x:hidden;user-select:none;-webkit-user-select:none}
   input,textarea,select{font-family:inherit;user-select:text;-webkit-user-select:text}
   button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:none}
   .app{min-height:100vh;max-width:460px;margin:0 auto;position:relative}
@@ -189,6 +188,91 @@
 
   .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#3B2E2C;color:#FFF8EE;padding:11px 18px;border-radius:14px;font-size:14.5px;z-index:50;opacity:0;transition:.25s;pointer-events:none;max-width:86%;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ================= 3-QADAM: SOVG'A BERISH ================= */
+  /* 26 Yorliqlar */
+  .rope-row{position:relative;height:250px;margin:0 -22px}
+  .rope-row svg.rope{position:absolute;left:0;top:0;width:100%;height:60px}
+  .tags{position:absolute;left:0;right:0;top:34px;display:flex;justify-content:space-around;padding:0 18px}
+  .tag{width:42%;max-width:170px;position:relative;background:#FCF6EA;border:1.5px solid #EADFC8;border-radius:14px;padding:30px 10px 18px;text-align:center;box-shadow:0 3px 10px rgba(70,60,40,.07);transition:transform .2s;transform-origin:50% -10px}
+  .tag:active{transform:scale(.96)}
+  .tag .pin{position:absolute;top:-16px;left:50%;width:20px;height:34px;margin-left:-10px;background:#C98E55;border-radius:4px}
+  .tag .tdot{width:12px;height:12px;border-radius:50%;margin:0 auto 8px}
+  .tag h4{font-size:19px;font-weight:600;color:var(--ink);word-break:break-word}
+  .tag p{font-size:14.5px;color:var(--muted);margin-top:3px}
+  .tag .bike-mini{position:absolute;top:8px;right:8px;width:38px}
+  .tag .bal-mini{position:absolute;top:-40px;right:-6px;width:22px}
+  .add-friend{align-self:center;border:2.5px dashed #D5C7A9;border-radius:22px;padding:18px 26px;color:var(--accent);font-size:17px;font-weight:600;margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.3)}
+  .add-friend b{font-size:24px;line-height:1}
+  .friends-empty{text-align:center;color:var(--muted);font-size:15px;margin:40px 10px 10px;line-height:1.5}
+
+  /* 27 Do'st sahifasi */
+  .f-card{background:var(--white);border-radius:28px;padding:26px 18px;text-align:center;margin-bottom:18px}
+  .f-card .fav{width:86px;height:86px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700}
+  .f-card h2{font-size:24px;font-weight:600}
+  .f-card p{font-size:15px;color:var(--muted);margin-top:4px}
+  .f-card .left{display:inline-block;margin-top:12px;padding:7px 16px;border-radius:999px;font-weight:600;font-size:15px}
+  .sec-title{font-size:16.5px;font-weight:600;color:var(--accent);margin:0 2px 10px}
+  .sent{background:var(--white);border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .sent .si{width:58px;flex-shrink:0}
+  .sent h5{font-size:16.5px;font-weight:600}
+  .sent p{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .sent .ok{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#EED9A3;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .no-gifts{color:var(--muted);font-size:14.5px;padding:2px 4px}
+
+  /* 28 Sovg'a turi */
+  .gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gtype{border-radius:24px;padding:14px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;transition:transform .15s}
+  .gtype:active{transform:scale(.96)}
+  .gtype svg{width:100%;max-width:120px;height:92px}
+  .gtype span{font-size:16px;font-weight:600}
+  .gtype .chk{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--white);display:none;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+  .gtype.done .chk{display:flex}
+  .gtype.soon{opacity:.55}
+
+  /* 09 Maktub */
+  .tools{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .tbtn2{width:50px;height:46px;border-radius:15px;background:var(--white);font-size:20px;color:var(--ink);transition:background .2s}
+  .tbtn2.on{background:#E8DFC9}
+  .tbtn2.b{font-weight:700} .tbtn2.i{font-style:italic;font-family:Georgia,serif}
+  .font-chip{background:var(--white);border-radius:15px;height:46px;padding:0 14px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .counter{margin-left:auto;font-size:14px;color:var(--muted)}
+  .paper{position:relative;border-radius:10px;overflow:hidden;min-height:360px;box-shadow:0 4px 14px rgba(70,60,40,.1)}
+  .paper .deco{position:absolute;inset:0;pointer-events:none}
+  .paper .deco svg{position:absolute}
+  .letter{position:relative;z-index:1;min-height:360px;padding:52px 26px 70px 38px;font-size:23px;line-height:34px;color:#2F3346;outline:none;word-break:break-word;user-select:text;-webkit-user-select:text}
+  .letter:empty:before{content:attr(data-ph);color:#9C948A}
+  .letter .sign{display:block;text-align:right;color:#3A5A7A}
+  .papers{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px;margin-top:6px}
+  .pthumb{width:58px;height:70px;border-radius:12px;flex-shrink:0;position:relative;overflow:hidden;outline:3px solid transparent;outline-offset:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+  .pthumb.sel{outline-color:var(--accent)}
+  .pthumb .deco svg{transform:scale(.4);transform-origin:top right}
+  .plabel{font-size:15px;font-weight:600;color:var(--accent);margin-top:14px}
+  .plabel span{font-weight:500;color:var(--ink)}
+  .font-list{display:flex;flex-direction:column;gap:8px}
+  .font-opt{background:var(--white);border-radius:16px;padding:12px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center;outline:2.5px solid transparent;outline-offset:1px}
+  .font-opt.sel{outline-color:var(--accent)}
+  .font-opt .smp{font-size:24px;color:#2F3346}
+  .font-opt small{font-size:12.5px;color:var(--muted);font-family:'Fredoka',sans-serif}
+
+  /* 29–30 Velosiped */
+  .bike-wrap{margin:34px auto 10px;width:100%;max-width:340px}
+  .bike-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;justify-items:center;margin:16px auto 0;max-width:300px}
+  .bcol{width:58px;height:58px;border-radius:50%;outline:3px solid transparent;outline-offset:4px;transition:outline-color .2s}
+  .bcol.sel{outline-color:var(--accent)}
+  .bike-info{text-align:center;color:var(--muted);font-size:15.5px;margin-top:24px;line-height:1.6}
+  .road{border-top:3px dashed #D8C7A6;margin:6px 8px 0}
+  .ride{animation:ride 1.4s ease-in-out infinite}
+  @keyframes ride{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .spin{animation:spin 1s linear infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .speed line{animation:speed 1s linear infinite}
+  .speed line:nth-child(2){animation-delay:.3s} .speed line:nth-child(3){animation-delay:.6s}
+  @keyframes speed{0%{opacity:0;transform:translateX(20px)}30%{opacity:1}100%{opacity:0;transform:translateX(-30px)}}
+  .roll-in{animation:rollin 1.3s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes rollin{from{transform:translateX(-120%)}to{transform:none}}
+  .left-pill{align-self:center;background:var(--white);border-radius:18px;padding:10px 22px;margin-top:14px;font-size:16px;color:var(--ink)}
+  .left-pill b{font-size:30px;font-weight:700;color:#2F4A6B;margin-right:6px}
 </style>
 </head>
 <body>
@@ -327,12 +411,96 @@
     </div>
   </section>
 
+
+  <!-- ============ 26 YORLIQLAR ============ -->
+  <section class="screen" id="scr-friends">
+    <div class="head">
+      <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><h1>Sovg'a bermoqchiman</h1><p id="friendsSub">Do'stlaringizning tug'ilgan kunlari</p></div>
+    </div>
+    <div id="ropes"></div>
+    <button class="add-friend" id="addFriend"><b>+</b>Do'st qo'shish</button>
+  </section>
+
+  <!-- ============ 27 DO'ST SAHIFASI ============ -->
+  <section class="screen" id="scr-friend">
+    <div class="head">
+      <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><h1 id="fTitle"></h1><p id="fDateTop"></p></div>
+      <button class="mini" id="fEdit" aria-label="Tahrirlash" style="background:var(--white)"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
+    </div>
+    <div class="f-card" id="fCard"></div>
+    <div class="sec-title">Yuborilgan sovg'alar</div>
+    <div id="fSent"></div>
+    <div class="bottom-btn"><button class="btn" id="fPrepare">Sovg'a tayyorlash</button></div>
+  </section>
+
+  <!-- ============ 28 SOVG'A TURI ============ -->
+  <section class="screen" id="scr-gifttype">
+    <div class="head">
+      <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><h1 id="gtTitle"></h1><p>Qaysi sovg'ani tayyorlaysiz?</p></div>
+    </div>
+    <span class="mode-pill" data-pill></span>
+    <div class="gift-grid" id="giftGrid"></div>
+    <div class="bottom-btn" id="gtNextWrap" style="display:none"><button class="btn" id="gtNext">Yuborishga tayyorlash</button></div>
+  </section>
+
+  <!-- ============ 09 MAKTUB YOZISH ============ -->
+  <section class="screen" id="scr-letter">
+    <div class="head">
+      <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><h1>Maktub yozish</h1><p id="lTo"></p></div>
+    </div>
+    <div class="tools">
+      <button class="tbtn2 b" id="tB">B</button>
+      <button class="tbtn2 i" id="tI">I</button>
+      <button class="font-chip" id="fontChip">Aa <span id="fontName">Caveat</span> ▾</button>
+      <span class="counter" id="lCount">0 / 500</span>
+    </div>
+    <div class="paper" id="paper"><div class="deco" id="paperDeco"></div><div class="letter" id="letter" contenteditable="true" data-ph="Shu yerga yozing…"></div></div>
+    <div class="plabel">Qog'oz: <span id="paperName"></span></div>
+    <div class="papers" id="papers"></div>
+    <div class="bottom-btn"><button class="btn" id="lDone">Tayyor</button></div>
+  </section>
+
+  <!-- ============ 29 VELOSIPED RANGI ============ -->
+  <section class="screen" id="scr-bike">
+    <div class="head">
+      <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><h1>Yuborishga tayyor</h1><p>Velosiped rangini tanlang</p></div>
+    </div>
+    <span class="mode-pill" data-pill></span>
+    <div class="bike-wrap" id="bikeBox"></div>
+    <div class="bike-cols" id="bikeCols"></div>
+    <div class="bike-info" id="bikeInfo"></div>
+    <div class="bottom-btn"><button class="btn" id="sendBtn">Yuborish</button></div>
+  </section>
+
+  <!-- ============ 30 SOVG'A YO'LDA ============ -->
+  <section class="screen" id="scr-onway">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div class="bike-wrap" id="onwayBike" style="margin-top:0"></div>
+      <div class="road"></div>
+      <div class="sealed-title" style="margin-top:28px">Sovg'angiz yo'lda!</div>
+      <div class="sealed-sub" id="onwaySub"></div>
+      <div class="left-pill" id="onwayLeft"></div>
+    </div>
+    <div class="bottom-btn"><button class="btn" id="homeBtn">Bosh sahifaga</button></div>
+  </section>
+
   <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
   <div class="toast" id="toast"></div>
   <input type="file" id="photoInput" accept="image/*" hidden>
 </div>
 
 <script>
+/* Emojilar har qanday telefon va kompyuterda bir xil ko'rinishi uchun:
+   shriftni o'z nomimiz bilan va faqat emojilar uchun ulaymiz (raqam va harflarga tegmaydi) */
+(function(){ try{ fetch('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap&text=%E2%98%81%E2%98%95%E2%9C%A8%E2%AD%90%F0%9F%8C%99%F0%9F%8C%B5%F0%9F%8C%B8%F0%9F%8C%BF%F0%9F%8D%93%F0%9F%8E%80%F0%9F%8E%81%F0%9F%8E%82%F0%9F%8E%88%F0%9F%8E%93%F0%9F%90%91%F0%9F%92%8D%F0%9F%92%8E%F0%9F%93%9A%F0%9F%A4%AB%F0%9F%A7%81%F0%9F%AB%96%EF%B8%8F').then(r=>r.text()).then(css=>{
+  const st=document.createElement('style');
+  st.textContent=css.replace(/font-family:\s*'Noto Color Emoji'/g,"font-family:'SQEmoji'").replace(/}/g,'unicode-range:U+2600-27BF,U+2B50,U+1F300-1FAFF;}');
+  document.head.appendChild(st); }).catch(()=>{}); }catch(e){} })();
 /* 03-ekran kartochkalari foni — har birida boshqa rang */
 const MODE_BG = {
   birthday:  {give:'#FBE0C6', collect:'#F6D4DC'}, // shaftoli / atirgul
@@ -665,8 +833,8 @@ function buildDays(){
 /* =========================================================
    03 REJIM
    ========================================================= */
-document.querySelectorAll('[data-mode]').forEach(b=>{ b.onclick=()=>{ sClick(); haptic(); state.mode=b.dataset.mode;
-  if(state.mode==='give'){ show('next'); return; }
+document.querySelectorAll('[data-mode]').forEach(b=>{ b.onclick=()=>{ sClick(); haptic(); state.mode=b.dataset.mode; state.friend=null; state.sending=false;
+  if(state.mode==='give'){ renderFriends(); show('friends'); return; }
   if(dayData().sealed){ renderSealed(); show('sealed'); } else { renderProfile(); show('profile'); } }; });
 
 /* =========================================================
@@ -944,6 +1112,330 @@ document.getElementById('shareBtn').onclick=()=>{
   };
 };
 
+
+/* =========================================================
+   3-QADAM: SOVG'A BERISH
+   ========================================================= */
+const BIKE_COLORS = ['#7DA1C4','#E3B65A','#D98A78','#91AF72','#B08CA6','#E1A473','#7FA89E','#D99A9A'];
+const FRIEND_COLORS = ['#E3B65A','#7DA1C4','#D98A78','#91AF72','#B08CA6','#7FA89E','#E1A473','#D99A9A'];
+const DATE_LABEL = { birthday:"Tug'ilgan kuni", graduation:'Bitiruv kuni', wedding:'Nikoh kuni', random:"Sovg'a kuni", ramazon:'Hayit kuni', qurbon:'Hayit kuni' };
+const FRIENDS_SUB = { birthday:"Do'stlaringizning tug'ilgan kunlari", ramazon:"Hayitda tabriklamoqchi bo'lgan do'stlaringiz", qurbon:"Hayitda tabriklamoqchi bo'lgan do'stlaringiz", graduation:"Do'stlaringizning bitiruv kunlari", wedding:"Do'stlaringizning nikoh kunlari", random:"Sababsiz sovg'a bermoqchi bo'lgan do'stlaringiz" };
+
+function mixWhite(hex,m){ const [r,g,b]=hexToRgb(hex); return rgbToHex(r+(255-r)*m,g+(255-g)*m,b+(255-b)*m); }
+function friends(){ if(!store.friends) store.friends={}; if(!store.friends[state.day]) store.friends[state.day]=[]; return store.friends[state.day]; }
+function hayitDate(){ if(!store.hayit) store.hayit={}; return store.hayit[state.day]||null; }
+function curFriend(){ return friends().find(f=>f.id===state.friendId); }
+function isHayit(){ return DAYS.find(d=>d.id===state.day).hayit; }
+
+function nextDate(dd,mm){ const now=new Date(); now.setHours(0,0,0,0);
+  let d=new Date(now.getFullYear(),mm,dd); if(d<now) d=new Date(now.getFullYear()+1,mm,dd); return d; }
+function daysLeft(dd,mm){ if(!dd||mm==null) return null; const now=new Date(); now.setHours(0,0,0,0); return Math.round((nextDate(dd,mm)-now)/86400000); }
+function leftText(n){ if(n==null) return ''; if(n===0) return 'Bugun!'; if(n<31) return `${n} kun qoldi`; return `${Math.round(n/30.4)} oy qoldi`; }
+function openWhen(f){ return isHayit() ? 'hayit kuni bomdod vaqtida ochiladi' : `${dateText(f.dd,f.mm)}da ochiladi`; }
+
+/* ---------- Velosiped ---------- */
+function bikeSVG(col,anim){
+  const dk=shade(col,.8), wheel=(cx)=>`<g><circle cx="${cx}" cy="128" r="46" fill="none" stroke="#3B2E2C" stroke-width="8"/>
+    <g class="${anim?'spin':''}"><path d="M${cx-30} 128 H${cx+30} M${cx} 98 V158" stroke="#3B2E2C" stroke-width="2" opacity=".25"/></g>
+    <circle cx="${cx}" cy="128" r="6" fill="#3B2E2C"/></g>`;
+  return `<svg viewBox="0 0 320 190" style="width:100%;overflow:visible">
+    ${anim?`<g class="speed" stroke="#D3BE97" stroke-width="5" stroke-linecap="round"><line x1="0" y1="72" x2="44" y2="72"/><line x1="8" y1="90" x2="40" y2="90"/><line x1="0" y1="108" x2="48" y2="108"/></g>`:''}
+    <g class="${anim?'ride':''}">
+    ${wheel(86)}${wheel(246)}
+    <path d="M86 128 L120 58 L150 128 Z M120 58 H202 L150 128 M202 58 L246 128" fill="none" stroke="${col}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="98" y="44" width="42" height="11" rx="5.5" fill="#3B2E2C"/>
+    <path d="M200 58 L196 40 Q196 34 208 34" stroke="#3B2E2C" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M198 74 H266 L258 112 H206 Z" fill="#D9A86C"/>
+    <path d="M200 86 H264 M202 99 H261 M216 74 V112 M232 74 V112 M248 74 V112" stroke="#B57E45" stroke-width="2.2"/>
+    <rect x="210" y="38" width="46" height="38" rx="4" fill="#F0A88A"/><rect x="208" y="34" width="50" height="9" rx="3" fill="#E8937A"/>
+    <rect x="229" y="34" width="8" height="42" fill="#FFF6EC"/>
+    <path d="M233 34 c-8 -12 -20 -6 -10 0z M233 34 c8 -12 20 -6 10 0z" fill="#FFF6EC" stroke="#EADFC8"/>
+    <circle cx="218" cy="47" r="5.5" fill="#E3B65A"/>
+    <circle cx="86" cy="128" r="5" fill="${dk}"/><circle cx="246" cy="128" r="5" fill="${dk}"/>
+    </g></svg>`;
+}
+function miniBike(col='#7DA1C4'){ return `<svg viewBox="0 0 60 34" class="bike-mini"><circle cx="14" cy="23" r="9" fill="none" stroke="#3B2E2C" stroke-width="2"/><circle cx="46" cy="23" r="9" fill="none" stroke="#3B2E2C" stroke-width="2"/><path d="M14 23 L21 10 L28 23 Z M21 10 H37 L28 23 M37 10 L46 23" fill="none" stroke="${col}" stroke-width="2.4"/><rect x="36" y="9" width="12" height="7" fill="#D9A86C"/><rect x="38" y="3" width="8" height="7" fill="#F0A88A"/></svg>`; }
+function sound(type){
+  const c=ac(); if(!c) return;
+  if(type==='bell'){ [0,.22].forEach(t=>{ [1800,2400].forEach((f,k)=>{ const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0,c.currentTime+t); g.gain.linearRampToValueAtTime(k?.05:.12,c.currentTime+t+.005); g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.5);
+      o.connect(g).connect(c.destination); o.start(c.currentTime+t); o.stop(c.currentTime+t+.55); }); }); }
+}
+
+/* ---------- 26 Yorliqlar ---------- */
+function renderFriends(){
+  const list=friends().slice(), hay=isHayit();
+  document.getElementById('friendsSub').textContent=FRIENDS_SUB[state.day];
+  list.sort((a,b)=>(daysLeft(a.dd,a.mm)??999)-(daysLeft(b.dd,b.mm)??999));
+  const box=document.getElementById('ropes'); box.innerHTML='';
+  if(!list.length){ box.innerHTML=`<p class="friends-empty">Hali do'st qo'shilmagan.<br>Pastdagi tugma orqali birinchi do'stingizni qo'shing 🎈</p>`; return; }
+  for(let i=0;i<list.length;i+=2){
+    const row=document.createElement('div'); row.className='rope-row';
+    row.innerHTML=`<svg class="rope" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 18 Q200 52 400 18" stroke="#C98E55" stroke-width="3" fill="none"/></svg><div class="tags"></div>`;
+    const tags=row.querySelector('.tags');
+    list.slice(i,i+2).forEach((f,k)=>{
+      const n=daysLeft(f.dd,f.mm), onway=(f.gifts||[]).some(g=>!g.opened);
+      const t=document.createElement('button'); t.className='tag'; t.style.transform=`rotate(${k?2.5:-2.5}deg)`;
+      t.innerHTML=`<span class="pin"></span>${n===0?`<svg class="bal-mini" viewBox="0 0 22 50"><ellipse cx="11" cy="12" rx="10" ry="12" fill="#D98A78"/><ellipse cx="7" cy="8" rx="2" ry="3" fill="#fff" opacity=".5"/><path d="M11 24 Q8 36 12 48" stroke="#9AA8B6" stroke-width="1.4" fill="none"/></svg>`:''}
+        ${onway?miniBike((f.gifts.filter(g=>!g.opened).slice(-1)[0]||{}).bike):''}<div class="tdot" style="background:${f.color}"></div><h4>${esc(f.name)}</h4>${hay?'':`<p>${leftText(n)}</p>`}`;
+      t.onclick=()=>{ sClick(); state.friendId=f.id; renderFriend(); show('friend'); };
+      tags.appendChild(t);
+    });
+    box.appendChild(row);
+  }
+}
+document.getElementById('addFriend').onclick=()=>{ sClick(); openFriendSheet(null); };
+
+function openFriendSheet(f){
+  const hay=isHayit(), hd=hayitDate(), d=f||{name:'',dd:null,mm:null};
+  const needDate = !hay || !hd;
+  const dd=hay&&hd?hd.dd:d.dd, mm=hay&&hd?hd.mm:d.mm;
+  const dayOpts=Array.from({length:31},(_,i)=>`<option value="${i+1}" ${dd===i+1?'selected':''}>${i+1}</option>`).join('');
+  const monOpts=MONTHS.map((m,i)=>`<option value="${i}" ${mm===i?'selected':''}>${m}</option>`).join('');
+  openSheet(`
+    <h3>${f?"Do'stni tahrirlash":"Do'st qo'shish"}</h3>
+    <div class="field"><label>Ismi yoki taxallusi <small><span id="ffC">${d.name.length}</span>/30</small></label><input id="ffName" maxlength="30" value="${esc(d.name)}" placeholder="Masalan: Rayhon"></div>
+    ${needDate?`<div class="field"><label>${hay?'Hayit kuni (bir marta so\'raladi)':DATE_LABEL[state.day]}</label><div class="row"><select id="ffDD"><option value="">Kun</option>${dayOpts}</select><select id="ffMM"><option value="">Oy</option>${monOpts}</select></div></div>`:''}
+    <button class="btn" id="ffSave" style="margin-top:8px">Saqlash</button>
+    ${f?`<button class="btn ghost" id="ffDel" style="margin-top:10px;color:#B2544F">Do'stni o'chirish</button>`:''}`);
+  const $=id=>document.getElementById(id);
+  $('ffName').oninput=e=>$('ffC').textContent=e.target.value.length;
+  $('ffSave').onclick=()=>{
+    const name=$('ffName').value.trim(); if(!name){ toast('Ismini yozing'); return; }
+    let ndd=dd, nmm=mm;
+    if(needDate){ ndd=$('ffDD').value?+$('ffDD').value:null; nmm=$('ffMM').value!==''?+$('ffMM').value:null;
+      if(!ndd||nmm==null){ toast('Sanani tanlang'); return; }
+      const maxD=[31,29,31,30,31,30,31,31,30,31,30,31][nmm]; if(ndd>maxD){ toast(`${MONTHS[nmm]} oyida ${maxD} kun bor`); return; }
+      if(hay){ if(!store.hayit) store.hayit={}; store.hayit[state.day]={dd:ndd,mm:nmm}; friends().forEach(x=>{x.dd=ndd;x.mm=nmm;}); } }
+    if(f){ f.name=name; f.dd=ndd; f.mm=nmm; }
+    else friends().push({ id:'f'+Date.now().toString(36), name, dd:ndd, mm:nmm, color:FRIEND_COLORS[friends().length%FRIEND_COLORS.length], gifts:[] });
+    sPaper(); save(); closeSheet();
+    if(f){ renderFriend(); } renderFriends();
+  };
+  if($('ffDel')) $('ffDel').onclick=()=>{ sClick();
+    openSheet(`<h3>Do'stni o'chirish</h3><p class="c">${esc(f.name)} ro'yxatdan o'chiriladi. Unga yuborilgan sovg'alar o'z joyida qoladi.</p>
+      <div class="row" style="margin-top:6px"><button class="btn ghost" id="dfNo">Yo'q</button><button class="btn" id="dfYes">Ha</button></div>`);
+    $('dfNo').onclick=()=>{ sClick(); closeSheet(); };
+    $('dfYes').onclick=()=>{ sClick(); const L=friends(); L.splice(L.indexOf(f),1); save(); closeSheet(); renderFriends(); back(); };
+  };
+}
+
+/* ---------- 27 Do'st sahifasi ---------- */
+function renderFriend(){
+  const f=curFriend(); if(!f) return; const hay=isHayit(), n=daysLeft(f.dd,f.mm), dt=dateText(f.dd,f.mm);
+  document.getElementById('fTitle').textContent=f.name;
+  document.getElementById('fDateTop').textContent=hay?DAYS.find(d=>d.id===state.day).name:dt;
+  document.getElementById('fCard').innerHTML=`
+    <div class="fav" style="background:${mixWhite(f.color,.6)};color:${shade(f.color,.55)}">${esc(initials(f.name))}</div>
+    <h2>${esc(f.name)}</h2>
+    <p>${DATE_LABEL[state.day]}: ${dt}</p>
+    <span class="left" style="background:${mixWhite(f.color,.6)};color:${shade(f.color,.5)}">${n===0?'Bugun! 🎉':leftText(n)}</span>`;
+  const box=document.getElementById('fSent'), G=f.gifts||[];
+  box.innerHTML = G.length ? '' : `<p class="no-gifts">Hali sovg'a yuborilmagan. Birinchisini tayyorlang 🎁</p>`;
+  G.slice().reverse().forEach(g=>{
+    const el=document.createElement('div'); el.className='sent';
+    el.innerHTML=`<div class="si">${miniBike(g.bike).replace('class="bike-mini"','style="width:58px"')}</div>
+      <div><h5>${esc(giftTitle(g.items))}</h5><p>${g.opened?`${g.year} · ochilgan`:`Yo'lda · ${openWhen(f)}`}</p></div>
+      ${g.opened?'<span class="ok">✓</span>':''}`;
+    box.appendChild(el);
+  });
+}
+document.getElementById('fEdit').onclick=()=>{ sClick(); openFriendSheet(curFriend()); };
+document.getElementById('fPrepare').onclick=()=>{ sClick(); const f=curFriend();
+  state.draft={ items:{}, bike:BIKE_COLORS[0] }; state.friend=f.name; state.sending=false; renderGiftGrid(); show('gifttype'); };
+
+/* ---------- 28 Sovg'a turi ---------- */
+function voucherName(){ return isHayit()?'Hayitlik':state.day==='wedding'?'Pul hadyasi':'Vaucher'; }
+function GIFT_TYPES(){ const vn=voucherName(), vt=isHayit()?'HAYITLIK':state.day==='wedding'?'HADYA':'VAUCHER';
+  return [
+  {id:'letter', name:'Tilaklar', short:'maktub', bg:'#EFD3C1', ink:'#7A2E3A', svg:`<svg viewBox="0 0 120 92"><rect x="40" y="10" width="26" height="30" rx="2" fill="#fff" transform="rotate(-8 53 25)"/><rect x="54" y="8" width="26" height="30" rx="2" fill="#FFFBF4" transform="rotate(6 67 23)"/><circle cx="68" cy="22" r="4" fill="#7DA1C4"/><rect x="26" y="34" width="68" height="14" rx="4" fill="#D9925F"/><rect x="30" y="46" width="60" height="38" rx="4" fill="#E2A574"/><rect x="56" y="34" width="9" height="50" fill="#FAEBDD"/></svg>`},
+  {id:'voucher', name:vn, short:vn.toLowerCase(), bg:'#EED9A3', ink:'#5A4310', svg:`<svg viewBox="0 0 120 92"><rect x="34" y="8" width="44" height="30" rx="3" fill="#FFF8EC" transform="rotate(-4 56 23)"/><rect x="22" y="28" width="76" height="52" rx="10" fill="#E3B65A"/><rect x="22" y="28" width="76" height="16" rx="8" fill="#D4A243"/><circle cx="90" cy="37" r="4" fill="#fff"/><text x="60" y="66" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${vt.length>7?11:13}" fill="#6B4A12">${vt}</text></svg>`},
+  {id:'voice', name:'Ovozli tabrik', short:'ovozli tabrik', bg:'#CCDCE6', ink:'#1F3B5A', svg:`<svg viewBox="0 0 120 92"><rect x="40" y="4" width="40" height="8" rx="3" fill="#C96B65"/><rect x="42" y="10" width="36" height="74" rx="2" fill="#D98A78"/><rect x="45" y="14" width="30" height="8" rx="1.5" fill="#fff"/><text x="60" y="20.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#7A2E3A" font-family="Fredoka,sans-serif">TELEFON</text>${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${47+c*14}" y="${27+r*15}" width="11" height="12" rx="1" fill="#F4F8FB"/>`).join('')).join('')}<rect x="73" y="52" width="2" height="8" fill="#5A2E2E"/><rect x="36" y="84" width="48" height="4" rx="2" fill="#B5574F"/></svg>`},
+  {id:'warm', name:"Iliq so'zlar", short:"iliq so'zlar", bg:'#E3CEC4', ink:'#4A2E2A', svg:`<svg viewBox="0 0 120 92"><circle cx="60" cy="28" r="20" fill="#F6E7B0"/><path d="M60 12 C64 18 64 24 60 27 C56 24 56 18 60 12Z" fill="#F2A84B"/><rect x="59" y="27" width="2" height="6" fill="#5A3A2A"/><rect x="50" y="32" width="20" height="42" rx="3" fill="#FFFBF4"/><path d="M50 36 q4 6 0 10" fill="#F1E6D6"/><ellipse cx="60" cy="76" rx="28" ry="6" fill="#C89A62"/><rect x="32" y="72" width="56" height="5" rx="2.5" fill="#B5864A"/></svg>`},
+  {id:'flowers', name:'Gullar', short:'gul', bg:'#D3E0BB', ink:'#2C5134', svg:`<svg viewBox="0 0 120 92"><path d="M60 46 L48 22 M60 46 V18 M60 46 L72 22" stroke="#6E9B56" stroke-width="2.4"/><circle cx="46" cy="19" r="8" fill="#D98A78"/><circle cx="60" cy="14" r="8" fill="#E3B65A"/><circle cx="60" cy="14" r="3.4" fill="#9A6A2A"/><circle cx="74" cy="19" r="8" fill="#B08CA6"/><rect x="52" y="40" width="16" height="12" rx="3" fill="#7FA89E"/><path d="M28 50 H92 L86 82 H34 Z" fill="#D9A86C"/><path d="M30 60 H90 M32 71 H88 M44 50 V82 M60 50 V82 M76 50 V82" stroke="#B57E45" stroke-width="1.8"/><path d="M30 50 Q60 40 90 50" stroke="#B57E45" stroke-width="2.6" fill="none"/></svg>`},
+  {id:'wish', name:'Istaklar', short:'istak', bg:'#E3D3DE', ink:'#4A2E3E', svg:`<svg viewBox="0 0 120 92"><path d="M48 18 Q60 8 72 18 Z" fill="#C7A3BC"/><path d="M44 20 Q30 50 40 76 Q60 88 80 76 Q90 50 76 20 Z" fill="#B08CA6"/><path d="M46 22 Q60 34 74 22" stroke="#F4EAF0" stroke-width="2" fill="none"/><circle cx="44" cy="44" r="3" fill="#F4EAF0"/><circle cx="76" cy="44" r="3" fill="#F4EAF0"/><path d="M46 22 Q42 34 44 44 M74 22 Q78 34 76 44" stroke="#F4EAF0" stroke-width="1.6" fill="none"/><rect x="52" y="54" width="16" height="12" rx="2" fill="#E1A473"/><rect x="58" y="54" width="4" height="12" fill="#FFF6EC"/></svg>`},
+  {id:'tg', name:"Telegram sovg'asi", short:"Telegram sovg'asi", bg:'#D5DCEC', ink:'#2B3E6B', svg:`<svg viewBox="0 0 120 92"><path d="M30 24 L44 18 V74 L30 70 Z M90 24 L76 18 V74 L90 70 Z" fill="#E3B65A"/><ellipse cx="60" cy="46" rx="20" ry="30" fill="#2E4A7A" stroke="#B9874E" stroke-width="5"/><path d="M60 16 V76 M40 46 H80" stroke="#B9874E" stroke-width="2.4"/><circle cx="52" cy="34" r="1.6" fill="#F5D36B"/><circle cx="68" cy="30" r="1.6" fill="#F5D36B"/><circle cx="50" cy="56" r="1.6" fill="#F5D36B"/><circle cx="70" cy="58" r="1.6" fill="#F5D36B"/><rect x="34" y="78" width="52" height="5" rx="2.5" fill="#B9874E"/></svg>`},
+  {id:'cake', name:'Tort', short:'tort', bg:'#F2D9DE', ink:'#7A2E3A', svg:`<svg viewBox="0 0 120 92"><path d="M60 22 c-9 -12 -22 -6 -11 0z M60 22 c9 -12 22 -6 11 0z" fill="#FFF6EC" stroke="#EADFC8"/><rect x="30" y="22" width="60" height="12" rx="3" fill="#EDB1BE"/><rect x="34" y="32" width="52" height="48" rx="3" fill="#F3C4CE"/><rect x="57" y="22" width="7" height="58" fill="#FFF6EC"/><rect x="38" y="46" width="16" height="9" rx="2" fill="#FFF6EC"/><text x="46" y="52.5" text-anchor="middle" font-size="5" fill="#B06070" font-family="Fredoka,sans-serif">TORT</text></svg>`}
+  ]; }
+function giftTitle(items){ const T=GIFT_TYPES(), names=Object.keys(items).map(k=>T.find(t=>t.id===k).short);
+  if(!names.length) return "Sovg'a"; const s=names.length===1?names[0]:names.slice(0,-1).join(', ')+' va '+names[names.length-1]; return s.charAt(0).toUpperCase()+s.slice(1); }
+function renderGiftGrid(){
+  const f=curFriend(); document.getElementById('gtTitle').textContent=`${f.name}ga sovg'a`;
+  const grid=document.getElementById('giftGrid'); grid.innerHTML='';
+  GIFT_TYPES().forEach(t=>{ const b=document.createElement('button'); b.className='gtype'+(state.draft.items[t.id]?' done':''); b.style.background=t.bg;
+    b.innerHTML=`<span class="chk">✓</span>${t.svg}<span style="color:${t.ink}">${t.name}</span>`;
+    b.onclick=()=>{ sClick();
+      if(t.id==='letter'){ openLetter(); return; }
+      toast(`"${t.name}" 3-qadamning keyingi qismida qo'shiladi`); };
+    grid.appendChild(b); });
+  const has=Object.keys(state.draft.items).length;
+  document.getElementById('gtNextWrap').style.display=has?'block':'none';
+  document.getElementById('gtNext').textContent=`Yuborishga tayyorlash (${has})`;
+}
+document.getElementById('gtNext').onclick=()=>{ sClick(); state.sending=true; renderBike(); show('bike'); };
+
+/* ---------- 09 Maktub: qog'ozlar va shriftlar ---------- */
+const FONTS = [
+  {id:'Caveat', size:24}, {id:'Dancing Script', size:22}, {id:'Patrick Hand', size:21}, {id:'Indie Flower', size:20},
+  {id:'Kalam', size:19}, {id:'Pacifico', size:17}, {id:'Amatic SC', size:26, w:700}, {id:'Great Vibes', size:25}
+];
+let fontsLoaded=false;
+function loadFonts(){ if(fontsLoaded) return; fontsLoaded=true;
+  const fam=FONTS.map(f=>'family='+f.id.replace(/ /g,'+')+(f.w?':wght@'+f.w:'')).join('&');
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?'+fam+'&display=swap'; document.head.appendChild(l); }
+
+// Bezak rasmchalari (qog'oz burchaklarida)
+const D = {
+  anchor:`<svg width="40" height="44" viewBox="0 0 40 44" style="top:14px;right:18px"><circle cx="20" cy="7" r="4.5" fill="none" stroke="#7DA1C4" stroke-width="3"/><path d="M20 11 V40 M10 18 H30 M5 28 Q8 40 20 40 Q32 40 35 28" fill="none" stroke="#7DA1C4" stroke-width="3" stroke-linecap="round"/></svg>`,
+  waves:`<svg width="100%" height="56" viewBox="0 0 340 56" preserveAspectRatio="none" style="bottom:0;left:0"><path d="M0 20 Q21 8 42 20 T85 20 T127 20 T170 20 T212 20 T255 20 T297 20 T340 20" stroke="#8FB3D3" stroke-width="3.5" fill="none"/><path d="M0 38 Q21 26 42 38 T85 38 T127 38 T170 38 T212 38 T255 38 T297 38 T340 38" stroke="#B5CDE3" stroke-width="3" fill="none"/></svg>`,
+  fish:`<svg width="30" height="16" viewBox="0 0 30 16" style="bottom:62px;right:40px"><ellipse cx="12" cy="8" rx="11" ry="6" fill="#9CC3E6"/><path d="M22 8 L30 2 V14Z" fill="#9CC3E6"/><circle cx="7" cy="7" r="1.4" fill="#2F3346"/></svg>`,
+  shell:`<svg width="28" height="20" viewBox="0 0 28 20" style="bottom:64px;left:24px"><path d="M2 18 Q14 -6 26 18 Z" fill="#F2B79E"/><path d="M14 18 V4 M8 18 L11 6 M20 18 L17 6" stroke="#E39A82" stroke-width="1.4"/></svg>`,
+  sun:`<svg width="70" height="50" viewBox="0 0 70 50" style="top:8px;right:12px"><circle cx="46" cy="20" r="12" fill="#F5D36B"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<path d="M${46+16*Math.cos(a)} ${20+16*Math.sin(a)} L${46+21*Math.cos(a)} ${20+21*Math.sin(a)}" stroke="#F2C24C" stroke-width="2.4" stroke-linecap="round"/>`}).join('')}<g fill="#fff" stroke="#E3E8EE" stroke-width="1"><ellipse cx="22" cy="36" rx="18" ry="8"/><circle cx="16" cy="31" r="7"/><circle cx="27" cy="29" r="9"/></g></svg>`,
+  cloudsTop:`<svg width="100%" height="50" viewBox="0 0 340 50" style="top:6px;left:0"><g fill="#fff"><ellipse cx="60" cy="30" rx="26" ry="10"/><circle cx="52" cy="24" r="10"/><circle cx="66" cy="21" r="12"/><ellipse cx="270" cy="22" rx="22" ry="8"/><circle cx="264" cy="17" r="8"/><circle cx="276" cy="15" r="10"/></g></svg>`,
+  flowerTR:`<svg width="60" height="54" viewBox="0 0 60 54" style="top:8px;right:8px">${flw(36,20,'#F3A9B5')}${flw(18,36,'#F7CDB0')}<path d="M44 34 q8 2 10 10" stroke="#9CC283" stroke-width="2" fill="none"/></svg>`,
+  flowerBL:`<svg width="54" height="50" viewBox="0 0 54 50" style="bottom:10px;left:8px">${flw(18,30,'#DCCBEA')}${flw(36,18,'#F3A9B5')}</svg>`,
+  moon:`<svg width="56" height="44" viewBox="0 0 56 44" style="top:10px;right:14px"><path d="M40 6 A16 16 0 1 0 50 34 A12 12 0 1 1 40 6Z" fill="#E9C25E"/><path d="M14 10 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z M8 30 l1 2 2 1 -2 1 -1 2 -1 -2 -2 -1 2 -1z" fill="#E9C25E"/></svg>`,
+  tree:`<svg width="70" height="90" viewBox="0 0 70 90" style="bottom:6px;right:10px"><rect x="31" y="50" width="8" height="38" rx="3" fill="#B98A5E"/><circle cx="35" cy="34" r="22" fill="#A9CC8E"/><circle cx="22" cy="44" r="13" fill="#9CC283"/><circle cx="48" cy="44" r="13" fill="#9CC283"/></svg>`,
+  birds:`<svg width="60" height="24" viewBox="0 0 60 24" style="top:16px;right:20px"><path d="M4 12 q6 -8 12 0 q6 -8 12 0 M34 6 q5 -6 10 0 q5 -6 10 0" stroke="#7A8A6A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+  lanternTL:`<svg width="24" height="54" viewBox="0 0 24 54" style="top:0;left:18px"><path d="M12 0 V18" stroke="#C08A5A" stroke-width="1.6"/>${lan(12,22,'#E9A27A')}</svg>`,
+  lanternsTR:`<svg width="54" height="76" viewBox="0 0 54 76" style="top:0;right:16px"><path d="M14 0 V14 M38 0 V22" stroke="#C08A5A" stroke-width="1.6"/>${lan(14,18,'#E3B65A')}${lan(38,26,'#E3B65A',1.25)}</svg>`,
+  lanternBL:`<svg width="26" height="56" viewBox="0 0 26 56" style="bottom:10px;left:16px"><path d="M13 0 V14" stroke="#C08A5A" stroke-width="1.6"/>${lan(13,18,'#E3B65A')}</svg>`,
+  grass:`<svg width="100%" height="44" viewBox="0 0 340 44" preserveAspectRatio="none" style="bottom:0;left:0"><path d="M0 44 V26 Q85 14 170 24 T340 22 V44Z" fill="#B9D9A2"/>${Array.from({length:14},(_,i)=>`<path d="M${12+i*24} 30 q-3 -12 -7 -16 M${12+i*24} 30 q2 -14 6 -18" stroke="#86B26A" stroke-width="2" fill="none"/>`).join('')}</svg>`,
+  sheep:`<svg width="54" height="40" viewBox="0 0 54 40" style="top:12px;right:14px"><rect x="18" y="28" width="3" height="10" fill="#7B7A80"/><rect x="34" y="28" width="3" height="10" fill="#7B7A80"/><g fill="#fff" stroke="#E2DDD3">${[[20,18,9],[30,14,9],[40,18,8],[28,24,9],[38,25,7]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g><ellipse cx="10" cy="18" rx="7" ry="8" fill="#8E8C93"/><circle cx="8" cy="17" r="1.3" fill="#2F2B2B"/></svg>`,
+  sheepBL:`<svg width="46" height="34" viewBox="0 0 54 40" style="bottom:12px;left:14px"><rect x="18" y="28" width="3" height="10" fill="#7B7A80"/><rect x="34" y="28" width="3" height="10" fill="#7B7A80"/><g fill="#fff" stroke="#E2DDD3">${[[20,18,9],[30,14,9],[40,18,8],[28,24,9],[38,25,7]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g><ellipse cx="10" cy="18" rx="7" ry="8" fill="#8E8C93"/></svg>`,
+  ribbon:`<svg width="20" height="52" viewBox="0 0 20 52" style="top:0;right:30px"><path d="M0 0 H20 V52 L10 42 L0 52Z" fill="#D9545E"/></svg>`,
+  capTR:`<svg width="64" height="44" viewBox="0 0 64 44" style="top:10px;right:10px"><path d="M14 18 V28 Q32 36 50 28 V18" fill="#4A4F66"/><path d="M32 4 L62 16 L32 28 L2 16Z" fill="#3A3F55"/><path d="M32 16 L50 22 V36" stroke="#E8C46A" stroke-width="2" fill="none"/><path d="M47 35 h6 l1 7 h-8z" fill="#F0CE72"/></svg>`,
+  capBL:`<svg width="48" height="34" viewBox="0 0 64 44" style="bottom:12px;left:14px"><path d="M14 18 V28 Q32 36 50 28 V18" fill="#4A4F66"/><path d="M32 4 L62 16 L32 28 L2 16Z" fill="#3A3F55"/><path d="M32 16 L50 22 V36" stroke="#E8C46A" stroke-width="2" fill="none"/></svg>`,
+  rings:`<svg width="58" height="44" viewBox="0 0 58 44" style="top:10px;right:12px"><circle cx="22" cy="26" r="12" fill="none" stroke="#E9C060" stroke-width="3.5"/><circle cx="36" cy="26" r="12" fill="none" stroke="#E2B04A" stroke-width="3.5"/><path d="M18 12 L22 7 L26 12 L22 15Z" fill="#CFEAF7" stroke="#9FCBE3"/></svg>`,
+  swan:`<svg width="70" height="56" viewBox="0 0 70 56" style="bottom:8px;right:12px"><path d="M2 48 Q17 40 35 48 T68 48" stroke="#9FC2DE" stroke-width="2.4" fill="none"/><path d="M18 44 Q16 30 30 30 L50 32 Q56 40 46 44Z" fill="#fff" stroke="#DDE6EE"/><path d="M48 34 Q42 22 46 12 Q50 6 54 10 Q56 14 52 14 Q48 18 52 32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M54 10 l6 2 -6 2z" fill="#E1A473"/></svg>`,
+  bouquet:`<svg width="56" height="64" viewBox="0 0 56 64" style="top:8px;right:10px"><path d="M28 60 L18 30 M28 60 V26 M28 60 L38 30" stroke="#7FA66A" stroke-width="2"/>${flw(16,24,'#F3A9B5')}${flw(28,16,'#fff')}${flw(40,24,'#F7CDB0')}<path d="M20 46 L28 60 L36 46 Z" fill="#E8D7C0"/></svg>`,
+  daisyTR:`<svg width="56" height="56" viewBox="0 0 56 56" style="top:8px;right:8px">${dsy(34,20,11)}${dsy(16,38,8)}</svg>`,
+  daisyBL:`<svg width="44" height="44" viewBox="0 0 44 44" style="bottom:10px;left:10px">${dsy(22,22,10)}</svg>`,
+  lavender:`<svg width="100%" height="64" viewBox="0 0 340 64" preserveAspectRatio="xMidYMax meet" style="bottom:0;left:0">${Array.from({length:12},(_,i)=>{const x=14+i*28;return `<path d="M${x} 64 V26" stroke="#8DB07A" stroke-width="1.8"/>${[0,1,2,3,4].map(k=>`<ellipse cx="${x+(k%2?2.5:-2.5)}" cy="${28+k*5}" rx="2.6" ry="3.6" fill="#B79BD6"/>`).join('')}`}).join('')}</svg>`,
+  flowerFrame:`<svg width="100%" height="100%" viewBox="0 0 340 420" preserveAspectRatio="none" style="top:0;left:0">${[[16,16],[324,16],[16,404],[324,404],[170,10],[170,410],[10,210],[330,210],[90,12],[250,12],[90,408],[250,408]].map((p,i)=>flw(p[0],p[1],['#F3A9B5','#F6E58D','#DCCBEA','#F7CDB0'][i%4],.8)).join('')}</svg>`,
+  dashBorder:`<svg width="100%" height="100%" viewBox="0 0 340 420" preserveAspectRatio="none" style="top:0;left:0"><rect x="8" y="8" width="324" height="404" rx="6" fill="none" stroke="#CDBB9C" stroke-width="2" stroke-dasharray="8 4 2 4"/></svg>`
+};
+function flw(x,y,c,s=1){ let o=''; for(let k=0;k<5;k++){ const a=k/5*Math.PI*2; o+=`<circle cx="${x+5*s*Math.cos(a)}" cy="${y+5*s*Math.sin(a)}" r="${4.4*s}" fill="${c}"/>`; } return o+`<circle cx="${x}" cy="${y}" r="${3*s}" fill="#F2C94C"/>`; }
+function dsy(x,y,r){ let o=''; for(let k=0;k<12;k++){ const a=k/12*360; o+=`<ellipse cx="${x}" cy="${y-r*.7}" rx="${r*.22}" ry="${r*.55}" fill="#fff" stroke="#EFE7D6" stroke-width=".6" transform="rotate(${a} ${x} ${y})"/>`; } return o+`<circle cx="${x}" cy="${y}" r="${r*.32}" fill="#F2C24C"/>`; }
+function lan(x,y,c,s=1){ return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-7" y="0" width="14" height="4" rx="1.5" fill="#B5864A"/><path d="M-8 4 H8 L7 22 H-7Z" fill="${c}"/><rect x="-4" y="7" width="8" height="12" rx="1.5" fill="#FFF3C8"/><path d="M-5 22 H5 L3 27 H-3Z" fill="#B5864A"/></g>`; }
+
+const LINE_BLUE='#C9DAEA', LINE_W='#E6E1D6';
+function P(id,name,o){ return Object.assign({id,name,bg:'#FFFDF8',lines:'lined',lc:LINE_W,margin:false,deco:[]},o); }
+const PAPERS = {
+  birthday:[ P('dengiz','Dengiz',{bg:'#E4EEF7',lc:LINE_BLUE,deco:['anchor','waves','fish','shell']}), P('chiziqli','Chiziqli',{margin:true}),
+             P('bulut','Bulut va quyosh',{bg:'#FFFFFF',deco:['sun']}), P('gulli','Gulli',{bg:'#FFF8F6',lc:'#F1DDDD',deco:['flowerTR','flowerBL']}),
+             P('oyli','Oyli',{bg:'#FBF3D2',lc:'#EEE2B2',deco:['moon']}), P('daraxt','Daraxt va qushlar',{bg:'#EAF3E2',lc:'#D5E6C6',deco:['tree','birds']}) ],
+  ramazon:[ P('oyli','Oyli',{bg:'#FBF3D2',lc:'#EEE2B2',deco:['lanternTL','moon']}), P('oq','Oq',{bg:'#FFFFFF'}), P('katak','Katak',{bg:'#FFFFFF',lines:'grid',lc:'#DCE6F0'}),
+            P('chiziqli','Chiziqli',{margin:true}), P('fonusli','Fonusli',{bg:'#FCE6D8',lc:'#F2D3C0',deco:['lanternsTR','lanternBL']}), P('kraft','Kraft',{bg:'#D9BC92',lc:'#CBAA7E',kraft:true}) ],
+  qurbon:[ P('maysazor','Maysazor',{bg:'#EAF3E2',lc:'#D5E6C6',deco:['grass']}), P('osmon','Bulutli osmon',{bg:'#E4EEF7',lc:LINE_BLUE,deco:['cloudsTop']}),
+           P('qoyli','Qo\'yli',{bg:'#FFFFFF',deco:['sheep','sheepBL']}), P('katak','Katak',{bg:'#FFFFFF',lines:'grid',lc:'#DCE6F0'}), P('chiziqli','Chiziqli',{margin:true}), P('kraft','Kraft',{bg:'#D9BC92',lc:'#CBAA7E',kraft:true}) ],
+  graduation:[ P('chiziqli','Chiziqli',{margin:true}), P('katak','Katak',{bg:'#FFFFFF',lines:'grid',lc:'#DCE6F0'}), P('kraft','Kraft',{bg:'#D9BC92',lc:'#CBAA7E',kraft:true}),
+               P('tasma','Qizil tasmali',{bg:'#F8E0E2',lc:'#EFCBCF',deco:['ribbon']}), P('qalpoq','Qalpoqchali',{bg:'#ECECF0',lc:'#DADAE2',deco:['capTR','capBL']}), P('naqsh','Cheti naqshli',{deco:['dashBorder']}) ],
+  wedding:[ P('uzuk','Uzukli',{bg:'#FFFFFF',deco:['rings']}), P('oqqush','Oqqushli',{bg:'#E4EEF7',lc:LINE_BLUE,deco:['swan']}), P('katak','Katak',{bg:'#FFFFFF',lines:'grid',lc:'#DCE6F0'}),
+            P('kraft','Kraft',{bg:'#D9BC92',lc:'#CBAA7E',kraft:true}), P('chiziqli','Chiziqli',{margin:true}), P('guldasta','Guldastali',{bg:'#FBF4E6',lc:'#EEE3CC',deco:['bouquet']}) ],
+  random:[ P('chiziqli','Chiziqli',{margin:true}), P('kraft','Kraft',{bg:'#D9BC92',lc:'#CBAA7E',kraft:true}), P('katak','Katak',{bg:'#FFFFFF',lines:'grid',lc:'#DCE6F0'}),
+           P('moychechak','Moychechakli',{bg:'#FBF3D2',lc:'#EEE2B2',deco:['daisyTR','daisyBL']}), P('lavanda','Cheti lavandali',{bg:'#EFE7F6',lc:'#DDD0EA',deco:['lavender']}), P('gul','Cheti gulli',{bg:'#EAF3E2',lc:'#D5E6C6',deco:['flowerFrame']}) ]
+};
+function paperBg(p){
+  const L=[];
+  if(p.margin) L.push('linear-gradient(to right,transparent 26px,#EBA9A0 26px,#EBA9A0 28px,transparent 28px)');
+  if(p.lines==='lined') L.push(`repeating-linear-gradient(to bottom,transparent 0,transparent 33px,${p.lc} 33px,${p.lc} 34px)`);
+  if(p.lines==='grid'){ L.push(`repeating-linear-gradient(to bottom,transparent 0,transparent 16px,${p.lc} 16px,${p.lc} 17px)`); L.push(`repeating-linear-gradient(to right,transparent 0,transparent 16px,${p.lc} 16px,${p.lc} 17px)`); }
+  if(p.kraft) L.push('radial-gradient(circle at 20% 30%,rgba(120,80,40,.18) 0 1px,transparent 1.5px),radial-gradient(circle at 70% 60%,rgba(120,80,40,.14) 0 1px,transparent 1.5px)');
+  const pos = L.map(x=>x.startsWith('repeating-linear-gradient(to bottom')?'0 18px':'0 0').join(',');
+  const size = L.map(x=>x.startsWith('radial')?'23px 19px':'auto').join(',');
+  return `background-color:${p.bg};background-image:${L.join(',')||'none'};background-position:${pos};background-size:${size}`;
+}
+function decoHTML(p){ return p.deco.map(k=>D[k]).join(''); }
+
+function openLetter(){
+  loadFonts();
+  const f=curFriend(), papers=PAPERS[state.day], ex=state.draft.items.letter;
+  state.letter = ex ? {...ex} : { html:'', paper:papers[0].id, font:'Caveat' };
+  document.getElementById('lTo').textContent=`${f.name}ga`;
+  const el=document.getElementById('letter'); el.innerHTML=state.letter.html; lastHtml=el.innerHTML;
+  renderPapers(); applyFont(); updateCount();
+  show('letter');
+}
+function curPaper(){ return PAPERS[state.day].find(p=>p.id===state.letter.paper)||PAPERS[state.day][0]; }
+function renderPapers(){
+  const p=curPaper(), paper=document.getElementById('paper');
+  paper.setAttribute('style',paperBg(p)); document.getElementById('paperDeco').innerHTML=decoHTML(p);
+  document.getElementById('paperName').textContent=p.name;
+  const box=document.getElementById('papers'); box.innerHTML='';
+  PAPERS[state.day].forEach(q=>{ const b=document.createElement('button'); b.className='pthumb'+(q.id===p.id?' sel':'');
+    b.innerHTML=`<div style="position:absolute;left:0;top:0;width:340px;height:410px;transform:scale(${58/340});transform-origin:0 0;${paperBg(q)}"><div class="deco" style="position:absolute;inset:0">${decoHTML(q)}</div></div>`;
+    b.onclick=()=>{ sPaper(); state.letter.paper=q.id; renderPapers(); };
+    box.appendChild(b); });
+}
+function applyFont(){ const F=FONTS.find(x=>x.id===state.letter.font)||FONTS[0], el=document.getElementById('letter');
+  el.style.fontFamily=`'${F.id}', 'Fredoka', cursive`; el.style.fontSize=F.size+'px'; el.style.fontWeight=F.w||400;
+  document.getElementById('fontName').textContent=F.id; }
+document.getElementById('fontChip').onclick=()=>{ sClick();
+  openSheet(`<h3>Shrift tanlang</h3><div class="font-list">${FONTS.map(F=>`<button class="font-opt${F.id===state.letter.font?' sel':''}" data-f="${F.id}"><span class="smp" style="font-family:'${F.id}',cursive;font-size:${F.size+2}px;font-weight:${F.w||400}">izumi ham qutlaydi!</span><small>${F.id}</small></button>`).join('')}</div>`);
+  document.querySelectorAll('.font-opt').forEach(b=>b.onclick=()=>{ sClick(); state.letter.font=b.dataset.f; applyFont(); closeSheet(); });
+};
+// Qalin va qiya
+let lastHtml='';
+function textLen(){ return document.getElementById('letter').innerText.replace(/\n$/,'').length; }
+function updateCount(){ const n=textLen(); document.getElementById('lCount').textContent=`${n} / 500`;
+  document.getElementById('tB').classList.toggle('on',document.queryCommandState&&document.queryCommandState('bold'));
+  document.getElementById('tI').classList.toggle('on',document.queryCommandState&&document.queryCommandState('italic')); }
+['tB','tI'].forEach(id=>{ const b=document.getElementById(id);
+  b.addEventListener('mousedown',e=>e.preventDefault()); b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+  b.addEventListener(('ontouchstart' in window)?'touchend':'click',e=>{ e.preventDefault(); sClick(); document.getElementById('letter').focus(); document.execCommand(id==='tB'?'bold':'italic'); updateCount(); }); });
+const letterEl=document.getElementById('letter');
+letterEl.addEventListener('input',()=>{ if(textLen()>500){ letterEl.innerHTML=lastHtml; placeCaretEnd(letterEl); toast('500 belgidan oshmasin'); } lastHtml=letterEl.innerHTML; updateCount(); });
+letterEl.addEventListener('paste',e=>{ e.preventDefault(); const t=(e.clipboardData||window.clipboardData).getData('text/plain'); document.execCommand('insertText',false,t.slice(0,Math.max(0,500-textLen()))); });
+document.addEventListener('selectionchange',()=>{ if(current==='letter') updateCount(); });
+function placeCaretEnd(el){ const r=document.createRange(); r.selectNodeContents(el); r.collapse(false); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+// Faqat qalin, qiya va qator tashlash qoladi (rasm va boshqa narsalar olib tashlanadi)
+function cleanHTML(html){
+  const box=document.createElement('div'); box.innerHTML=html;
+  const walk=n=>{ let out=''; n.childNodes.forEach(c=>{
+    if(c.nodeType===3) out+=esc(c.textContent);
+    else if(c.nodeType===1){ const t=c.tagName, st=c.getAttribute('style')||'', inner=walk(c);
+      const bold=t==='B'||t==='STRONG'||/font-weight:\s*(bold|[6-9]00)/.test(st), ital=t==='I'||t==='EM'||/font-style:\s*italic/.test(st);
+      if(t==='BR'){ out+='<br>'; return; }
+      let s=inner; if(ital) s=`<i>${s}</i>`; if(bold) s=`<b>${s}</b>`;
+      if(t==='DIV'||t==='P') s=(out&&!out.endsWith('<br>')?'<br>':'')+s;
+      out+=s; } }); return out; };
+  return walk(box).replace(/(<br>){3,}/g,'<br><br>');
+}
+document.getElementById('lDone').onclick=()=>{
+  sClick(); const el=document.getElementById('letter');
+  if(!el.innerText.trim()){ toast('Maktubga bir-ikki so\'z yozing'); el.focus(); return; }
+  state.letter.html=cleanHTML(el.innerHTML); state.draft.items.letter={...state.letter};
+  sPaper(); back(); renderGiftGrid();
+};
+
+/* ---------- 29 Velosiped rangi ---------- */
+function renderBike(){
+  const f=curFriend();
+  document.getElementById('bikeBox').innerHTML=bikeSVG(state.draft.bike,false);
+  const cols=document.getElementById('bikeCols'); cols.innerHTML='';
+  BIKE_COLORS.forEach(c=>{ const b=document.createElement('button'); b.className='bcol'+(c===state.draft.bike?' sel':''); b.style.background=c;
+    b.onclick=()=>{ sClick(); state.draft.bike=c; renderBike(); }; cols.appendChild(b); });
+  document.getElementById('bikeInfo').innerHTML=`Sovg'a: ${esc(giftTitle(state.draft.items).toLowerCase())}<br>${esc(f.name)}ga · ${openWhen(f)}`;
+}
+document.getElementById('sendBtn').onclick=()=>{
+  const f=curFriend(); sound('bell'); haptic();
+  if(!f.gifts) f.gifts=[];
+  f.gifts.push({ id:'g'+Date.now().toString(36), items:state.draft.items, bike:state.draft.bike, sentAt:Date.now(), year:nextDate(f.dd,f.mm).getFullYear(), opened:false });
+  save();  // 5-qadamda bu sovg'a bazaga yoziladi va do'stingizning savatiga tushadi
+  const n=daysLeft(f.dd,f.mm);
+  document.getElementById('onwayBike').innerHTML=`<div class="roll-in">${bikeSVG(state.draft.bike,true)}</div>`;
+  document.getElementById('onwaySub').textContent = isHayit() ? `${f.name}ga hayit kuni yetib boradi` : `${f.name}ga ${dateText(f.dd,f.mm)}da yetib boradi`;
+  document.getElementById('onwayLeft').innerHTML = n===0 ? `Bugun ochiladi 🎉` : `Ochilishiga <b>${n}</b> kun qoldi`;
+  state.draft=null; state.sending=false;
+  while(navStack.length && ['gifttype','letter','bike'].includes(navStack[navStack.length-1])) navStack.pop();
+  show('onway',false);
+};
+document.getElementById('homeBtn').onclick=()=>{ sClick(); state.friend=null;
+  // "Bosh sahifaga": do'st sahifasiga qaytib, yuborilgan sovg'ani ko'rsatadi
+  while(navStack.length && navStack[navStack.length-1]!=='friend') navStack.pop();
+  renderFriend(); renderFriends(); if(navStack.length){ navStack.pop(); show('friend',false); } else show('friends',false); };
+
 /* =========================================================
    SOZLAMALAR
    ========================================================= */
@@ -999,7 +1491,7 @@ function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg
   } else { document.getElementById('setColorName').textContent='—'; buildColors(); show('color',false); }
   // Do'st havolasi orqali kirsa (startapp=...): sovg'a berish 3-qadamda yoziladi
   const sp = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
-  if(sp){ const dayId=sp.split('_').pop(); if(DAYS.some(d=>d.id===dayId)){ state.day=dayId; state.mode='give'; show('next'); } }
+  if(sp){ const dayId=sp.split('_').pop(); if(DAYS.some(d=>d.id===dayId)){ state.day=dayId; state.mode='give'; renderFriends(); navStack.push('day'); show('friends',false); } }
 })();
 </script>
 </body>
