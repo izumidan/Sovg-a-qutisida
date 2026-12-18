@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sovg'a qutisida</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F8F2E0; --accent:#4E5B2C; --ink:#3B2E2C; --muted:#6E6259; --white:#FFFFFF;
+    --chip:#F5EEDC; --shadow:0 4px 14px rgba(70,60,40,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:'Fredoka',system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .45s ease;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+  input,textarea,select{font-family:inherit;user-select:text;-webkit-user-select:text}
+  button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:none}
+  .app{min-height:100vh;max-width:460px;margin:0 auto;position:relative}
+
+  .screen{display:none;min-height:100vh;flex-direction:column;padding:28px 22px 30px;position:relative}
+  .screen.active{display:flex;animation:fadeIn .4s ease}
+  .screen.center{justify-content:center}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .title{font-size:27px;font-weight:600;color:var(--accent);text-align:center;line-height:1.2}
+  .subtitle{font-size:15px;color:var(--muted);text-align:center;margin-top:6px}
+
+  /* Sarlavha qatori */
+  .head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .back{width:52px;height:52px;border-radius:16px;background:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--shadow);transition:transform .15s}
+  .back:active{transform:scale(.92)}
+  .back svg{width:20px;height:20px}
+  .head h1{font-size:24px;font-weight:600;color:var(--accent);line-height:1.15}
+  .head p{font-size:14px;color:var(--muted);margin-top:2px}
+  .head .grow{flex:1;min-width:0}
+
+  .mode-pill{display:inline-block;align-self:flex-start;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:500;color:#5A2E36;margin-bottom:16px;line-height:1.3}
+
+  .gear{position:absolute;top:16px;right:18px;z-index:3;width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center}
+  .gear svg{width:20px;height:20px}
+
+  .btn{width:100%;padding:17px;border-radius:22px;margin-top:24px;background:var(--accent);color:#fff;font-size:18px;font-weight:600;transition:transform .15s,opacity .2s,background .45s}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{opacity:.4}
+  .btn.ghost{background:var(--white);color:var(--ink)}
+  .bottom-btn{position:sticky;bottom:18px;margin-top:auto;padding-top:20px;z-index:4}
+  .bottom-btn .btn{margin-top:0;box-shadow:0 8px 20px rgba(78,91,44,.18)}
+
+  /* ---------- 01 ---------- */
+  .color-card{background:var(--white);border-radius:26px;padding:22px 14px 18px;margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:16px}
+  .c-item{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .dot{width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.06);outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
+  .c-item.sel .dot{outline-color:var(--accent);transform:scale(1.02)}
+  .c-item span{font-size:13.5px;color:var(--muted)}
+
+  /* ---------- 02 ---------- */
+  .day-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:12px;margin-top:22px}
+  .day{border-radius:24px;min-height:122px;padding:14px 12px;display:flex;align-items:center;gap:12px;text-align:left;font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.2;transition:transform .15s}
+  .day:active{transform:scale(.95)}
+  .day .em{font-size:36px;line-height:1;flex-shrink:0;width:42px;text-align:center}
+
+  /* ---------- 03 ---------- */
+  .big-em{font-size:42px;text-align:center;line-height:1;margin-bottom:10px}
+  .modes{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+  .mode{border-radius:26px;padding:26px 20px;display:flex;align-items:center;gap:18px;text-align:left;transition:transform .15s}
+  .mode:active{transform:scale(.97)}
+  .mode .em{width:58px;height:58px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .mode .em svg{width:58px;height:58px;display:block}
+  .mode h3{font-size:19px;font-weight:600;color:var(--ink)}
+  .mode p{font-size:14.5px;color:var(--muted);margin-top:3px}
+
+  /* ---------- 04 Profil ---------- */
+  .p-card{border-radius:28px;padding:20px 18px;display:flex;align-items:center;gap:16px;position:relative;transition:background .35s;margin-bottom:14px;text-align:left;width:100%}
+  .p-card .info{min-width:0;flex:1}
+  .p-card h2{font-size:22px;font-weight:600;color:var(--ink);word-break:break-word}
+  .p-card .bio{font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.35;word-break:break-word}
+  .p-card .date{font-size:14.5px;color:var(--ink);margin-top:5px;opacity:.85}
+  .p-card.dark h2,.p-card.dark .date{color:#FFF8EE}
+  .p-card.dark .bio{color:#F2E4D6}
+  .p-card .edit{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:11px;background:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center}
+  .p-card .edit svg{width:16px;height:16px}
+  .p-card .decor{position:absolute;right:14px;bottom:10px;display:flex;gap:2px;font-size:20px}
+  .p-card .decor span:nth-child(1){transform:rotate(-12deg)} .p-card .decor span:nth-child(3){transform:rotate(10deg)}
+
+  .avatar-wrap{width:104px;height:104px;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center}
+  .avatar-wrap svg.frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .avatar{width:72px;height:72px;border-radius:50%;background:#C9E0F2;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#2F4A6B;overflow:hidden;position:relative;z-index:1}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .cam{position:absolute;right:12px;bottom:12px;z-index:2;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center}
+  .cam svg{width:15px;height:15px}
+
+  .panel{background:var(--white);border-radius:24px;padding:16px 16px 18px;margin-bottom:12px}
+  .panel h4{font-size:16px;font-weight:600;color:var(--accent);margin-bottom:12px}
+  .panel h4 small{font-weight:500;color:var(--muted);font-size:14px}
+  .bg-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 0;justify-items:center}
+  .sw{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.05);outline:2.5px solid transparent;outline-offset:3px;transition:outline-color .2s}
+  .sw.sel{outline-color:var(--accent)}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .chip{background:var(--chip);border-radius:14px;padding:11px 4px;font-size:14px;color:var(--muted);transition:background .2s}
+  .chip.sel{background:#EADFC8;color:var(--ink);font-weight:500}
+  .decor-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .dec{font-size:28px;padding:6px 0;border-radius:14px;transition:background .2s,transform .15s}
+  .dec.sel{background:#EFE6D2}
+  .dec:active{transform:scale(.9)}
+  .basket-row{display:flex;justify-content:space-between;gap:4px}
+  .bsk{flex:1;max-width:36px;aspect-ratio:1;border-radius:10px;outline:2.5px solid transparent;outline-offset:2.5px;transition:outline-color .2s}
+  .bsk.sel{outline-color:var(--accent)}
+
+  /* ---------- 05 Istaklar ---------- */
+  .wish-bg{position:fixed;left:50%;bottom:-20px;transform:translateX(-50%);width:min(460px,100%);pointer-events:none;z-index:0;opacity:.55}
+  #scr-wishes > *:not(.wish-bg){position:relative;z-index:1}
+  .wishes{display:flex;flex-direction:column;gap:12px}
+  .wish{background:rgba(255,255,255,.88);border-radius:24px;padding:12px 14px;display:flex;align-items:center;gap:14px;text-align:left;width:100%;transition:transform .15s}
+  .wish:active{transform:scale(.98)}
+  .wish .ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .wish .ic svg{width:26px;height:26px}
+  .wish h5{font-size:17px;font-weight:600;color:var(--ink)}
+  .wish p{font-size:14px;color:var(--muted);margin-top:2px;word-break:break-word}
+  .add-wish{border:2px dashed #D5C7A9;border-radius:22px;padding:18px;font-size:17px;font-weight:600;color:var(--accent);background:rgba(255,255,255,.35)}
+  .empty-note{text-align:center;color:var(--muted);font-size:14.5px;padding:8px 10px 4px}
+
+  /* ---------- 07 Muhrlangan ---------- */
+  .s-head{display:flex;align-items:center;gap:12px}
+  .s-head .av{width:46px;height:46px;border-radius:50%;background:#F3D3BE;display:flex;align-items:center;justify-content:center;font-weight:700;color:#7B3A44;overflow:hidden;flex-shrink:0}
+  .s-head .av img{width:100%;height:100%;object-fit:cover}
+  .s-head h3{font-size:18px;font-weight:600;color:var(--ink)}
+  .s-head p{font-size:14px;color:var(--muted)}
+  .s-head .mini-btns{margin-left:auto;display:flex;gap:8px}
+  .mini{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center}
+  .mini svg{width:19px;height:19px}
+  .symbol{width:100%;max-width:330px;margin:10px auto 0;display:block}
+  .count-pill{align-self:center;background:var(--white);border-radius:999px;padding:8px 18px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;margin-top:4px}
+  .sealed-title{font-size:25px;font-weight:600;color:var(--accent);text-align:center;margin-top:18px}
+  .sealed-sub{font-size:15px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.45}
+  .floaty{animation:floaty 4s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .twinkle{animation:tw 2.4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+
+  /* ---------- Varaq (bottom sheet) ---------- */
+  .sheet-bg{position:fixed;inset:0;background:rgba(40,35,25,.38);z-index:30;display:none;align-items:flex-end;justify-content:center}
+  .sheet-bg.show{display:flex;animation:fade .2s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{background:var(--bg);width:100%;max-width:460px;border-radius:28px 28px 0 0;padding:12px 20px 26px;max-height:92vh;overflow-y:auto;animation:up .28s ease}
+  @keyframes up{from{transform:translateY(40px)}to{transform:none}}
+  .sheet .grab{width:44px;height:5px;border-radius:3px;background:#D8CDB4;margin:0 auto 14px}
+  .sheet h3{font-size:21px;color:var(--accent);text-align:center;margin-bottom:14px}
+  .sheet p.c{text-align:center;color:var(--muted)}
+  .field{margin-bottom:14px}
+  .field label{display:flex;justify-content:space-between;font-size:14.5px;font-weight:500;color:var(--accent);margin-bottom:6px}
+  .field label small{color:var(--muted);font-weight:400}
+  .field input,.field textarea,.field select{width:100%;border:none;border-radius:16px;background:var(--white);padding:13px 14px;font-size:16px;color:var(--ink);outline:none;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
+  .field input:focus,.field textarea:focus,.field select:focus{box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .field textarea{resize:none;height:84px;line-height:1.4}
+  .row{display:flex;gap:10px}
+  .row > *{flex:1}
+  .photo-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .photo-row .avatar{width:64px;height:64px;font-size:26px}
+  .photo-row .pbtns{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .link-btn{color:var(--accent);font-weight:500;font-size:15px;padding:4px 0}
+  .link-btn.red{color:#B2544F}
+  .icon-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .icon-opt{aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center;outline:2.5px solid transparent;outline-offset:2px}
+  .icon-opt svg{width:24px;height:24px}
+  .icon-opt.sel{outline-color:var(--accent)}
+
+  /* 06 havola xabari ko'rinishi */
+  .msg-card{background:var(--white);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin:4px 0 6px}
+  .msg-card .pic{height:170px;display:flex;align-items:center;justify-content:center}
+  .msg-card .pic svg{height:150px}
+  .msg-card .txt{padding:14px 16px 6px;font-size:15px;line-height:1.45;color:var(--ink);white-space:pre-line}
+  .msg-card .txt b{font-weight:600}
+  .msg-card .tbtn{margin:8px 12px 12px;background:#E8EEDF;border-radius:14px;padding:12px;text-align:center;font-weight:600;color:#3F6B2A}
+
+  /* Sozlamalar */
+  .set-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+  .set{background:var(--white);border-radius:20px;padding:17px 18px;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:500;color:var(--ink);text-align:left;width:100%}
+  .set .r{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  .set .minidot{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.08)}
+  .set.danger{color:#B2544F}
+
+  .soon{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+  .soon .em{font-size:60px;animation:floaty 3s ease-in-out infinite}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#3B2E2C;color:#FFF8EE;padding:11px 18px;border-radius:14px;font-size:14.5px;z-index:50;opacity:0;transition:.25s;pointer-events:none;max-width:86%;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <button class="gear" id="gear" aria-label="Sozlamalar" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+
+  <!-- ============ 01 ILOVA RANGI ============ -->
+  <section class="screen center" id="scr-color">
+    <h1 class="title">Ilova rangini tanlang</h1>
+    <p class="subtitle">Keyin sozlamalardan o'zgartirish mumkin</p>
+    <div class="color-card" id="colorGrid"></div>
+    <button class="btn" id="colorNext" disabled>Davom etish</button>
+  </section>
+
+  <!-- ============ 02 QAYSI KUN ============ -->
+  <section class="screen center" id="scr-day">
+    <h1 class="title">Qaysi kun uchun?</h1>
+    <p class="subtitle">Sovg'a qaysi kunga atalgan?</p>
+    <div class="day-grid" id="dayGrid"></div>
+  </section>
+
+  <!-- ============ 03 BERAMAN / YIG'AMAN ============ -->
+  <section class="screen center" id="scr-mode">
+    <div class="big-em" id="modeEmoji">🎂</div>
+    <h1 class="title" id="modeDay">Tug'ilgan kun</h1>
+    <p class="subtitle">Nima qilmoqchisiz?</p>
+    <div class="modes">
+      <button class="mode" data-mode="give" id="giveCard">
+        <span class="em" id="giveIco"></span>
+        <div><h3>Sovg'a bermoqchiman</h3><p>Do'stingizga sovg'a yuboring</p></div>
+      </button>
+      <button class="mode" data-mode="collect" id="collectCard">
+        <span class="em" id="collectIco"></span>
+        <div><h3>Sovg'a yig'moqchiman</h3><p>Havolangizni do'stlarga yuboring</p></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ 04 PROFIL ============ -->
+  <section class="screen" id="scr-profile">
+    <div class="head">
+      <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><h1>Profilingiz</h1><p>Do'stlaringiz shuni ko'radi</p></div>
+    </div>
+    <span class="mode-pill" data-pill></span>
+
+    <button class="p-card" id="pCard">
+      <div class="avatar-wrap" id="pAvatarWrap"></div>
+      <div class="info">
+        <h2 id="pName"></h2>
+        <div class="bio" id="pBio"></div>
+        <div class="date" id="pDate"></div>
+      </div>
+      <span class="edit"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>
+      <div class="decor" id="pDecor"></div>
+    </button>
+
+    <div class="panel"><h4>Profil foni</h4><div class="bg-grid" id="bgGrid"></div></div>
+    <div class="panel"><h4>Rasm ramkasi</h4><div class="chips" id="frameChips"></div></div>
+    <div class="panel"><h4>Bezaklar <small>· 3 tagacha</small></h4><div class="decor-grid" id="decorGrid"></div></div>
+    <div class="panel"><h4>Savat rangi</h4><div class="basket-row" id="basketRow"></div></div>
+
+    <div class="bottom-btn"><button class="btn" id="profileNext">Davom etish</button></div>
+  </section>
+
+  <!-- ============ 05 ISTAKLAR ============ -->
+  <section class="screen" id="scr-wishes">
+    <svg class="wish-bg" viewBox="0 0 400 420" aria-hidden="true">
+      <defs>
+        <filter id="wc" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+        <radialGradient id="glow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#F7E08A" stop-opacity=".9"/><stop offset=".6" stop-color="#F6E7B0" stop-opacity=".45"/><stop offset="1" stop-color="#F8F2E0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="150" r="190" fill="url(#glow)"/>
+      <g filter="url(#wc)">
+        <path d="M140 40 Q200 20 260 40 L290 150 Q200 170 110 150 Z" fill="#F2C9C4"/>
+        <ellipse cx="200" cy="140" rx="55" ry="18" fill="#FAE6A6"/>
+        <path d="M193 160 Q188 250 196 330 L206 330 Q212 250 207 160 Z" fill="#D7A97C"/>
+        <ellipse cx="200" cy="345" rx="70" ry="18" fill="#D3A377"/>
+        <path d="M300 330 Q330 290 360 300" stroke="#9CC9A6" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <circle cx="70" cy="300" r="6" fill="#EBC860"/><circle cx="90" cy="380" r="5" fill="#EBC860"/>
+      </g>
+    </svg>
+    <div class="head">
+      <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><h1>Istaklar ro'yxatim</h1><p id="wishCount">0 / 10 ta istak</p></div>
+    </div>
+    <span class="mode-pill" data-pill></span>
+    <div class="wishes" id="wishList"></div>
+    <button class="add-wish" id="addWish" style="margin-top:12px">+ Istak qo'shish</button>
+    <p class="empty-note" id="wishNote">Istaklar ro'yxati ixtiyoriy. Do'stlaringiz nima sovg'a qilishni bilmay qolsa, shu yerga qarashadi.</p>
+    <div class="bottom-btn"><button class="btn" id="wishesNext">Davom etish</button></div>
+  </section>
+
+  <!-- ============ 07 MUHRLANGAN SAVAT ============ -->
+  <section class="screen" id="scr-sealed">
+    <div class="s-head">
+      <button class="back" data-back aria-label="Orqaga" style="width:46px;height:46px;border-radius:14px"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div><h3 id="sTitle">Mening savatim</h3><p id="sDate"></p></div>
+      <div class="mini-btns">
+        <button class="mini" id="sProfile" aria-label="Profil"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+        <button class="mini" id="sWishes" aria-label="Istaklar"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></button>
+      </div>
+    </div>
+    <div id="symbolBox"></div>
+    <div class="count-pill" id="countPill"></div>
+    <div class="sealed-title" id="sealedTitle">Savat muhrlangan</div>
+    <div class="sealed-sub" id="sealedSub"></div>
+    <div class="bottom-btn"><button class="btn" id="shareBtn">Havolani do'stlarga yuborish</button></div>
+  </section>
+
+  <!-- ============ VAQTINCHA (keyingi qadamlar) ============ -->
+  <section class="screen" id="scr-next">
+    <div class="head">
+      <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><h1 id="nextTitle">Sovg'a berish</h1><p>Tez orada</p></div>
+    </div>
+    <span class="mode-pill" data-pill></span>
+    <div class="soon"><div class="em">🎁</div><p class="subtitle">Bu bo'lim 3-qadamda yoziladi ✨</p></div>
+  </section>
+
+  <!-- ============ SOZLAMALAR ============ -->
+  <section class="screen" id="scr-settings">
+    <div class="head">
+      <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="grow"><h1>Sozlamalar</h1></div>
+    </div>
+    <div class="set-list">
+      <button class="set" id="setColor">Ilova rangi <span class="r"><span id="setColorName"></span><span class="minidot" id="setColorDot"></span></span></button>
+      <button class="set" id="setCity">Shahar <span class="r" id="setCityName">Tanlanmagan</span></button>
+      <button class="set" id="setChannel">izumi kanali <span class="r">@izumidan</span></button>
+      <button class="set" id="setFeedback">Fikr bildirish <span class="r">›</span></button>
+      <button class="set danger" id="setDelete">Hisobni o'chirish</button>
+    </div>
+  </section>
+
+  <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
+  <div class="toast" id="toast"></div>
+  <input type="file" id="photoInput" accept="image/*" hidden>
+</div>
+
+<script>
+/* 03-ekran kartochkalari foni — har birida boshqa rang */
+const MODE_BG = {
+  birthday:  {give:'#FBE0C6', collect:'#F6D4DC'}, // shaftoli / atirgul
+  ramazon:   {give:'#E4E5EC', collect:'#B9C4DF'}, // kumush / tun moviy
+  qurbon:    {give:'#F3D2C8', collect:'#DCEACB'}, // terrakota / maysa
+  graduation:{give:'#DCCBEA', collect:'#CFE0EC'}, // binafsha / moviy
+  wedding:   {give:'#EFE6D6', collect:'#D8ECE4'}, // qaymoq / yalpiz
+  random:    {give:'#FFF1C1', collect:'#F7C7A0'}  // och sariq / o'rik
+};
+/* Har bir kun uchun 03-ekrandagi belgilar */
+const ICONS = {
+/* ---------- TUG'ILGAN KUN ---------- */
+birthday_give: `<svg viewBox="0 0 64 64">
+  <defs><path id="hrt" d="M32 50 C18 41 10 34 10 25 C10 18 15 14 21 14 C26 14 30 17 32 21 C34 17 38 14 43 14 C49 14 54 18 54 25 C54 34 46 41 32 50Z"/></defs>
+  <ellipse cx="32" cy="58" rx="22" ry="3.5" fill="#E6D7C3"/>
+  <use href="#hrt" y="8" fill="#D98E9D"/><use href="#hrt" y="6" fill="#DE97A5"/><use href="#hrt" y="4" fill="#E3A1AE"/><use href="#hrt" y="2" fill="#E8ABB7"/>
+  <use href="#hrt" fill="#F7D6DD"/>
+  <path d="M14 29 q3 4 6 0 q3 4 6 0 q3 4 6 0 q3 4 6 0 q3 4 6 0 q3 4 6 0" stroke="#FBE9ED" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/>
+  <circle cx="23" cy="24" r="3" fill="#E0505F"/><circle cx="41" cy="24" r="3" fill="#E0505F"/><path d="M22 21.5 l1 -1.8 l1 1.8z M40 21.5 l1 -1.8 l1 1.8z" fill="#6E9B56"/>
+  <rect x="30.5" y="10" width="3" height="13" rx="1.2" fill="#9CC3E6"/>
+  <path d="M32 3 C34.5 6 34.5 8.5 32 9.5 C29.5 8.5 29.5 6 32 3Z" fill="#F2B84B"/>
+</svg>`,
+birthday_collect: `<svg viewBox="0 0 64 64">
+  <rect x="14" y="16" width="15" height="15" rx="2" fill="#9CC3E6"/><rect x="20.5" y="16" width="2.5" height="15" fill="#F7F1E3"/>
+  <rect x="27" y="10" width="13" height="20" rx="2" fill="#F3A9B5"/><rect x="32.2" y="10" width="2.5" height="20" fill="#F7F1E3"/>
+  <path d="M33.5 10 c-4 -5 -8 -2 -4 0z M33.5 10 c4 -5 8 -2 4 0z" fill="#F7F1E3"/>
+  <rect x="38" y="19" width="13" height="12" rx="2" fill="#C8E6D3"/><rect x="43.3" y="19" width="2.4" height="12" fill="#E0505F" opacity=".75"/>
+  <path d="M8 30 H56 L51 56 Q50 59 47 59 H17 Q14 59 13 56 Z" fill="#D9A86C"/>
+  <rect x="7" y="27" width="50" height="6" rx="3" fill="#C48E52"/>
+  <path d="M11.5 40 H52.5 M12.8 48 H51.2" stroke="#B57E45" stroke-width="1.6"/>
+  <path d="M22 33 V58 M32 33 V59 M42 33 V58" stroke="#B57E45" stroke-width="1.6"/>
+</svg>`,
+
+/* ---------- RAMAZON HAYITI ---------- */
+ramazon_give: `<svg viewBox="0 0 64 64">
+  <circle cx="32" cy="24" r="20" fill="#FBE7A6" opacity=".55"/>
+  <path d="M20 30 L25 12 H39 L44 30 Z" fill="#F6E1B8"/>
+  <path d="M20 30 L25 12 H39 L44 30 Z" fill="none" stroke="#E5C68E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M22 26 H42" stroke="#F0CF8A" stroke-width="2"/>
+  <rect x="30.5" y="30" width="3" height="20" rx="1.5" fill="#C9A27A"/>
+  <path d="M33 38 q4 1 5 4" stroke="#C9A27A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="32" cy="53" rx="12" ry="4" fill="#B9906A"/>
+  <ellipse cx="32" cy="51.5" rx="10" ry="2.6" fill="#D2AE88"/>
+</svg>`,
+ramazon_collect: `<svg viewBox="0 0 64 64">
+  <path d="M38 8 A24 24 0 1 0 54 44 A19 19 0 1 1 38 8Z" fill="#F5D36B"/>
+  <path d="M38 8 A24 24 0 1 0 54 44" fill="none" stroke="#E9BE45" stroke-width="1.5" opacity=".6"/>
+  <circle cx="22" cy="28" r="2.6" fill="#EBC253" opacity=".7"/><circle cx="27" cy="43" r="1.8" fill="#EBC253" opacity=".7"/>
+  <path d="M50 14 l1.3 3 l3 1.3 l-3 1.3 l-1.3 3 l-1.3 -3 l-3 -1.3 l3 -1.3z" fill="#F5D36B"/>
+  <path d="M55 28 l.9 2 l2 .9 l-2 .9 l-.9 2 l-.9 -2 l-2 -.9 l2 -.9z" fill="#F5D36B"/>
+</svg>`,
+
+/* ---------- QURBON HAYITI ---------- */
+qurbon_give: `<svg viewBox="0 0 64 64">
+  <path d="M32 2 v5" stroke="#9A7A4E" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="8" r="2.6" fill="none" stroke="#9A7A4E" stroke-width="2"/>
+  <path d="M20 18 Q32 6 44 18 Z" fill="#C89A55"/>
+  <rect x="18" y="17" width="28" height="4" rx="2" fill="#B5864A"/>
+  <path d="M20 21 H44 L42 48 H22 Z" fill="#D9AE68"/>
+  <path d="M24 24 H40 L38.6 45 H25.4 Z" fill="#FCE3A0"/>
+  <circle cx="32" cy="36" r="6" fill="#FFF3C8"/>
+  <path d="M32 31 C34.5 34 34.5 37 32 39 C29.5 37 29.5 34 32 31Z" fill="#F2A84B"/>
+  <path d="M32 24 V45" stroke="#D9AE68" stroke-width="1.6" opacity=".5"/>
+  <rect x="18" y="47" width="28" height="5" rx="2.5" fill="#B5864A"/>
+  <path d="M24 52 H40 L37 58 H27 Z" fill="#C89A55"/>
+</svg>`,
+qurbon_collect: `<svg viewBox="0 0 64 64">
+  <rect x="21" y="44" width="4" height="12" rx="2" fill="#7B7A80"/><rect x="39" y="44" width="4" height="12" rx="2" fill="#7B7A80"/>
+  <g fill="#FFFFFF" stroke="#E6E2DA" stroke-width="1.2">
+    <circle cx="20" cy="34" r="8"/><circle cx="28" cy="27" r="8"/><circle cx="38" cy="27" r="8"/><circle cx="45" cy="35" r="8"/>
+    <circle cx="38" cy="43" r="8"/><circle cx="26" cy="43" r="8"/><circle cx="32" cy="35" r="9"/>
+  </g>
+  <ellipse cx="13" cy="33" rx="8" ry="9" fill="#8E8C93"/>
+  <ellipse cx="9" cy="25" rx="4.5" ry="2.4" fill="#8E8C93" transform="rotate(-25 9 25)"/>
+  <circle cx="10.5" cy="32" r="1.4" fill="#2F2B2B"/>
+  <ellipse cx="9" cy="37" rx="2" ry="1.2" fill="#F3B7C0"/>
+  <circle cx="14" cy="24" r="4" fill="#FFFFFF"/>
+</svg>`,
+
+/* ---------- BITIRUV KUNI ---------- */
+graduation_give: `<svg viewBox="0 0 64 64">
+  <g transform="rotate(-28 32 32)">
+    <rect x="8" y="24" width="48" height="16" rx="8" fill="#FFF6E4"/>
+    <ellipse cx="54" cy="32" rx="4" ry="8" fill="#F1E4C8"/>
+    <ellipse cx="54" cy="32" rx="1.6" ry="4" fill="#E2D0AC"/>
+    <path d="M16 26 Q14 32 16 38" stroke="#EDE0C4" stroke-width="1.4" fill="none"/>
+    <rect x="28" y="23.5" width="7" height="17" fill="#D9545E"/>
+  </g>
+  <path d="M30 37 L24 54 L29 51 L31 56 L34 39 Z" fill="#C8434E"/>
+  <path d="M35 37 L41 52 L36 50 L35 55 L32 39 Z" fill="#D9545E"/>
+  <circle cx="32.5" cy="35" r="4.2" fill="#E8636D"/><circle cx="32.5" cy="35" r="1.8" fill="#C8434E"/>
+</svg>`,
+graduation_collect: `<svg viewBox="0 0 64 64">
+  <path d="M18 30 V42 Q32 50 46 42 V30" fill="#F4F1EC" stroke="#DCD6CC" stroke-width="1.4"/>
+  <path d="M32 14 L60 26 L32 38 L4 26 Z" fill="#FFFFFF" stroke="#DCD6CC" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="32" cy="26" r="2.4" fill="#E8E2D8"/>
+  <path d="M32 26 L50 33 V46" stroke="#E8C46A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M47.5 45 h5 l1.5 9 h-8z" fill="#F0CE72"/>
+</svg>`,
+
+/* ---------- NIKOH KUNI ---------- */
+wedding_give: `<svg viewBox="0 0 64 64">
+  <path d="M12 26 L18 8 H46 L52 26 Z" fill="#E4A4B0"/>
+  <path d="M16 24 L20 11 H44 L48 24 Z" fill="#F3D3DA"/>
+  <rect x="10" y="26" width="44" height="26" rx="5" fill="#D98E9D"/>
+  <rect x="10" y="26" width="44" height="6" fill="#C97B8B"/>
+  <path d="M18 32 Q32 40 46 32" fill="#F7E2E7"/>
+  <ellipse cx="32" cy="34" rx="7" ry="3" fill="#E8C2CB"/>
+  <circle cx="32" cy="30" r="8" fill="none" stroke="#E9C060" stroke-width="3.2"/>
+  <path d="M28 21.5 L32 16.5 L36 21.5 L32 24.5 Z" fill="#CFEAF7" stroke="#9FCBE3" stroke-width="1"/>
+  <path d="M18 36 Q32 42 46 36" fill="#E8C2CB"/>
+</svg>`,
+wedding_collect: `<svg viewBox="0 0 64 64">
+  <path d="M24 32 V18 M32 32 V12 M40 32 V18" stroke="#7FA66A" stroke-width="2.2"/>
+  <path d="M32 22 q-6 -2 -7 -7 q6 1 7 7z M40 24 q6 -3 7 -8 q-6 1 -7 8z" fill="#9CC283"/>
+  <g fill="#FFFFFF">${[0,72,144,216,288].map(a=>`<ellipse cx="32" cy="7" rx="3" ry="4.2" transform="rotate(${a} 32 11)"/>`).join('')}</g>
+  <circle cx="32" cy="11" r="2.6" fill="#F2C94C"/>
+  <circle cx="23" cy="17" r="6" fill="#F3A9B5"/><circle cx="23" cy="17" r="3" fill="#E58C9C"/>
+  <circle cx="41" cy="17" r="6" fill="#DCCBEA"/><circle cx="41" cy="17" r="3" fill="#C2A9DA"/>
+  <path d="M10 32 H54 L49 54 Q48 58 44 58 H20 Q16 58 15 54 Z" fill="#D9A86C"/>
+  <rect x="9" y="29" width="46" height="6" rx="3" fill="#C48E52"/>
+  <path d="M13 42 H51 M14.5 50 H49.5 M24 35 V58 M32 35 V58 M40 35 V58" stroke="#B57E45" stroke-width="1.5"/>
+</svg>`,
+
+/* ---------- SABABSIZ SOVG'A KUNI ---------- */
+random_give: `<svg viewBox="0 0 64 64">
+  <path d="M32 34 V60" stroke="#7FA66A" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M32 50 Q20 46 16 34 Q28 36 32 50Z" fill="#9CC283"/>
+  <path d="M32 46 Q44 40 47 30 Q36 33 32 46Z" fill="#8DB874"/>
+  <path d="M20 14 Q20 34 32 36 Q44 34 44 14 L38 20 L32 8 L26 20 Z" fill="#F3A9B5"/>
+  <path d="M26 20 L32 8 L38 20 Q36 32 32 36 Q28 32 26 20Z" fill="#F7C4CD"/>
+  <path d="M20 14 L26 20 Q26 30 32 36 Q22 34 20 14Z" fill="#E88D9E"/>
+</svg>`,
+random_collect: `<svg viewBox="0 0 64 64">
+  <g fill="#FFFFFF" stroke="#ECE6DA" stroke-width="1">
+    ${Array.from({length:14},(_,i)=>`<ellipse cx="32" cy="13" rx="4.2" ry="11" transform="rotate(${i*360/14} 32 32)"/>`).join('')}
+  </g>
+  <circle cx="32" cy="32" r="9.5" fill="#F2C24C"/>
+  <circle cx="32" cy="32" r="9.5" fill="none" stroke="#E2A92F" stroke-width="1.4"/>
+  <g fill="#E2A92F" opacity=".7"><circle cx="29" cy="29" r="1"/><circle cx="35" cy="30" r="1"/><circle cx="31" cy="35" r="1"/><circle cx="35" cy="35" r="1"/><circle cx="28" cy="33" r="1"/></g>
+</svg>`
+};
+
+
+/* =========================================================
+   MA'LUMOTLAR
+   ========================================================= */
+const COLORS = [
+  {id:'qaymoq',name:'Qaymoq',hex:'#FFF8EE'},{id:'atirgul',name:'Atirgul',hex:'#F4C6CF'},
+  {id:'qulupnay',name:'Qulupnay',hex:'#F3A9B5'},{id:'shaftoli',name:'Shaftoli',hex:'#F7CDB0'},
+  {id:'vanil',name:'Vanil',hex:'#F6E7C1'},{id:'limon',name:'Limon',hex:'#F6E58D'},
+  {id:'pista',name:'Pista',hex:'#D6E4B5'},{id:'yalpiz',name:'Yalpiz',hex:'#C8E6D3'},
+  {id:'osmon',name:'Osmon',hex:'#C9E0F2'},{id:'lavanda',name:'Lavanda',hex:'#DCCBEA'},
+  {id:'shokolad',name:'Shokolad',hex:'#8B5E3C'},{id:'sutli',name:'Sutli qahva',hex:'#C8A27E'}
+];
+const DAYS = [
+  {id:'birthday',  name:"Tug'ilgan kun",        emoji:'🎂', color:'#EFC6CC', hayit:false},
+  {id:'ramazon',   name:'Ramazon hayiti',       emoji:'🌙', color:'#E1E3E7', hayit:true},
+  {id:'qurbon',    name:'Qurbon hayiti',        emoji:'🐑', color:'#D5E6D3', hayit:true},
+  {id:'graduation',name:'Bitiruv kuni',         emoji:'🎓', color:'#CFE0EC', hayit:false},
+  {id:'random',    name:"Sababsiz sovg'a kuni", emoji:'🎀', color:'#EDD9A0', hayit:false},
+  {id:'wedding',   name:'Nikoh kuni',           emoji:'💍', color:'#F3D3BE', hayit:false}
+];
+// Profil foni (dizayndagi tartibda: 6 tadan 2 qator)
+const PROFILE_BG = ['#FFF8EE','#F4C6CF','#F7CDB0','#F6E7C1','#C8E6D3','#C9E0F2','#DCCBEA','#C8A27E','#F3A9B5','#F6E58D','#D6E4B5','#8B5E3C'];
+const FRAMES = [{id:'oddiy',name:'Oddiy'},{id:'gul',name:'Gulchambar'},{id:'muhr',name:'Muhr'}];
+const DECORS = ['🎈','🌸','🌵','🫖','📚','⭐','🧁','🌙','🎀','🍓'];
+// Savat ranglari — sharlar rangida, 8 ta
+const BASKETS = [
+  {id:'jigar',name:'Jigarrang',hex:'#D9A86C'},{id:'tjigar',name:"To'q jigarrang",hex:'#C48E52'},
+  {id:'sariq',name:'Sariq',hex:'#E3B65A'},{id:'qizil',name:'Qizil',hex:'#D98A78'},
+  {id:'moviy',name:'Moviy',hex:'#7DA1C4'},{id:'yashil',name:'Yashil',hex:'#91AF72'},
+  {id:'binafsha',name:'Binafsha',hex:'#B08CA6'},{id:'firuza',name:'Firuza',hex:'#7FA89E'}
+];
+const BALLOONS = ['#D98A78','#7DA1C4','#E3B65A','#91AF72','#B08CA6','#7FA89E','#E1A473','#D98A78'];
+const MONTHS = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentyabr','oktyabr','noyabr','dekabr'];
+const CITIES = ['Toshkent','Andijon','Buxoro','Farg\'ona','Guliston','Jizzax','Namangan','Navoiy','Nukus','Qarshi','Samarqand','Termiz','Urganch'];
+
+// Istak belgilari (chiziqli, dizayndagidek)
+const WISH_ICONS = {
+  kitob:   {bg:'#EFCBC2', c:'#7A2E3A', d:'<path d="M3 5.5c3-1 6-1 9 1v13c-3-2-6-2-9-1z"/><path d="M21 5.5c-3-1-6-1-9 1v13c3-2 6-2 9-1z"/>'},
+  sham:    {bg:'#F1DC9E', c:'#6B4A1E', d:'<rect x="8" y="10" width="8" height="11" rx="1.5"/><path d="M12 10V7"/><path d="M12 2.5c1.3 1.5 1.3 2.8 0 3.6-1.3-.8-1.3-2.1 0-3.6z"/>'},
+  quloqchin:{bg:'#E3CFC8', c:'#2E3466', d:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.6"/><rect x="17" y="14" width="4" height="7" rx="1.6"/>'},
+  kaktus:  {bg:'#D2E2C0', c:'#2C5134', d:'<path d="M8 14h8l-1.5 7h-5z"/><path d="M12 14V5"/><circle cx="12" cy="4" r="1.2"/><path d="M12 9c-2 0-3-1-3-3"/>'},
+  krujka:  {bg:'#C9DCE8', c:'#1F3B5A', d:'<path d="M4 7h12v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/>'},
+  kiyim:   {bg:'#DCCBEA', c:'#4A2E66', d:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c0 2-1.5 3-4 3S8 5 8 3z"/>'},
+  atir:    {bg:'#F4C6CF', c:'#7A2E4A', d:'<rect x="6" y="10" width="12" height="11" rx="3"/><path d="M10 10V7h4v3"/><path d="M9 5h6"/>'},
+  soat:    {bg:'#D6E4B5', c:'#3B4E1E', d:'<circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1.5"/><path d="M9 6.5 10 2h4l1 4.5M9 17.5 10 22h4l1-4.5"/>'},
+  sumka:   {bg:'#F7CDB0', c:'#6E3A1E', d:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'},
+  sovga:   {bg:'#F3D3BE', c:'#7A3A2A', d:'<rect x="4" y="9" width="16" height="12" rx="1.5"/><path d="M3 9h18M12 9v12"/><path d="M12 9c-2-4-6-3-4 0M12 9c2-4 6-3 4 0"/>'},
+  kamera:  {bg:'#E1E3E7', c:'#3A3F4A', d:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-3h4l1.5 3"/>'},
+  yulduz:  {bg:'#F6E58D', c:'#6B5A12', d:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'}
+};
+
+/* =========================================================
+   RANG HISOBI
+   ========================================================= */
+function hexToRgb(h){ h=h.replace('#',''); return [0,2,4].map(i=>parseInt(h.substr(i,2),16)); }
+function rgbToHex(r,g,b){ return '#'+[r,g,b].map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join(''); }
+function rgbToHsl(r,g,b){ r/=255;g/=255;b/=255; const mx=Math.max(r,g,b),mn=Math.min(r,g,b); let h=0,s=0; const l=(mx+mn)/2;
+  if(mx!==mn){ const d=mx-mn; s=l>.5?d/(2-mx-mn):d/(mx+mn); h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4; h/=6; } return [h,s,l]; }
+function hslToHex(h,s,l){ const f=(p,q,t)=>{ if(t<0)t+=1; if(t>1)t-=1; if(t<1/6)return p+(q-p)*6*t; if(t<1/2)return q; if(t<2/3)return p+(q-p)*(2/3-t)*6; return p; };
+  let r,g,b; if(s===0){r=g=b=l;} else { const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q; r=f(p,q,h+1/3); g=f(p,q,h); b=f(p,q,h-1/3); } return rgbToHex(r*255,g*255,b*255); }
+function shade(hex,f){ const [r,g,b]=hexToRgb(hex); return rgbToHex(r*f,g*f,b*f); }
+function isDark(hex){ const [r,g,b]=hexToRgb(hex); return (r*299+g*587+b*114)/1000 < 140; }
+function themeFor(id){
+  if(id==='qaymoq') return {bg:'#F8F2E0',accent:'#4E5B2C'};
+  const c=COLORS.find(x=>x.id===id); const [r,g,b]=hexToRgb(c.hex); const mix=.62;
+  const bg=rgbToHex(r+(255-r)*mix,g+(255-g)*mix,b+(255-b)*mix);
+  const [h,s]=rgbToHsl(r,g,b);
+  return {bg, accent:hslToHex(h,Math.min(.42,Math.max(.28,s*.55)),.36)};
+}
+
+/* =========================================================
+   HOLAT VA SAQLASH
+   (hozircha telefon xotirasida; 5-qadamda Supabase'ga ulanadi)
+   ========================================================= */
+const tg = window.Telegram ? window.Telegram.WebApp : null;
+const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+const state = { color:null, day:null, mode:null, city:null };
+let store = { profile:null, days:{} };   // profil umumiy, sana va istaklar har kun uchun alohida
+const navStack = []; let current=null; let colorFromSettings=false;
+
+function cloudOk(){ try{ return tg && tg.CloudStorage && tg.isVersionAtLeast('6.9'); }catch(e){ return false; } }
+function save(){
+  const settings=JSON.stringify({color:state.color, city:state.city});
+  try{ localStorage.setItem('sq_settings',settings); localStorage.setItem('sq_store',JSON.stringify(store)); }catch(e){}
+  try{ if(cloudOk()) tg.CloudStorage.setItem('sq_settings',settings); }catch(e){}
+}
+function loadLocal(){
+  try{ const s=JSON.parse(localStorage.getItem('sq_store')||'null'); if(s) store=s; }catch(e){}
+  try{ return JSON.parse(localStorage.getItem('sq_settings')||'null'); }catch(e){ return null; }
+}
+function loadCloud(){ return new Promise(res=>{ try{ if(!cloudOk()) return res(null);
+  tg.CloudStorage.getItem('sq_settings',(err,val)=>{ if(err||!val) return res(null); try{ res(JSON.parse(val)); }catch(e){ res(null); } }); }catch(e){ res(null); } }); }
+
+function defaultProfile(){
+  const name = tgUser ? [tgUser.first_name].filter(Boolean).join(' ') : '';
+  return { name, bio:'', photo:(tgUser && tgUser.photo_url) || '', bg:'#F4C6CF', frame:'oddiy', decor:[], basket:'jigar' };
+}
+function prof(){ if(!store.profile) store.profile=defaultProfile(); if(!FRAMES.some(f=>f.id===store.profile.frame)) store.profile.frame='oddiy'; return store.profile; }
+function dayData(id=state.day){ if(!store.days[id]) store.days[id]={ dd:null, mm:null, wishes:[], sealed:false, gifts:0 }; return store.days[id]; }
+function userId(){ return tgUser ? String(tgUser.id) : (localStorage.getItem('sq_uid') || (()=>{ const u='u'+Math.random().toString(36).slice(2,10); try{localStorage.setItem('sq_uid',u);}catch(e){} return u; })()); }
+
+/* =========================================================
+   OVOZLAR (fon musiqasi yo'q)
+   ========================================================= */
+let actx=null;
+function ac(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return actx; }
+function sClick(){ const c=ac(); if(!c) return; const o=c.createOscillator(),g=c.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(620,c.currentTime); o.frequency.exponentialRampToValueAtTime(380,c.currentTime+.07);
+  g.gain.setValueAtTime(.16,c.currentTime); g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.09); o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime+.1); }
+function noise(dur,f1,f2,vol,q=1.2){ const c=ac(); if(!c) return; const len=c.sampleRate*dur,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/len);
+  const src=c.createBufferSource(); src.buffer=buf; const f=c.createBiquadFilter(); f.type='bandpass'; f.Q.value=q;
+  f.frequency.setValueAtTime(f1,c.currentTime); f.frequency.exponentialRampToValueAtTime(f2,c.currentTime+dur*.9);
+  const g=c.createGain(); g.gain.value=vol; src.connect(f).connect(g).connect(c.destination); src.start(); }
+function sShuv(){ noise(.32,500,2600,.11); }
+function sPaper(){ noise(.22,2500,4200,.07,.7); setTimeout(()=>noise(.16,3000,5000,.05,.7),120); }
+function haptic(){ try{ tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); }catch(e){} }
+
+/* =========================================================
+   EKRANLAR
+   ========================================================= */
+const SEALED_BG = { birthday:'#E6ECE9', ramazon:'#E3E5EE', qurbon:'#E5EEDF', graduation:'#E1EAF2', wedding:'#F5E7DF', random:'#F6EDD3' };
+function show(id,push=true){
+  if(current && push) navStack.push(current);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr-'+id).classList.add('active');
+  const prev=current; current=id; if(prev) sShuv();
+  document.getElementById('gear').style.display=(id==='day'||id==='mode')?'flex':'none';
+  document.body.style.background = id==='sealed' ? SEALED_BG[state.day] : '';
+  try{ if(tg){ const b = id==='sealed' ? SEALED_BG[state.day] : getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); tg.setHeaderColor&&tg.setHeaderColor(b); tg.setBackgroundColor&&tg.setBackgroundColor(b); } }catch(e){}
+  document.querySelectorAll('#scr-'+id+' [data-pill]').forEach(fillPill);
+  try{ if(tg&&tg.BackButton){ navStack.length?tg.BackButton.show():tg.BackButton.hide(); } }catch(e){}
+  window.scrollTo(0,0);
+}
+function back(){
+  if(!navStack.length) return;
+  const prev=navStack.pop();
+  if(prev==='day'){ state.day=null; state.mode=null; }
+  if(prev==='mode'){ state.mode=null; }
+  if(current==='color'&&colorFromSettings) colorFromSettings=false;
+  show(prev,false);
+}
+function modeText(){
+  const d=DAYS.find(x=>x.id===state.day); if(!d) return '';
+  if(state.friend) return `${d.emoji} ${d.name} · Siz ${state.friend}ga sovg'a ${state.sending?'yuboryapsiz':'bermoqchisiz'}`;
+  if(state.mode==='collect') return `${d.emoji} ${d.name} · Siz sovg'a yig'yapsiz (o'zingizga)`;
+  if(state.mode==='give') return `${d.emoji} ${d.name} · Siz sovg'a bermoqchisiz`;
+  return `${d.emoji} ${d.name}`;
+}
+function fillPill(el){ const d=DAYS.find(x=>x.id===state.day); el.textContent=modeText(); el.style.background=d?d.color:'#EFC6CC'; }
+
+/* =========================================================
+   01 RANG
+   ========================================================= */
+function applyColor(id){
+  const c=COLORS.find(x=>x.id===id); if(!c) return; const t=themeFor(id);
+  document.documentElement.style.setProperty('--bg',t.bg); document.documentElement.style.setProperty('--accent',t.accent);
+  try{ if(tg){ tg.setHeaderColor&&tg.setHeaderColor(t.bg); tg.setBackgroundColor&&tg.setBackgroundColor(t.bg); tg.setBottomBarColor&&tg.setBottomBarColor(t.bg); } }catch(e){}
+  document.getElementById('setColorName').textContent=c.name; document.getElementById('setColorDot').style.background=c.hex;
+}
+function buildColors(){
+  const grid=document.getElementById('colorGrid'); grid.innerHTML='';
+  COLORS.forEach(c=>{ const el=document.createElement('button'); el.className='c-item'+(state.color===c.id?' sel':'');
+    el.innerHTML=`<div class="dot" style="background:${c.hex}"></div><span>${c.name}</span>`;
+    el.onclick=()=>{ sClick(); haptic(); state.color=c.id; grid.querySelectorAll('.c-item').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); applyColor(c.id); document.getElementById('colorNext').disabled=false; };
+    grid.appendChild(el); });
+  document.getElementById('colorNext').disabled=!state.color;
+}
+document.getElementById('colorNext').onclick=()=>{ sClick(); save(); if(colorFromSettings){ colorFromSettings=false; back(); return; } navStack.length=0; show('day',false); };
+
+/* =========================================================
+   02 KUN
+   ========================================================= */
+function buildDays(){
+  const grid=document.getElementById('dayGrid'); grid.innerHTML='';
+  DAYS.forEach(d=>{ const b=document.createElement('button'); b.className='day'; b.style.background=d.color;
+    const label = d.id==='random' ? "Sababsiz<br>sovg'a kuni" : (d.id==='graduation'||d.id==='wedding') ? d.name : d.name.replace(' ','<br>');
+    b.innerHTML=`<span class="em">${d.emoji}</span><span>${label}</span>`;
+    b.onclick=()=>{ sClick(); haptic(); state.day=d.id;
+      document.getElementById('modeEmoji').textContent=d.emoji; document.getElementById('modeDay').textContent=d.name;
+      document.getElementById('giveIco').innerHTML=ICONS[d.id+'_give']; document.getElementById('collectIco').innerHTML=ICONS[d.id+'_collect'];
+      document.getElementById('giveCard').style.background=MODE_BG[d.id].give; document.getElementById('collectCard').style.background=MODE_BG[d.id].collect;
+      show('mode'); };
+    grid.appendChild(b); });
+}
+
+/* =========================================================
+   03 REJIM
+   ========================================================= */
+document.querySelectorAll('[data-mode]').forEach(b=>{ b.onclick=()=>{ sClick(); haptic(); state.mode=b.dataset.mode;
+  if(state.mode==='give'){ show('next'); return; }
+  if(dayData().sealed){ renderSealed(); show('sealed'); } else { renderProfile(); show('profile'); } }; });
+
+/* =========================================================
+   04 PROFIL
+   ========================================================= */
+function initials(n){ return (n||'?').trim().charAt(0).toUpperCase() || '?'; }
+function avatarHTML(p){ return p.photo ? `<img src="${p.photo}" alt="">` : initials(p.name); }
+function frameSVG(type,bg){
+  const cx=52, cy=52, R=46, pal=['#C8E6D3','#DCCBEA','#F6E58D','#F7CDB0','#C9E0F2','#F4C6CF'];
+  if(type==='oddiy') return `<svg class="frame" viewBox="0 0 104 104"><circle cx="52" cy="52" r="39" fill="none" stroke="#fff" stroke-width="4"/></svg>`;
+  if(type==='gul'){ let s=''; for(let i=0;i<10;i++){ const a=i/10*Math.PI*2-Math.PI/2, x=cx+R*Math.cos(a), y=cy+R*Math.sin(a);
+      const la=a+Math.PI/10, lx=cx+R*Math.cos(la), ly=cy+R*Math.sin(la);
+      s+=`<ellipse cx="${lx}" cy="${ly}" rx="5" ry="2.4" fill="#9CC283" transform="rotate(${la*180/Math.PI+90} ${lx} ${ly})"/>`;
+      if(i%2===0){ const col=pal[(i/2)%pal.length]; for(let k=0;k<5;k++){ const pa=k/5*Math.PI*2; s+=`<circle cx="${x+4.4*Math.cos(pa)}" cy="${y+4.4*Math.sin(pa)}" r="4" fill="${col==='#F6E58D'?'#F4C6CF':col}"/>`; } s+=`<circle cx="${x}" cy="${y}" r="2.8" fill="#F2C94C"/>`; } }
+    return `<svg class="frame" viewBox="0 0 104 104"><circle cx="52" cy="52" r="${R}" fill="none" stroke="#9CC283" stroke-width="1.6" opacity=".7"/>${s}</svg>`; }
+  if(type==='muhr'){ let d=''; const n=22; for(let i=0;i<=n*2;i++){ const a=i/(n*2)*Math.PI*2, r=i%2?44:48.5; d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(2)+' '+(cy+r*Math.sin(a)).toFixed(2); }
+    const col=isDark(bg)?'#E8C9A8':shade(bg,.78);
+    return `<svg class="frame" viewBox="0 0 104 104"><path d="${d}Z" fill="${col}"/><circle cx="52" cy="52" r="40" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3" opacity=".8"/></svg>`; }
+  return '';
+}
+function dateText(dd,mm){ return (dd&&mm!=null) ? `${dd}-${MONTHS[mm]}` : ''; }
+function renderProfileCard(){
+  const p=prof(), d=dayData(), day=DAYS.find(x=>x.id===state.day);
+  const card=document.getElementById('pCard'); card.style.background=p.bg; card.classList.toggle('dark',isDark(p.bg));
+  document.getElementById('pAvatarWrap').innerHTML=frameSVG(p.frame,p.bg)+`<div class="avatar">${avatarHTML(p)}</div><span class="cam" id="pCam"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>`;
+  document.getElementById('pName').textContent=p.name||'Ismingiz';
+  document.getElementById('pBio').textContent=p.bio||"O'zingiz haqingizda bir-ikki so'z…";
+  const dt=dateText(d.dd,d.mm);
+  document.getElementById('pDate').textContent = dt ? `${day.emoji} ${dt}` : `${day.emoji} Sanani kiriting`;
+  document.getElementById('pDecor').innerHTML=p.decor.map(e=>`<span>${e}</span>`).join('');
+}
+function renderProfile(){
+  const p=prof();
+  const bg=document.getElementById('bgGrid'); bg.innerHTML='';
+  PROFILE_BG.forEach(h=>{ const b=document.createElement('button'); b.className='sw'+(p.bg===h?' sel':''); b.style.background=h;
+    b.onclick=()=>{ sClick(); p.bg=h; save(); renderProfile(); }; bg.appendChild(b); });
+  const fr=document.getElementById('frameChips'); fr.innerHTML='';
+  FRAMES.forEach(f=>{ const b=document.createElement('button'); b.className='chip'+(p.frame===f.id?' sel':''); b.textContent=f.name;
+    b.onclick=()=>{ sClick(); p.frame=f.id; save(); renderProfile(); }; fr.appendChild(b); });
+  const dg=document.getElementById('decorGrid'); dg.innerHTML='';
+  DECORS.forEach(e=>{ const b=document.createElement('button'); b.className='dec'+(p.decor.includes(e)?' sel':''); b.textContent=e;
+    b.onclick=()=>{ sClick(); haptic(); const i=p.decor.indexOf(e);
+      if(i>=0) p.decor.splice(i,1); else if(p.decor.length>=3){ toast('Bezaklar 3 tagacha'); return; } else p.decor.push(e);
+      save(); renderProfile(); }; dg.appendChild(b); });
+  const br=document.getElementById('basketRow'); br.innerHTML='';
+  BASKETS.forEach(k=>{ const b=document.createElement('button'); b.className='bsk'+(p.basket===k.id?' sel':''); b.style.background=k.hex; b.title=k.name;
+    b.onclick=()=>{ sClick(); p.basket=k.id; save(); renderProfile(); }; br.appendChild(b); });
+  renderProfileCard();
+}
+document.getElementById('pCard').onclick=(e)=>{ sClick();
+  if(e.target.closest('#pAvatarWrap')){ photoFromCard=true; document.getElementById('photoInput').click(); return; }
+  openProfileSheet(); };
+let photoFromCard=false;
+document.getElementById('profileNext').onclick=()=>{
+  sClick(); const p=prof(), d=dayData(), day=DAYS.find(x=>x.id===state.day);
+  if(!p.name.trim()){ toast('Ismingizni yozing'); openProfileSheet(); return; }
+  if(!d.dd){ toast('Sanani tanlang'); openProfileSheet(); return; }
+  if(day.hayit && !state.city){ toast('Shaharingizni tanlang'); openProfileSheet(); return; }
+  renderWishes(); show('wishes');
+};
+
+function openProfileSheet(){
+  const p=prof(), d=dayData(), day=DAYS.find(x=>x.id===state.day);
+  const dayOpts=Array.from({length:31},(_,i)=>`<option value="${i+1}" ${d.dd===i+1?'selected':''}>${i+1}</option>`).join('');
+  const monOpts=MONTHS.map((m,i)=>`<option value="${i}" ${d.mm===i?'selected':''}>${m}</option>`).join('');
+  const cityOpts=CITIES.map(c=>`<option ${state.city===c?'selected':''}>${c}</option>`).join('');
+  const dateLabel={birthday:"Tug'ilgan kuningiz",ramazon:'Hayit kuni',qurbon:'Hayit kuni',graduation:'Bitiruv kuni',wedding:'Nikoh kuni',random:"Sovg'a kuni"}[day.id];
+  openSheet(`
+    <h3>Profilni tahrirlash</h3>
+    <div class="photo-row">
+      <div class="avatar" id="shAv">${avatarHTML(p)}</div>
+      <div class="pbtns">
+        <button class="link-btn" id="shPhoto">Rasm tanlash</button>
+        ${p.photo?'<button class="link-btn red" id="shPhotoDel">Rasmni olib tashlash</button>':''}
+      </div>
+    </div>
+    <div class="field"><label>Ism yoki taxallus <small><span id="nCnt">${p.name.length}</span>/30</small></label>
+      <input id="shName" maxlength="30" value="${esc(p.name)}" placeholder="Masalan: Rayhon"></div>
+    <div class="field"><label>Bio <small><span id="bCnt">${p.bio.length}</span>/150</small></label>
+      <textarea id="shBio" maxlength="150" placeholder="Choy, kitob va yomg'irli kunlar ☕">${esc(p.bio)}</textarea></div>
+    <div class="field"><label>${dateLabel}</label>
+      <div class="row"><select id="shDD"><option value="">Kun</option>${dayOpts}</select><select id="shMM"><option value="">Oy</option>${monOpts}</select></div></div>
+    ${day.hayit?`<div class="field"><label>Shahar <small>bomdod vaqti uchun</small></label><select id="shCity"><option value="">Tanlang</option>${cityOpts}</select></div>`:''}
+    <button class="btn" id="shSave" style="margin-top:8px">Saqlash</button>`);
+  const $=id=>document.getElementById(id);
+  $('shName').oninput=e=>$('nCnt').textContent=e.target.value.length;
+  $('shBio').oninput=e=>$('bCnt').textContent=e.target.value.length;
+  $('shPhoto').onclick=()=>{ sClick(); photoFromCard=false; $('photoInput').click(); };
+  if($('shPhotoDel')) $('shPhotoDel').onclick=()=>{ sClick(); p.photo=''; save(); renderProfileCard(); openProfileSheet(); };
+  $('shSave').onclick=()=>{
+    sClick();
+    p.name=$('shName').value.trim(); p.bio=$('shBio').value.trim();
+    d.dd=$('shDD').value?+$('shDD').value:null; d.mm=$('shMM').value!==''?+$('shMM').value:null;
+    if(d.dd && d.mm!=null){ const maxD=[31,29,31,30,31,30,31,31,30,31,30,31][d.mm]; if(d.dd>maxD){ toast(`${MONTHS[d.mm]} oyida ${maxD} kun bor`); return; } }
+    if($('shCity')){ state.city=$('shCity').value||null; document.getElementById('setCityName').textContent=state.city||'Tanlanmagan'; }
+    save(); closeSheet(); renderProfileCard();
+  };
+}
+// Rasmni kichraytirib saqlash (256 px)
+document.getElementById('photoInput').onchange=e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f){ photoFromCard=false; return; }
+  const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{
+    const S=256, c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d');
+    const m=Math.min(img.width,img.height); x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);
+    prof().photo=c.toDataURL('image/jpeg',.85); save(); renderProfileCard(); if(!photoFromCard) openProfileSheet(); photoFromCard=false; }; img.src=r.result; };
+  r.readAsDataURL(f);
+};
+
+/* =========================================================
+   05 ISTAKLAR RO'YXATI (10 tagacha, ixtiyoriy)
+   ========================================================= */
+function wishIcon(key){ const w=WISH_ICONS[key]||WISH_ICONS.sovga;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="${w.c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${w.d}</svg>`; }
+function money(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+function renderWishes(){
+  const list=dayData().wishes, box=document.getElementById('wishList'); box.innerHTML='';
+  list.forEach((w,i)=>{ const b=document.createElement('button'); b.className='wish';
+    const meta=[w.price?`~${money(w.price)} so'm`:'', w.note?`"${esc(w.note)}"`:''].filter(Boolean).join(' · ');
+    b.innerHTML=`<div class="ic" style="background:${(WISH_ICONS[w.icon]||WISH_ICONS.sovga).bg}">${wishIcon(w.icon)}</div><div><h5>${esc(w.name)}</h5>${meta?`<p>${meta}</p>`:''}</div>`;
+    b.onclick=()=>{ sClick(); openWishSheet(i); }; box.appendChild(b); });
+  document.getElementById('wishCount').textContent=`${list.length} / 10 ta istak`;
+  document.getElementById('addWish').style.display=list.length>=10?'none':'block';
+  document.getElementById('wishNote').style.display=list.length?'none':'block';
+}
+document.getElementById('addWish').onclick=()=>{ sClick(); openWishSheet(-1); };
+function openWishSheet(idx){
+  const list=dayData().wishes, w=idx>=0?list[idx]:{name:'',price:'',note:'',icon:'sovga'}; let icon=w.icon;
+  openSheet(`
+    <h3>${idx>=0?'Istakni tahrirlash':'Yangi istak'}</h3>
+    <div class="field"><label>Nima? <small><span id="wnC">${w.name.length}</span>/40</small></label><input id="wName" maxlength="40" value="${esc(w.name)}" placeholder="Masalan: Kitob"></div>
+    <div class="field"><label>Taxminiy narxi <small>ixtiyoriy</small></label><input id="wPrice" inputmode="numeric" value="${w.price?money(w.price):''}" placeholder="80 000"></div>
+    <div class="field"><label>Izoh <small>ixtiyoriy · <span id="wtC">${(w.note||'').length}</span>/60</small></label><input id="wNote" maxlength="60" value="${esc(w.note||'')}" placeholder='Masalan: "Ikkinchi imkon"'></div>
+    <div class="field"><label>Belgisi</label><div class="icon-grid" id="wIcons"></div></div>
+    <button class="btn" id="wSave" style="margin-top:8px">Saqlash</button>
+    ${idx>=0?`<button class="btn ghost" id="wDel" style="margin-top:10px;color:#B2544F">O'chirish</button>`:''}`);
+  const $=id=>document.getElementById(id);
+  const drawIcons=()=>{ $('wIcons').innerHTML=Object.keys(WISH_ICONS).map(k=>`<button class="icon-opt${k===icon?' sel':''}" data-k="${k}" style="background:${WISH_ICONS[k].bg}">${wishIcon(k)}</button>`).join('');
+    $('wIcons').querySelectorAll('button').forEach(b=>b.onclick=()=>{ sClick(); icon=b.dataset.k; drawIcons(); }); };
+  drawIcons();
+  $('wName').oninput=e=>$('wnC').textContent=e.target.value.length;
+  $('wNote').oninput=e=>$('wtC').textContent=e.target.value.length;
+  $('wPrice').oninput=e=>{ const n=e.target.value.replace(/\D/g,'').slice(0,9); e.target.value=n?money(n):''; };
+  $('wSave').onclick=()=>{ const name=$('wName').value.trim(); if(!name){ toast('Istak nomini yozing'); return; }
+    const item={ name, price:+$('wPrice').value.replace(/\D/g,'')||0, note:$('wNote').value.trim(), icon };
+    if(idx>=0) list[idx]=item; else list.push(item);
+    sPaper(); save(); closeSheet(); renderWishes(); };
+  if($('wDel')) $('wDel').onclick=()=>{ sClick(); list.splice(idx,1); save(); closeSheet(); renderWishes(); };
+}
+document.getElementById('wishesNext').onclick=()=>{
+  sClick(); const d=dayData(); d.sealed=true; save();
+  renderSealed();
+  // Orqaga bosilsa profil/istaklarga emas, 03-ekranga qaytadi
+  while(navStack.length && ['profile','wishes','sealed'].includes(navStack[navStack.length-1])) navStack.pop();
+  show('sealed',false);
+};
+
+/* =========================================================
+   07 MUHRLANGAN SAVAT — har kunning o'z ramzi
+   ========================================================= */
+function basketSVG(hex,x,y,w,h,goldSeal){
+  const dk=shade(hex,.82), seal=goldSeal?'#E3B65A':'#C96B65', sealIn=goldSeal?'#B8892E':'#A8524D';
+  const r=w/2, sc=w/24;
+  let scallop=''; for(let i=0;i<6;i++) scallop+=`q${sc*2} ${sc*3} ${sc*4} 0`;
+  return `<g>
+    <path d="M${x-r*1.12} ${y} Q${x} ${y-h*.16} ${x+r*1.12} ${y} L${x+r*1.08} ${y+h*.22} H${x-r*1.08}Z" fill="#F5E6DA"/>
+    <path d="M${x-r} ${y+h*.2} H${x+r} L${x+r*.86} ${y+h*.92} Q${x+r*.84} ${y+h} ${x+r*.72} ${y+h} H${x-r*.72} Q${x-r*.84} ${y+h} ${x-r*.86} ${y+h*.92}Z" fill="${hex}"/>
+    <path d="M${x-r} ${y+h*.2} ${scallop}" fill="#F5E6DA"/>
+    <path d="M${x-r*.95} ${y+h*.5} H${x+r*.95} M${x-r*.9} ${y+h*.75} H${x+r*.9} M${x-r*.33} ${y+h*.3} V${y+h} M${x} ${y+h*.3} V${y+h} M${x+r*.33} ${y+h*.3} V${y+h}" stroke="${dk}" stroke-width="${sc*1.5}"/>
+    <path d="M${x-r*1.05} ${y+h*.2} H${x+r*1.05}" stroke="${dk}" stroke-width="${sc*1.3}"/>
+    <circle cx="${x}" cy="${y+h*.14}" r="${w*.13}" fill="${seal}"/><circle cx="${x}" cy="${y+h*.14}" r="${w*.085}" fill="none" stroke="${sealIn}" stroke-width="${sc*1.4}"/>
+  </g>`;
+}
+function balloon(cx,cy,r,col){ return `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*1.13}" fill="${col}"/><ellipse cx="${cx-r*.38}" cy="${cy-r*.45}" rx="${r*.16}" ry="${r*.24}" fill="#fff" opacity=".55"/><path d="M${cx-3} ${cy+r*1.13+3} l3 -4 l3 4z" fill="${col}"/>`; }
+const BAL_POS=[[150,62],[100,92],[200,92],[60,128],[150,118],[240,128],[90,168],[210,168],[150,170],[45,195],[255,195],[150,215]];
+const STAR_POS=[[230,60],[255,110],[60,70],[40,140],[270,170],[95,40],[200,30],[250,240],[45,220],[120,270],[275,60],[30,95],[180,280],[80,250],[285,210],[150,25],[220,275],[20,180],[260,20],[60,290]];
+function sym(dayId,n){
+  const p=prof(), bk=BASKETS.find(b=>b.id===p.basket)||BASKETS[0];
+  if(dayId==='birthday'){
+    const cnt=Math.max(3,Math.min(n,12)); let strings='',bal='';
+    for(let i=0;i<cnt;i++){ const [x,y]=BAL_POS[i]; strings+=`<path d="M${x} ${y+30} L${150+(x-150)*.18} 265" stroke="#9AA8B6" stroke-width="1.6"/>`; bal+=balloon(x,y,28,BALLOONS[i%BALLOONS.length]); }
+    return `<svg class="symbol" viewBox="0 0 300 360"><g class="floaty">${strings}${bal}${basketSVG(bk.hex,150,262,92,88,bk.id==='qizil')}</g></svg>`;
+  }
+  if(dayId==='ramazon'){
+    let st=''; for(let i=0;i<Math.min(n,STAR_POS.length);i++){ const [x,y]=STAR_POS[i], s=6+(i%3)*2;
+      st+=`<path class="twinkle" style="animation-delay:${(i%5)*.4}s" d="M${x} ${y-s} L${x+s*.3} ${y-s*.3} L${x+s} ${y} L${x+s*.3} ${y+s*.3} L${x} ${y+s} L${x-s*.3} ${y+s*.3} L${x-s} ${y} L${x-s*.3} ${y-s*.3}Z" fill="#F5D36B"/>`; }
+    return `<svg class="symbol" viewBox="0 0 300 320"><circle cx="150" cy="160" r="120" fill="#F7E7A8" opacity=".25"/>${st}<g class="floaty"><path d="M175 55 A105 105 0 1 0 245 215 A83 83 0 1 1 175 55Z" fill="#F5D36B"/></g></svg>`;
+  }
+  if(dayId==='qurbon'){
+    const GP=[[50,250],[250,250],[90,275],[210,275],[30,280],[270,282],[140,290],[170,288],[60,225],[240,225],[115,300],[190,302]];
+    let gr=''; for(let i=0;i<Math.min(n,GP.length);i++){ const [x,y]=GP[i];
+      gr+=`<g><path d="M${x} ${y} q-6 -22 -12 -26 M${x} ${y} q-1 -26 2 -32 M${x} ${y} q6 -20 14 -24 M${x} ${y} q-3 -18 -8 -22" stroke="#86B26A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${x-7} ${y-6} h14" stroke="#D9B26A" stroke-width="3" stroke-linecap="round"/></g>`; }
+    return `<svg class="symbol" viewBox="0 0 300 320"><ellipse cx="150" cy="268" rx="135" ry="26" fill="#CFE2C3"/>
+      <g class="floaty"><rect x="110" y="200" width="12" height="52" rx="6" fill="#7B7A80"/><rect x="178" y="200" width="12" height="52" rx="6" fill="#7B7A80"/>
+      <g fill="#fff" stroke="#E6E2DA" stroke-width="2">${[[105,160,32],[140,130,34],[180,132,32],[210,165,30],[180,195,32],[125,195,32],[155,165,36]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>
+      <ellipse cx="78" cy="150" rx="30" ry="34" fill="#8E8C93"/><ellipse cx="60" cy="122" rx="17" ry="8" fill="#8E8C93" transform="rotate(-25 60 122)"/>
+      <circle cx="68" cy="145" r="4.5" fill="#2F2B2B"/><ellipse cx="62" cy="166" rx="7" ry="4" fill="#F3B7C0"/><circle cx="88" cy="118" r="14" fill="#fff"/></g>${gr}</svg>`;
+  }
+  if(dayId==='graduation'){
+    const GC=['#F3A9B5','#9CC3E6','#C8E6D3','#F6E58D','#DCCBEA','#F7CDB0']; const GP=[[116,150],[150,150],[184,150],[133,120],[167,120],[150,90]];
+    let g=''; for(let i=0;i<Math.min(n,GP.length);i++){ const [x,y]=GP[i], c=GC[i%GC.length];
+      g+=`<rect x="${x-17}" y="${y-15}" width="34" height="30" rx="3" fill="${c}"/><rect x="${x-3}" y="${y-15}" width="6" height="30" fill="#fff" opacity=".85"/><path d="M${x} ${y-15} c-8 -10 -16 -3 -8 0z M${x} ${y-15} c8 -10 16 -3 8 0z" fill="#fff"/>`; }
+    return `<svg class="symbol" viewBox="0 0 300 320"><g class="floaty">${g}
+      <path d="M80 165 H220 L205 240 Q150 262 95 240 Z" fill="#4A4F66"/><path d="M80 165 H220" stroke="#2F3346" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 238 L265 275 L150 312 L35 275 Z" fill="#3A3F55"/><path d="M228 266 Q246 270 250 300" stroke="#E8C46A" stroke-width="4" fill="none"/><path d="M244 298 h12 l3 18 h-18z" fill="#F0CE72"/></g></svg>`;
+  }
+  if(dayId==='wedding'){
+    let st=''; const k=Math.min(n,14); for(let i=0;i<k;i++){ const a=Math.PI/2 + (i-(k-1)/2)*0.32, x=150+88*Math.cos(a), y=175+88*Math.sin(a);
+      st+=`<path d="M${x} ${y-7} L${x+6} ${y} L${x} ${y+7} L${x-6} ${y}Z" fill="${['#CFEAF7','#F4C6CF','#DCCBEA','#C8E6D3'][i%4]}" stroke="#fff" stroke-width="1.2"/>`; }
+    return `<svg class="symbol" viewBox="0 0 300 320"><g class="floaty"><circle cx="150" cy="175" r="88" fill="none" stroke="#E9C060" stroke-width="20"/><circle cx="150" cy="175" r="88" fill="none" stroke="#F5DA8A" stroke-width="6" stroke-dasharray="40 300" stroke-dashoffset="-60" opacity=".8"/>
+      <path d="M150 50 L178 80 L150 104 L122 80 Z" fill="#CFEAF7" stroke="#9FCBE3" stroke-width="3"/><path d="M122 80 H178 M150 50 L140 80 L150 104 M150 50 L160 80" stroke="#9FCBE3" stroke-width="2" fill="none"/>${st}</g></svg>`;
+  }
+  // random — quyosh (yuzsiz), bulutlar yig'iladi
+  const CP=[[60,70],[240,80],[40,190],[260,200],[150,40],[90,250],[210,255],[30,120],[270,135],[150,280]];
+  let cl=''; for(let i=0;i<Math.min(n,CP.length);i++){ const [x,y]=CP[i];
+    cl+=`<g class="floaty" style="animation-delay:${i*.3}s"><ellipse cx="${x}" cy="${y}" rx="30" ry="13" fill="#fff"/><circle cx="${x-10}" cy="${y-8}" r="13" fill="#fff"/><circle cx="${x+9}" cy="${y-11}" r="15" fill="#fff"/></g>`; }
+  let rays=''; for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; rays+=`<path d="M${150+75*Math.cos(a)} ${160+75*Math.sin(a)} L${150+98*Math.cos(a)} ${160+98*Math.sin(a)}" stroke="#F2C24C" stroke-width="9" stroke-linecap="round"/>`; }
+  return `<svg class="symbol" viewBox="0 0 300 320">${rays}<circle cx="150" cy="160" r="62" fill="#F5D36B"/><circle cx="150" cy="160" r="50" fill="#F8DE84"/>${cl}</svg>`;
+}
+const COUNT_WORD = { birthday:['🎈','ta shar'], ramazon:['⭐','ta yulduz'], qurbon:['🌿','ta maysa bog\'lami'], graduation:['🎁',"ta sovg'a"], wedding:['💎','ta toshcha'], random:['☁️','ta bulut'] };
+function openText(dayId,d){
+  const day=DAYS.find(x=>x.id===dayId), dt=dateText(d.dd,d.mm);
+  if(day.hayit) return `Sovg'alar ${dt}, hayit kuni<br>bomdod vaqtida ochiladi`;
+  if(dayId==='birthday') return `Sovg'alar ${dt}, soat 00:00 da<br>yerga qo'nadi va ochiladi`;
+  return `Sovg'alar ${dt}, soat 00:00 da ochiladi`;
+}
+function renderSealed(){
+  const d=dayData(), p=prof(), day=DAYS.find(x=>x.id===state.day);
+  document.getElementById('sTitle').textContent = state.day==='birthday' ? 'Mening savatim' : "Mening sovg'alarim";
+  document.getElementById('sDate').textContent=`${day.name}: ${dateText(d.dd,d.mm)}`;
+  document.getElementById('symbolBox').innerHTML=sym(state.day,d.gifts);
+  const [ic,word]=COUNT_WORD[state.day];
+  document.getElementById('countPill').innerHTML = d.gifts ? `${ic} ${d.gifts} ${word}` : `${ic} Hali sovg'a yo'q`;
+  document.getElementById('sealedTitle').textContent = state.day==='birthday' ? 'Savat muhrlangan' : "Sovg'alar muhrlangan";
+  document.getElementById('sealedSub').innerHTML=openText(state.day,d);
+}
+document.getElementById('sProfile').onclick=()=>{ sClick(); renderProfile(); show('profile'); };
+document.getElementById('sWishes').onclick=()=>{ sClick(); renderWishes(); show('wishes'); };
+
+/* =========================================================
+   06 HAVOLA XABARI
+   Hozircha: xabar ko'rinishi + Telegram "ulashish" oynasi.
+   5-qadamda bot rasmli kartochkani o'zi yuboradi (savePreparedInlineMessage + shareMessage).
+   ========================================================= */
+function shareTexts(){
+  const p=prof(), d=dayData(), day=DAYS.find(x=>x.id===state.day), n=p.name, dt=dateText(d.dd,d.mm);
+  const T={
+    birthday:  [`🎈 ${n}ning tug'ilgan kuni yaqinlashyapti!`, `U do'stlaridan sovg'alar yig'yapti. Bu havola orqali unga maktub, ovozli tabrik, gul yoki tort yuborishingiz mumkin.\n🤫 Sovg'alar ${dt}gacha muhrlangan, ${n} ularni faqat tug'ilgan kunida ochadi.`],
+    ramazon:   [`🌙 ${n} Ramazon hayitiga sovg'alar yig'yapti!`, `Bu havola orqali unga maktub, hayitlik, ovozli tabrik yoki gul yuborishingiz mumkin.\n🤫 Sovg'alar muhrlangan, ${n} ularni hayit kuni bomdod vaqtida ochadi.`],
+    qurbon:    [`🐑 ${n} Qurbon hayitiga sovg'alar yig'yapti!`, `Bu havola orqali unga maktub, hayitlik, ovozli tabrik yoki gul yuborishingiz mumkin.\n🤫 Sovg'alar muhrlangan, ${n} ularni hayit kuni bomdod vaqtida ochadi.`],
+    graduation:[`🎓 ${n}ning bitiruv kuni yaqinlashyapti!`, `U do'stlaridan sovg'alar yig'yapti. Bu havola orqali unga maktub, ovozli tabrik, gul yoki tort yuborishingiz mumkin.\n🤫 Sovg'alar ${dt}gacha muhrlangan, ${n} ularni bitiruv kunida ochadi.`],
+    wedding:   [`💍 ${n}ning nikoh kuni yaqinlashyapti!`, `Bu havola orqali unga maktub, pul hadyasi, ovozli tabrik yoki gul yuborishingiz mumkin.\n🤫 Sovg'alar ${dt}gacha muhrlangan, ${n} ularni nikoh kunida ochadi.`],
+    random:    [`🎀 ${n} sababsiz sovg'a kunini nishonlayapti!`, `Hech qanday sababsiz, shunchaki ko'ngil uchun. Bu havola orqali unga maktub, ovozli tabrik, gul yoki tort yuborishingiz mumkin.\n🤫 Sovg'alar ${dt}gacha muhrlangan.`]
+  };
+  return T[state.day];
+}
+function shareLink(){ return `https://t.me/sovgaqutisi_bot?startapp=${userId()}_${state.day}`; }
+document.getElementById('shareBtn').onclick=()=>{
+  sClick(); const p=prof(), [title,body]=shareTexts(), bk=BASKETS.find(b=>b.id===p.basket)||BASKETS[0], day=DAYS.find(x=>x.id===state.day);
+  const pic = state.day==='birthday'
+    ? `<svg viewBox="0 0 160 160">${[[62,40,'#F4C6CF'],[80,32,'#A9CBEA'],[98,36,'#F6E58D'],[110,48,'#B9E3C9'],[86,54,'#D3C4EE']].map(([x,y,c])=>`<path d="M${x} ${y+16} L80 112" stroke="#9AA8B6" stroke-width="1.2"/>`).join('')}${[[62,40,'#F4C6CF'],[80,32,'#A9CBEA'],[98,36,'#F6E58D'],[110,48,'#B9E3C9'],[86,54,'#D3C4EE']].map(([x,y,c])=>balloon(x,y,15,c)).join('')}${basketSVG(bk.hex,80,110,40,40,bk.id==='qizil')}</svg>`
+    : `<div style="transform:scale(1.6)">${ICONS[state.day+'_collect']}</div>`;
+  openSheet(`
+    <h3>Do'stlaringiz shunday xabar oladi</h3>
+    <div class="msg-card">
+      <div class="pic" style="background:${day.color}">${pic}</div>
+      <div class="txt"><b>${esc(title)}</b>\n${esc(body)}</div>
+      <div class="tbtn">🎁 Sovg'a yuborish</div>
+    </div>
+    <button class="btn" id="doShare" style="margin-top:14px">Do'stlarga yuborish</button>`);
+  document.getElementById('doShare').onclick=()=>{
+    sClick(); const url=shareLink(), text=`${title}\n\n${body}`;
+    const share=`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+    try{ if(tg && tg.openTelegramLink) tg.openTelegramLink(share); else window.open(share,'_blank'); }catch(e){ window.open(share,'_blank'); }
+    closeSheet();
+  };
+};
+
+/* =========================================================
+   SOZLAMALAR
+   ========================================================= */
+document.getElementById('gear').onclick=()=>{ sClick(); show('settings'); };
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ sClick(); back(); });
+document.getElementById('setColor').onclick=()=>{ sClick(); colorFromSettings=true; document.getElementById('colorNext').textContent='Saqlash'; buildColors(); show('color'); };
+document.getElementById('setCity').onclick=()=>{
+  sClick();
+  openSheet(`<h3>Shaharingiz</h3><p class="c" style="margin-bottom:14px">Hayitlarda sovg'alar shu shahar bo'yicha bomdod vaqtida ochiladi</p>
+    <div class="field"><select id="cSel"><option value="">Tanlang</option>${CITIES.map(c=>`<option ${state.city===c?'selected':''}>${c}</option>`).join('')}</select></div>
+    <button class="btn" id="cSave">Saqlash</button>`);
+  document.getElementById('cSave').onclick=()=>{ sClick(); state.city=document.getElementById('cSel').value||null; document.getElementById('setCityName').textContent=state.city||'Tanlanmagan'; save(); closeSheet(); };
+};
+document.getElementById('setChannel').onclick=()=>{ sClick(); try{ tg?tg.openTelegramLink('https://t.me/izumidan'):window.open('https://t.me/izumidan','_blank'); }catch(e){} };
+document.getElementById('setFeedback').onclick=()=>{ sClick(); toast("Fikr bildirish keyingi qadamda qo'shiladi"); };
+document.getElementById('setDelete').onclick=()=>{
+  sClick();
+  openSheet(`<h3>Hisobni o'chirish</h3><p class="c">Hisobingiz va barcha ma'lumotlaringiz o'chiriladi. Rozimisiz?</p>
+    <div class="row" style="margin-top:6px"><button class="btn ghost" id="dNo">Yo'q</button><button class="btn" id="dYes">Ha</button></div>`);
+  document.getElementById('dNo').onclick=()=>{ sClick(); closeSheet(); };
+  document.getElementById('dYes').onclick=()=>{ sClick(); closeSheet();
+    try{ ['sq_settings','sq_store'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
+    try{ if(cloudOk()) tg.CloudStorage.removeItem('sq_settings'); }catch(e){}
+    // Supabase'dan o'chirish 5-qadamda qo'shiladi
+    Object.assign(state,{color:null,day:null,mode:null,city:null}); store={profile:null,days:{}};
+    navStack.length=0; colorFromSettings=false; current=null;
+    document.getElementById('colorNext').textContent='Davom etish'; document.getElementById('setCityName').textContent='Tanlanmagan';
+    document.documentElement.style.setProperty('--bg','#F8F2E0'); document.documentElement.style.setProperty('--accent','#4E5B2C');
+    buildColors(); show('color',false); };
+};
+
+/* =========================================================
+   YORDAMCHILAR
+   ========================================================= */
+function esc(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function openSheet(html){ const bg=document.getElementById('sheetBg'); document.getElementById('sheet').innerHTML='<div class="grab"></div>'+html; bg.classList.add('show'); }
+function closeSheet(){ document.getElementById('sheetBg').classList.remove('show'); }
+document.getElementById('sheetBg').onclick=e=>{ if(e.target.id==='sheetBg') closeSheet(); };
+let toastT=null;
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* =========================================================
+   ISHGA TUSHIRISH
+   ========================================================= */
+(async function init(){
+  if(tg){ try{ tg.ready(); tg.expand(); tg.BackButton.onClick(()=>{ sClick(); if(document.getElementById('sheetBg').classList.contains('show')) closeSheet(); else back(); }); }catch(e){} }
+  buildDays();
+  const local=loadLocal(); const saved=(await loadCloud())||local;
+  if(saved && saved.color && COLORS.some(c=>c.id===saved.color)){
+    state.color=saved.color; state.city=saved.city||null; applyColor(state.color);
+    if(state.city) document.getElementById('setCityName').textContent=state.city;
+    show('day',false);
+  } else { document.getElementById('setColorName').textContent='—'; buildColors(); show('color',false); }
+  // Do'st havolasi orqali kirsa (startapp=...): sovg'a berish 3-qadamda yoziladi
+  const sp = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+  if(sp){ const dayId=sp.split('_').pop(); if(DAYS.some(d=>d.id===dayId)){ state.day=dayId; state.mode='give'; show('next'); } }
+})();
+</script>
+</body>
+</html>
