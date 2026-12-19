@@ -1156,7 +1156,7 @@ async function api(action,payload={}){
 const API_ERR={net:"Internet bilan aloqa yo'q. Qayta urinib ko'ring", limit:"Bugungi limitga yetdingiz, ertaga yana urinib ko'ring",
   too_big:"Sovg'a juda katta. Ovozli tabrikni qisqaroq yozing", taken:"Bu istakni boshqa do'st band qilib bo'lgan", already:"Buni allaqachon band qilgansiz",
   locked:"Hali ochilish vaqti kelmadi 🙂", not_found:"Topilmadi", not_telegram:"Ilovani Telegram ichida qayta oching", sub:'', offline:''};
-function apiErr(e){ const c=e&&e.code, t=API_ERR[c]; if(t!=='') toast(t||`Xatolik yuz berdi (${c||'?'}). Qayta urinib ko'ring`); }
+function apiErr(e){ const c=e&&e.code, t=API_ERR[c], d=e&&e.data&&e.data.detail; if(t!=='') toast(t||`Xatolik yuz berdi (${c||'?'}${d?': '+String(d).slice(0,90):''})`); }
 
 let syncT=null;
 function syncData(){ Object.values(store.days||{}).forEach(d=>(d.wishes||[]).forEach((w,i)=>{ if(!w.id) w.id='w'+Date.now().toString(36)+i; })); return { profile:store.profile, days:store.days, friends:store.friends||{}, hayit:store.hayit||{}, city:state.city, color:state.color }; }
@@ -1215,7 +1215,7 @@ async function openFriendLink(uid,day){
     state.friendId=f.id; state.friend=f.name; state.guest=!!f.dd; state.draft={items:{},bike:BIKE_COLORS[0]}; state.sending=!!f.dd; renderFriends();
     if(!f.dd){ navStack.push('friends'); renderFriend(); show('friend',false); setTimeout(()=>{ toast(`${f.name}ning sanasini kiriting`); openFriendSheet(f); },400); return; }
     renderGiftGrid(); show('gifttype',false);
-  }catch(e){ apiErr(e); }
+  }catch(e){ if(e.code==='not_found') openSheet(`<h3>Havola hali tayyor emas</h3><p class="c">Bu havola egasi ilovani yangilangandan keyin hali ochmagan. U Sovg'a qutisini bir marta ochib, havolani qayta yuborsa, hammasi ishlaydi 🎈</p><button class="btn" onclick="closeSheet()">Tushunarli</button>`); else apiErr(e); }
 }
 async function claimGift(id){
   try{ const r=await api('claim',{gift_id:id}); const g=r.gift; goDay(g.day,'collect'); addInbox(g); save(); showArrived(g); }
