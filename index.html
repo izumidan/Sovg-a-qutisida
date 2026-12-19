@@ -2798,7 +2798,9 @@ document.getElementById('sendBtn').onclick=async()=>{
 function shareClaim(link,name){
   openSheet(`<h3>Sovg'angiz tayyor! 🎁</h3><p class="c" style="margin-bottom:14px">${esc(name)} hali Sovg'a qutisiga kirmagan. Sovg'a unga yetib borishi uchun havolani yuboring, u bosganda sovg'a uning savatiga tushadi.</p>
     <button class="btn" id="clShare">Havolani yuborish</button><button class="btn ghost" id="clLater" style="margin-top:10px">Keyinroq</button>`);
-  document.getElementById('clShare').onclick=()=>{ sClick(); const me0=(prof().name||'').trim()||"Do'stingiz";
+  document.getElementById('clShare').onclick=async()=>{ sClick(); const me0=(prof().name||'').trim()||"Do'stingiz";
+    const gid=(String(link).match(/startapp=g_([\w-]+)/)||[])[1];
+    if(gid && me && tg && tg.shareMessage){ try{ const r=await api('prepare_claim',{gift_id:gid}); closeSheet(); tg.shareMessage(r.id); return; }catch(e){ if(e.code==='sub') return; } }
     const u=`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(`🎁 Sizga ${me0}dan sovg'a bor! Ochish uchun havolani bosing`)}`;
     try{ tg&&tg.openTelegramLink?tg.openTelegramLink(u):window.open(u,'_blank'); }catch(e){ window.open(u,'_blank'); } closeSheet(); };
   document.getElementById('clLater').onclick=()=>{ sClick(); closeSheet(); toast("Havolani do'st sahifasidan yuborishingiz mumkin"); };
