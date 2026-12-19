@@ -497,6 +497,66 @@
   .fb-topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
   .fb-topics button{background:var(--white);border-radius:999px;padding:8px 14px;font-size:14.5px;color:var(--muted)}
   .fb-topics button.sel{background:var(--accent);color:#fff}
+  .hero-card{border-radius:30px;margin:4px 0 14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero-card svg{width:100%;height:auto;display:block;max-height:300px}
+  #bkHero svg{max-height:230px}
+  .hero-foot{text-align:center;color:var(--muted);font-size:15px;margin:18px 0 8px}
+  .g-guest{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .g-guest .gav{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;color:#2F4A6B;overflow:hidden;flex-shrink:0;outline:3px solid #fff}
+  .g-guest .gav img{width:100%;height:100%;object-fit:cover}
+  .g-guest h3{font-size:22px;font-weight:700;color:var(--ink)} .g-guest p{font-size:14px;color:var(--muted);margin-top:2px}
+  .gt-q{font-size:17px;font-weight:700;color:var(--ink);margin:12px 0 10px}
+  .owg-art{width:150px} .gb-svg{width:100%;height:auto}
+  .kb{display:inline-block;width:44px;vertical-align:middle;margin-right:8px} .kb svg{width:100%}
+  .kh{width:100%;border-radius:28px;display:flex;align-items:center;justify-content:center;padding:26px 0}
+  .kh svg{height:auto}
+  .tk-act{display:inline-block;margin-top:8px;background:#E3ECF5;color:#2F4A6B;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  .ticket:not(.used) .tk-act[data-act="wish"]{background:#F1E3EC;color:#7A3E62}
+  .hand-tag{font-family:'Caveat','Patrick Hand',cursive!important;font-size:22px!important;display:inline-block;background:#FBF3E4;border-radius:8px;padding:0 8px;transform:rotate(-2deg)}
+  .kd-row .go{color:var(--ink);font-size:13px;flex-shrink:0}
+  .btn.thanks{background:#E39B9B;color:#fff}
+  .jar-box{display:flex;justify-content:center;align-items:flex-end;gap:0;cursor:pointer;margin:6px 0 4px;position:relative}
+  .jar-box .jar{width:58%;max-width:220px} .jar-box .hammer{width:70px;position:absolute;right:12%;top:40%;animation:ham 1.2s ease-in-out infinite}
+  @keyframes ham{50%{transform:rotate(-18deg)}}
+  .jar.shake{animation:shake .3s}
+  .jar-t{text-align:center;font-size:20px;font-weight:700;color:var(--ink);margin-top:8px}
+  .hero-card svg g{transform-box:fill-box;transform-origin:center}
+  .mv-fly{animation:mvFly 1.8s cubic-bezier(.2,.7,.3,1) both, bob 3s 1.8s ease-in-out infinite}
+  @keyframes mvFly{from{transform:translate(-320px,90px) rotate(-8deg)}to{transform:none}}
+  .wing{transform-origin:50% 100%!important;animation:flap .35s ease-in-out 6 alternate}
+  @keyframes flap{to{transform:scaleY(.55)}}
+  .mv-drop{animation:mvDrop 1.3s .3s cubic-bezier(.3,1.3,.5,1) both}
+  @keyframes mvDrop{from{transform:translateY(-190px);opacity:0}40%{opacity:1}to{transform:none}}
+  .mv-door{transform-origin:100% 50%!important;animation:door 1.6s ease-in-out both}
+  @keyframes door{0%{transform:scaleX(.25)}70%{transform:scaleX(.25)}100%{transform:none}}
+  .mv-glow{animation:glow 1.6s 1.6s ease-in-out infinite alternate;opacity:0}
+  @keyframes glow{to{opacity:1}}
+  .mv-rise{animation:mvRise 1.8s cubic-bezier(.2,.7,.3,1) both, bob 3s 1.8s ease-in-out infinite}
+  @keyframes mvRise{from{transform:translateY(130px)}to{transform:none}}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  .mv-left{animation:mvL 1.6s ease-out both} .mv-right{animation:mvR 1.6s ease-out both}
+  @keyframes mvL{from{transform:translateX(-90px)}to{transform:none}} @keyframes mvR{from{transform:translateX(90px)}to{transform:none}}
+  .mv-pop{animation:mvPop .6s 1.4s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes mvPop{from{transform:scale(0)}to{transform:none}}
+  .mv-sail{animation:mvSail 2s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes mvSail{from{transform:translateX(-330px)}to{transform:none}}
+  .rock{animation:rock 2.6s 2s ease-in-out infinite}
+  @keyframes rock{50%{transform:rotate(-3deg) translateY(2px)}}
+  .ar-hero{margin-top:0}
+  .day-mini{width:56px!important;height:54px!important}
+  .pop-in{transform-box:fill-box;transform-origin:center;animation:mvPop .5s cubic-bezier(.3,1.6,.5,1) both}
+  .kd-open{flex-direction:column;align-items:stretch}
+  .kd-top{display:flex;align-items:center;gap:14px}
+  .kd-badge{background:#DCE6EF;color:#2F4A6B;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;flex-shrink:0}
+  .kd-panel{background:#D3DEE8;border-radius:18px;padding:12px 16px;margin-top:10px}
+  .kd-panel p{font-family:'Caveat','Patrick Hand',cursive;font-size:22px;color:#3B2E2C;line-height:1.25;margin:4px 0}
+  .can-get{display:block;width:100%;background:var(--white);border-radius:22px;padding:14px 14px 12px;margin:4px 0 14px;text-align:left;position:relative;z-index:1}
+  .cg-t{font-weight:700;font-size:16px;color:var(--ink)}
+  .cg-row{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0 6px}
+  .cg-row span svg{width:100%;height:30px}
+  .cg-s{font-size:13.5px;color:var(--muted)}
+  .can-link{display:block;margin:14px auto 6px;color:var(--accent);font-weight:600;font-size:14.5px;background:rgba(255,255,255,.7);border-radius:999px;padding:7px 14px}
+  .cg-grid .kcard svg{height:70px}
 </style>
 </head>
 <body>
@@ -587,6 +647,7 @@
       <div class="grow"><h1>Istaklar ro'yxatim</h1><p id="wishCount">0 / 10 ta istak</p></div>
     </div>
     <span class="mode-pill" data-pill></span>
+    <button class="can-get" id="wlKinds"></button>
     <div class="wishes" id="wishList"></div>
     <button class="add-wish" id="addWish" style="margin-top:12px">+ Istak qo'shish</button>
     <p class="empty-note" id="wishNote">Istaklar ro'yxati ixtiyoriy. Do'stlaringiz nima sovg'a qilishni bilmay qolsa, shu yerga qarashadi.</p>
@@ -608,6 +669,7 @@
     <div class="count-pill" id="countPill"></div>
     <div class="sealed-title" id="sealedTitle">Savat muhrlangan</div>
     <div class="sealed-sub" id="sealedSub"></div>
+    <button class="can-link" id="sKinds">🎁 Do'stlaringiz sizga nimalar yuborishi mumkin? ›</button>
     <div class="bottom-btn"><button class="btn" id="openGifts" style="display:none;margin-bottom:10px">🎁 Sovg'alarni ochish</button><button class="btn" id="shareBtn">Havolani do'stlarga yuborish</button></div>
   </section>
 
@@ -666,7 +728,9 @@
       <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="grow"><h1 id="gtTitle"></h1><p>Qaysi sovg'ani tayyorlaysiz?</p></div>
     </div>
+    <div class="g-guest" id="gtGuest" style="display:none"></div>
     <span class="mode-pill" data-pill></span>
+    <h4 class="gt-q" id="gtQ" style="display:none">Qanday sovg'a yuborasiz?</h4>
     <div class="gift-grid" id="giftGrid"></div>
     <div class="bottom-btn" id="gtNextWrap" style="display:none"><button class="btn" id="gtNext">Yuborishga tayyorlash</button></div>
   </section>
@@ -704,15 +768,27 @@
 
   <!-- ============ 30 SOVG'A YO'LDA ============ -->
   <section class="screen" id="scr-onway">
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div id="owDay" style="display:none">
+      <div class="head"><button class="back" id="owdBack" aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="grow"><h1>Sovg'angiz yo'lga chiqdi</h1><p id="owdSub"></p></div></div>
+      <span class="mode-pill" id="owdPill"></span>
+      <div class="hero-card" id="owdHero"></div>
+      <div class="bk-list" id="owdItems"></div>
+      <p class="hero-foot" id="owdFoot"></p>
+    </div>
+    <div id="owGuest" style="display:none;flex:1;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+      <div id="owgArt" class="owg-art"></div>
+      <div class="sealed-title" style="margin-top:20px">Sovg'angiz yo'lga chiqdi!</div>
+      <div class="sealed-sub" id="owgSub"></div>
+    </div>
+    <div id="owBike" style="flex:1;display:flex;flex-direction:column;justify-content:center">
       <div class="bike-wrap" id="onwayBike" style="margin-top:0"></div>
       <div class="road"></div>
       <div class="sealed-title" style="margin-top:28px">Sovg'angiz yo'lda!</div>
       <div class="sealed-sub" id="onwaySub"></div>
       <div class="left-pill" id="onwayLeft"></div>
     </div>
-    <div class="offer" id="owOffer">Siz ham o'z savatingizni ochib, sovg'a yig'ishingiz mumkin 🎈</div>
-    <div class="bottom-btn"><button class="btn" id="owMine" style="margin-bottom:10px">🎈 O'z savatimni ochish</button><button class="btn ghost" id="homeBtn">Bosh sahifaga</button></div>
+    <div class="offer" id="owOffer">Siz ham do'stlaringizdan sovg'a olishni xohlaysizmi?</div>
+    <div class="bottom-btn"><button class="btn" id="owMine">🎈 O'z savatimni ochish</button><button class="btn ghost" id="homeBtn">Bosh sahifaga</button></div>
   </section>
 
 
@@ -750,7 +826,7 @@
   <section class="screen" id="scr-shelf">
     <div class="head">
       <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="grow"><h1>Javonim</h1><p id="shSub"></p></div>
+      <div class="grow"><h1>Sovg'alar javoni</h1><p id="shSub"></p></div>
     </div>
     <span class="mode-pill" data-pill></span>
     <div id="shelfBox"></div>
@@ -771,11 +847,11 @@
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
       <div class="bike-wrap" id="arBike" style="margin-top:0"></div>
       <div class="road" style="border-top-style:solid"></div>
-      <div class="sealed-title" style="margin-top:26px">Yetib bordi! Sizga sovg'a keldi!</div>
+      <div class="sealed-title" style="margin-top:26px">Sizga sovg'a keldi!</div>
       <div class="left-pill" id="arLeft"></div>
       <div class="sealed-sub" id="arWhen" style="margin-top:12px"></div>
     </div>
-    <div class="bottom-btn"><button class="btn" id="arGo">🎈 Savatimga o'tish</button></div>
+    <div class="bottom-btn"><button class="btn" id="arGo" style="display:none">🎁 Sovg'ani ochish</button></div>
   </section>
 
   <!-- ============ 14 SAVATLAR ============ -->
@@ -785,7 +861,9 @@
       <div class="grow"><h1>Sovg'alaringiz yetib keldi</h1><p id="bkSub"></p></div>
     </div>
     <span class="mode-pill" id="bkPill"></span>
+    <div class="hero-card" id="bkHero" style="display:none"></div>
     <div id="bkList" class="bk-list"></div>
+    <p class="hero-foot" id="bkFoot" style="display:none"></p>
     <div class="bottom-btn" id="bkKindsWrap" style="display:none"><button class="btn" id="bkKinds">Turlar bo'yicha ko'rish</button></div>
   </section>
 
@@ -815,6 +893,8 @@
       <button class="back" data-back aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="#3B2E2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="grow"><h1 id="kdTitle"></h1><p id="kdSub"></p></div>
     </div>
+    <span class="mode-pill" id="kdPill" style="display:none"></span>
+    <div class="hero-card" id="kdHero" style="display:none"></div>
     <div id="kdList" class="bk-list" style="position:relative;z-index:1"></div>
     <div class="kd-bg" id="kdBg"></div>
   </section>
@@ -1066,16 +1146,17 @@ let me=null;
 async function api(action,payload={}){
   if(!ONLINE) throw Object.assign(new Error('offline'),{code:'offline'});
   let r,j;
-  try{ r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':API_KEY},body:JSON.stringify({...payload,action,initData:tg.initData})}); j=await r.json(); }
+  try{ r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':API_KEY},body:JSON.stringify({...payload,action,initData:tg.initData})}); }
   catch(e){ throw Object.assign(new Error('net'),{code:'net'}); }
+  try{ j=await r.json(); }catch(e){ j=null; }
   if(j && j.subscribed===false){ showSubscribe(j.missing||[]); throw Object.assign(new Error('sub'),{code:'sub'}); }
-  if(!r.ok || (j && j.error)) throw Object.assign(new Error((j&&j.error)||'server'),{code:(j&&j.error)||'server',data:j});
+  if(!r.ok || (j && j.error)) throw Object.assign(new Error((j&&j.error)||'server'),{code:(j&&j.error)||('http_'+r.status),data:j});
   return j;
 }
 const API_ERR={net:"Internet bilan aloqa yo'q. Qayta urinib ko'ring", limit:"Bugungi limitga yetdingiz, ertaga yana urinib ko'ring",
   too_big:"Sovg'a juda katta. Ovozli tabrikni qisqaroq yozing", taken:"Bu istakni boshqa do'st band qilib bo'lgan", already:"Buni allaqachon band qilgansiz",
   locked:"Hali ochilish vaqti kelmadi 🙂", not_found:"Topilmadi", not_telegram:"Ilovani Telegram ichida qayta oching", sub:'', offline:''};
-function apiErr(e){ const t=API_ERR[e&&e.code]; if(t!=='') toast(t||"Xatolik yuz berdi, qayta urinib ko'ring"); }
+function apiErr(e){ const c=e&&e.code, t=API_ERR[c]; if(t!=='') toast(t||`Xatolik yuz berdi (${c||'?'}). Qayta urinib ko'ring`); }
 
 let syncT=null;
 function syncData(){ Object.values(store.days||{}).forEach(d=>(d.wishes||[]).forEach((w,i)=>{ if(!w.id) w.id='w'+Date.now().toString(36)+i; })); return { profile:store.profile, days:store.days, friends:store.friends||{}, hayit:store.hayit||{}, city:state.city, color:state.color }; }
@@ -1113,12 +1194,12 @@ function prepMode(d){ const D0=DAYS.find(x=>x.id===d);
   document.getElementById('giveIco').innerHTML=ICONS[d+'_give']; document.getElementById('collectIco').innerHTML=ICONS[d+'_collect'];
   document.getElementById('giveCard').style.background=MODE_BG[d].give; document.getElementById('collectCard').style.background=MODE_BG[d].collect; }
 function goDay(d,mode){ if(!state.color){ state.color='qaymoq'; applyColor('qaymoq'); save(); }
-  state.day=d; state.mode=mode; state.friend=null; state.sending=false; prepMode(d); navStack.length=0; navStack.push('day','mode'); current='mode'; }
+  state.day=d; state.mode=mode; state.friend=null; state.sending=false; state.guest=false; prepMode(d); navStack.length=0; navStack.push('day','mode'); current='mode'; }
 async function handleStartParam(){
   const sp=tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
   if(!sp || sp==='home' || handleStartParam.done) return; handleStartParam.done=true;
   if(sp.startsWith('g_')) return claimGift(sp.slice(2));
-  if(sp.startsWith('open_')){ const d=sp.slice(5); if(DAYS.some(x=>x.id===d)){ goDay(d,'collect'); await refreshInbox(); openBaskets(); } return; }
+  if(sp.startsWith('open_')){ const d=sp.slice(5); if(DAYS.some(x=>x.id===d)){ goDay(d,'collect'); await refreshInbox(); if(dayData().sealed) openBaskets(); else openGiveGifts(); } return; }
   const m=sp.match(/^(\d+)_([a-z]+)$/); if(m && DAYS.some(d=>d.id===m[2])) return openFriendLink(+m[1],m[2]);
 }
 async function openFriendLink(uid,day){
@@ -1131,8 +1212,9 @@ async function openFriendLink(uid,day){
     else { f.name=p.name||f.name; if(p.dd){ f.dd=p.dd; f.mm=p.mm; } }
     if(isHayit()){ store.hayit=store.hayit||{}; if(!store.hayit[day] && p.dd) store.hayit[day]={dd:p.dd,mm:p.mm}; if(store.hayit[day]){ f.dd=store.hayit[day].dd; f.mm=store.hayit[day].mm; } }
     f.profile=p.profile; save();
-    state.friendId=f.id; renderFriends(); navStack.push('friends'); renderFriend(); show('friend',false);
-    if(!f.dd) setTimeout(()=>{ toast(`${f.name}ning sanasini kiriting`); openFriendSheet(f); },400);
+    state.friendId=f.id; state.friend=f.name; state.guest=!!f.dd; state.draft={items:{},bike:BIKE_COLORS[0]}; state.sending=!!f.dd; renderFriends();
+    if(!f.dd){ navStack.push('friends'); renderFriend(); show('friend',false); setTimeout(()=>{ toast(`${f.name}ning sanasini kiriting`); openFriendSheet(f); },400); return; }
+    renderGiftGrid(); show('gifttype',false);
   }catch(e){ apiErr(e); }
 }
 async function claimGift(id){
@@ -1229,7 +1311,8 @@ function back(){
 }
 function modeText(){
   const d=DAYS.find(x=>x.id===state.day); if(!d) return '';
-  if(state.friend) return `${d.emoji} ${d.name} · Siz ${state.friend}ga sovg'a ${state.sending?'yuboryapsiz':'bermoqchisiz'}`;
+  const fn=state.friend||(state.friendId&&curFriend()&&curFriend().name);
+  if(fn) return `${d.emoji} ${d.name} · Siz ${fn}ga sovg'a ${state.sending?'yuboryapsiz':'bermoqchisiz'}`;
   if(state.mode==='collect') return `${d.emoji} ${d.name} · Siz sovg'a yig'yapsiz (o'zingizga)`;
   if(state.mode==='give') return `${d.emoji} ${d.name} · Siz sovg'a bermoqchisiz`;
   return `${d.emoji} ${d.name}`;
@@ -1483,8 +1566,8 @@ function sym(dayId,n){
       <path d="M150 238 L265 275 L150 312 L35 275 Z" fill="#3A3F55"/><path d="M228 266 Q246 270 250 300" stroke="#E8C46A" stroke-width="4" fill="none"/><path d="M244 298 h12 l3 18 h-18z" fill="#F0CE72"/></g></svg>`;
   }
   if(dayId==='wedding'){
-    let st=''; const k=Math.min(n,14); for(let i=0;i<k;i++){ const a=Math.PI/2 + (i-(k-1)/2)*0.32, x=150+88*Math.cos(a), y=175+88*Math.sin(a);
-      st+=`<path d="M${x} ${y-7} L${x+6} ${y} L${x} ${y+7} L${x-6} ${y}Z" fill="${['#CFEAF7','#F4C6CF','#DCCBEA','#C8E6D3'][i%4]}" stroke="#fff" stroke-width="1.2"/>`; }
+    let st=''; const k=Math.min(n,14); for(let i=0;i<k;i++){ const a=-Math.PI/2 + (i%2?1:-1)*(0.55+Math.floor(i/2)*0.36), x=150+88*Math.cos(a), y=175+88*Math.sin(a);
+      st+=`<circle cx="${x}" cy="${y}" r="9" fill="${['#F2A3B8','#A9D9B7','#C9B3E8','#F5D978','#9CC3E6'][i%5]}" stroke="#fff" stroke-width="2.5" class="pop-in" style="animation-delay:${i*.08}s"/>`; }
     return `<svg class="symbol" viewBox="0 0 300 320"><g class="floaty"><circle cx="150" cy="175" r="88" fill="none" stroke="#E9C060" stroke-width="20"/><circle cx="150" cy="175" r="88" fill="none" stroke="#F5DA8A" stroke-width="6" stroke-dasharray="40 300" stroke-dashoffset="-60" opacity=".8"/>
       <path d="M150 50 L178 80 L150 104 L122 80 Z" fill="#CFEAF7" stroke="#9FCBE3" stroke-width="3"/><path d="M122 80 H178 M150 50 L140 80 L150 104 M150 50 L160 80" stroke="#9FCBE3" stroke-width="2" fill="none"/>${st}</g></svg>`;
   }
@@ -1523,12 +1606,12 @@ document.getElementById('sWishes').onclick=()=>{ sClick(); renderWishes(); show(
 function shareTexts(){
   const p=prof(), d=dayData(), day=DAYS.find(x=>x.id===state.day), n=p.name, dt=dateText(d.dd,d.mm);
   const T={
-    birthday:  [`🎈 ${n}ning tug'ilgan kuni yaqinlashyapti!`, `U do'stlaridan sovg'alar yig'yapti. Bu havola orqali unga maktub, ovozli tabrik, gul yoki tort yuborishingiz mumkin.\n🤫 Sovg'alar ${dt}gacha muhrlangan, ${n} ularni faqat tug'ilgan kunida ochadi.`],
-    ramazon:   [`🌙 ${n} Ramazon hayitiga sovg'alar yig'yapti!`, `Bu havola orqali unga maktub, hayitlik, ovozli tabrik yoki gul yuborishingiz mumkin.\n🤫 Sovg'alar muhrlangan, ${n} ularni hayit kuni bomdod vaqtida ochadi.`],
-    qurbon:    [`🐑 ${n} Qurbon hayitiga sovg'alar yig'yapti!`, `Bu havola orqali unga maktub, hayitlik, ovozli tabrik yoki gul yuborishingiz mumkin.\n🤫 Sovg'alar muhrlangan, ${n} ularni hayit kuni bomdod vaqtida ochadi.`],
-    graduation:[`🎓 ${n}ning bitiruv kuni yaqinlashyapti!`, `U do'stlaridan sovg'alar yig'yapti. Bu havola orqali unga maktub, ovozli tabrik, gul yoki tort yuborishingiz mumkin.\n🤫 Sovg'alar ${dt}gacha muhrlangan, ${n} ularni bitiruv kunida ochadi.`],
-    wedding:   [`💍 ${n}ning nikoh kuni yaqinlashyapti!`, `Bu havola orqali unga maktub, pul hadyasi, ovozli tabrik yoki gul yuborishingiz mumkin.\n🤫 Sovg'alar ${dt}gacha muhrlangan, ${n} ularni nikoh kunida ochadi.`],
-    random:    [`🎀 ${n} sababsiz sovg'a kunini nishonlayapti!`, `Hech qanday sababsiz, shunchaki ko'ngil uchun. Bu havola orqali unga maktub, ovozli tabrik, gul yoki tort yuborishingiz mumkin.\n🤫 Sovg'alar ${dt}gacha muhrlangan.`]
+    birthday:  [`🎈 ${n}ning tug'ilgan kuni yaqinlashyapti!`, `U do'stlaridan sovg'alar yig'yapti. Bu havola orqali unga maktub, ovozli tabrik, gul yoki tort yuborishingiz mumkin.\nSovg'alar ${dt}gacha muhrlangan, ${n} ularni faqat tug'ilgan kunida ochadi.`],
+    ramazon:   [`🌙 ${n} Ramazon hayitiga sovg'alar yig'yapti!`, `Bu havola orqali unga maktub, hayitlik, ovozli tabrik yoki gul yuborishingiz mumkin.\nSovg'alar muhrlangan, ${n} ularni hayit kuni bomdod vaqtida ochadi.`],
+    qurbon:    [`🐑 ${n} Qurbon hayitiga sovg'alar yig'yapti!`, `Bu havola orqali unga maktub, hayitlik, ovozli tabrik yoki gul yuborishingiz mumkin.\nSovg'alar muhrlangan, ${n} ularni hayit kuni bomdod vaqtida ochadi.`],
+    graduation:[`🎓 ${n}ning bitiruv kuni yaqinlashyapti!`, `U do'stlaridan sovg'alar yig'yapti. Bu havola orqali unga maktub, ovozli tabrik, gul yoki tort yuborishingiz mumkin.\nSovg'alar ${dt}gacha muhrlangan, ${n} ularni bitiruv kunida ochadi.`],
+    wedding:   [`💍 ${n}ning nikoh kuni yaqinlashyapti!`, `Bu havola orqali unga maktub, pul hadyasi, ovozli tabrik yoki gul yuborishingiz mumkin.\nSovg'alar ${dt}gacha muhrlangan, ${n} ularni nikoh kunida ochadi.`],
+    random:    [`🎀 ${n} sababsiz sovg'a kunini nishonlayapti!`, `Hech qanday sababsiz, shunchaki ko'ngil uchun. Bu havola orqali unga maktub, ovozli tabrik, gul yoki tort yuborishingiz mumkin.\nSovg'alar ${dt}gacha muhrlangan.`]
   };
   return T[state.day];
 }
@@ -1716,7 +1799,7 @@ function renderGiftGrid(){
     grid.appendChild(b); });
   const has=Object.keys(state.draft.items).length;
   document.getElementById('gtNextWrap').style.display=has?'block':'none';
-  document.getElementById('gtNext').textContent=`Yuborishga tayyorlash (${has})`;
+  document.getElementById("gtNext").textContent=state.day==="birthday"?`Yuborishga tayyorlash (${has})`:`Yuborish (${has})`;
 }
 document.getElementById('gtNext').onclick=()=>{ sClick(); state.sending=true; renderBike(); show('bike'); };
 
@@ -2508,11 +2591,14 @@ function openBaskets(){ renderBaskets(); show('baskets'); }
 function renderBaskets(){
   const day=DAYS.find(d=>d.id===state.day), dd=dayData(), list=yearGifts(), groups=senderGroups(list);
   document.getElementById('bkSub').textContent=`${groups.length} ta savat · har biri bitta do'stdan`;
-  const pill=document.getElementById('bkPill'); pill.textContent=`${day.emoji} ${day.name}${dd.dd?` · ${dateText(dd.dd,dd.mm)}`:''}`; pill.style.background=day.color;
+  const pill=document.getElementById('bkPill'), fr=state.friend, md=state.mode; state.friend=null; state.mode='collect'; fillPill(pill); state.friend=fr; state.mode=md;
+  const bday=state.day==='birthday', hero=document.getElementById('bkHero'), foot=document.getElementById('bkFoot');
+  hero.style.display=bday?'none':'flex'; foot.style.display=bday?'none':'block';
+  if(!bday){ hero.style.background=HERO_BG[state.day]; hero.innerHTML=heroSVG(state.day,'col'); foot.textContent=openFooter(state.day); }
   const box=document.getElementById('bkList');
   if(!groups.length){ box.innerHTML=`<p class="shelf-empty">Hali sovg'a kelmagan. Havolani do'stlaringizga yuboring 🎈</p>`; document.getElementById('bkKindsWrap').style.display='none'; return; }
-  box.innerHTML=groups.map((G,i)=>{ const locked=G.gs.every(isLocked), kinds=[...new Set(G.gs.flatMap(giftKeys))].map(k=>COLLECT[k].n.replace(/lar$/,'').replace("Ovozli tabrik","Ovozli tabrik")).join(' · ');
-    const n=G.gs.reduce((a,g)=>a+giftKeys(g).length,0), right=locked?`🔒 ${leftUntil(Math.min(...G.gs.map(g=>g.opensAt||0))).replace(/<\/?b>/g,'')}`:allSeen(G.gs)?'Ochildi ✓':`${n} ta sovg'a`;
+  box.innerHTML=groups.map((G,i)=>{ const locked=G.gs.every(isLocked), kinds=[...new Set(G.gs.flatMap(g=>(g.items?Object.keys(g.items):g.kinds)||giftKeys(g)))].filter(k=>COLLECT[k]).map(kindLabel).join(' · ');
+    const n=G.gs.reduce((a,g)=>a+giftKeys(g).length,0), right=locked?`🔒 ${leftUntil(Math.min(...G.gs.map(g=>g.opensAt||0))).replace(/<\/?b>/g,'')}`:allSeen(G.gs)?'Ochildi ✓':state.day==='birthday'?`${n} ta sovg'a`:`${n} ta`;
     return `<button class="bk-row" data-i="${i}">${basketMini(G.gs[0].bike)}<div class="grow"><h5>${esc(G.from)} savati</h5><p>${esc(kinds)}</p></div><span class="bk-r${allSeen(G.gs)?' ok':''}">${right}</span></button>`; }).join('');
   box.querySelectorAll('.bk-row').forEach(b=>b.onclick=()=>{ sClick(); state.basket=groups[+b.dataset.i].from; renderBasket(); show('basket'); });
   document.getElementById('bkKindsWrap').style.display=list.some(g=>g.opened)?'block':'none';
@@ -2584,7 +2670,7 @@ function renderKind(){
 /* --- 25 Javon --- */
 async function renderShelf(){
   const box=document.getElementById('shelfBox');
-  document.getElementById('shSub').textContent="Har yilning sovg'alari o'z qutisida";
+  document.getElementById('shSub').textContent="Har yilning sovg'alari o'z karobkasida";
   const draw=()=>{
     const all=[]; DAYS.forEach(d=>((store.inbox||{})[d.id]||[]).filter(g=>g.opened).forEach(g=>all.push({...g,day:d.id})));
     const boxes={}; all.forEach(g=>{ const key=`${g.year}|${g.day}`; (boxes[key]=boxes[key]||{year:g.year,day:g.day,n:0}).n++; });
@@ -2646,22 +2732,29 @@ document.getElementById('sendBtn').onclick=async()=>{
   document.getElementById('onwayBike').innerHTML=`<div class="roll-in">${bikeSVG(state.draft.bike,true)}</div>`;
   document.getElementById('onwaySub').textContent = gift.delivered ? `${f.name}ga yetib bordi, ${whenText(f)}` : `${f.name}ga yetkazilmoqda, ${whenText(f)}`;
   document.getElementById('onwayLeft').innerHTML = n===0 ? `Bugun ochiladi 🎉` : `Ochilishiga <b>${n}</b> kun qoldi`;
-  const showOffer=!dayData().sealed;
+  const bday=state.day==='birthday', guest=!!state.guest;
+  document.getElementById('owDay').style.display=bday?'none':'block'; document.getElementById('owBike').style.display=bday&&!guest?'flex':'none';
+  document.getElementById('owGuest').style.display=bday&&guest?'flex':'none';
+  if(!bday) renderOnwayDay(f,gift.items); else if(guest) renderOnwayGuest(f);
+  document.getElementById('homeBtn').classList.toggle('ghost',false);
+  document.getElementById('homeBtn').style.display=guest&&bday?'none':'block';
+  const showOffer=guest && bday && !dayData().sealed;
   document.getElementById('owOffer').style.display=showOffer?'block':'none';
   document.getElementById('owMine').style.display=showOffer?'block':'none';
   state.draft=null; state.sending=false;
   while(navStack.length && ['gifttype','letter','bike','cake'].includes(navStack[navStack.length-1])) navStack.pop();
-  show('onway',false);
+  state.guest=false; show('onway',false);
   if(claim) setTimeout(()=>shareClaim(claim,f.name),1600);
 };
 function shareClaim(link,name){
   openSheet(`<h3>Sovg'angiz tayyor! 🎁</h3><p class="c" style="margin-bottom:14px">${esc(name)} hali Sovg'a qutisiga kirmagan. Sovg'a unga yetib borishi uchun havolani yuboring, u bosganda sovg'a uning savatiga tushadi.</p>
     <button class="btn" id="clShare">Havolani yuborish</button><button class="btn ghost" id="clLater" style="margin-top:10px">Keyinroq</button>`);
   document.getElementById('clShare').onclick=()=>{ sClick(); const me0=(prof().name||'').trim()||"Do'stingiz";
-    const u=`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(`🎁 Sizga ${me0}dan sovg'a bor! Ochish uchun havolani bosing 🤫`)}`;
+    const u=`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(`🎁 Sizga ${me0}dan sovg'a bor! Ochish uchun havolani bosing`)}`;
     try{ tg&&tg.openTelegramLink?tg.openTelegramLink(u):window.open(u,'_blank'); }catch(e){ window.open(u,'_blank'); } closeSheet(); };
   document.getElementById('clLater').onclick=()=>{ sClick(); closeSheet(); toast("Havolani do'st sahifasidan yuborishingiz mumkin"); };
 }
+document.getElementById('owdBack').onclick=()=>document.getElementById('homeBtn').click();
 document.getElementById('owMine').onclick=()=>{ sClick(); const d=state.day; state.friend=null; goDay(d,'collect'); renderProfile(); show('profile'); };
 
 /* --- Do'st sahifasidagi holat (yetkazilmoqda / yetib bordi) --- */
@@ -2689,8 +2782,9 @@ function showArrived(g){ const m=mapGift(g);
   const left=m.opensAt?Math.max(0,Math.ceil((m.opensAt-Date.now())/86400000)):0, d=DAYS.find(x=>x.id===g.day), dt=m.opensAt?new Date(m.opensAt+5*3600e3):null;
   document.getElementById('arLeft').innerHTML = left>0 ? `<b>${left}</b> kun qoldi` : `Ochish mumkin 🎉`;
   document.getElementById('arWhen').textContent = d.hayit ? "Sovg'a hayit kuni bomdod vaqtida ochiladi" : dt ? `Sovg'a ${dt.getUTCDate()}-${MONTHS[dt.getUTCMonth()]}, soat 00:00 da ochiladi` : '';
+  document.getElementById('arGo').style.display=left>0?'none':'block';
   sound('bell'); show('arrived',false); }
-document.getElementById('arGo').onclick=()=>{ sClick(); if(dayData().sealed){ renderSealed(); show('sealed'); } else { toast('Avval savatingizni bezang 🎈'); renderProfile(); show('profile'); } };
+document.getElementById('arGo').onclick=()=>{ sClick(); if(dayData().sealed){ openBaskets(); } else openGiveGifts(); };
 
 /* --- 16 Istaklar: do'stning ro'yxatidan band qilish --- */
 async function openWishGift(){
@@ -2745,6 +2839,275 @@ function openReport(gid){
   document.getElementById('rpSend').onclick=async()=>{ try{ await api('report',{gift_id:gid, reason:document.getElementById('rpT').value.trim()}); closeSheet(); toast('Shikoyatingiz yuborildi'); }catch(e){ apiErr(e); } };
 }
 
+
+/* =========================================================
+   KUNLARGA XOS RASMLAR (dizayn 51–55)
+   Berish: "Sovg'angiz yo'lga chiqdi" · Yig'ish: "Sovg'alaringiz yetib keldi"
+   ========================================================= */
+const HERO_BG = { ramazon:'#E3E5EC', qurbon:'#D8E7D3', graduation:'#D0DFEC', wedding:'#F3D4C2', random:'#EED9A0' };
+const smallGift=(x,y,s,c,r='#FFF6EC')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -14 C-9 -26 -20 -20 -11 -14Z M0 -14 C9 -26 20 -20 11 -14Z" fill="${r}" stroke="#E7D8C6" stroke-width="1"/><rect x="-18" y="-14" width="36" height="9" rx="2" fill="${shade(c,.92)}"/><rect x="-16" y="-6" width="32" height="26" rx="2" fill="${c}"/><rect x="-3" y="-14" width="6" height="34" fill="${r}"/></g>`;
+const star5=(x,y,r,c)=>{ let p=''; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*.45:r; p+=`${i?'L':'M'}${(x+rr*Math.cos(a)).toFixed(1)} ${(y+rr*Math.sin(a)).toFixed(1)}`; } return `<path d="${p}Z" fill="${c}"/>`; };
+const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="6" rx="26" ry="11" fill="#fff" stroke="#EFE6D6" stroke-width="1.5"/><circle cx="8" cy="-2" r="13" fill="#fff" stroke="#EFE6D6" stroke-width="1.5"/><ellipse cx="0" cy="8" rx="24" ry="8" fill="#fff"/></g>`;
+const water=(y,c1,c2)=>`<path d="M40 ${y} Q90 ${y-14} 140 ${y} T240 ${y} T300 ${y-4} V${y+70} H40Z" fill="${c1}"/><path d="M44 ${y+12} Q94 ${y} 144 ${y+12} T244 ${y+12} T300 ${y+8}" stroke="${c2}" stroke-width="3" fill="none"/>`;
+const HERO = {
+  ramazon_give:`<path d="M120 150 Q170 172 222 150 Q236 140 232 128 Q220 134 196 132 Q150 128 120 150Z" fill="#FBFBFD" stroke="#C9CCD6" stroke-width="2"/>
+    <path d="M168 134 Q150 80 176 44 Q182 74 200 92 Q194 112 186 132Z" fill="#F4F5F9" stroke="#C9CCD6" stroke-width="2"/><path d="M176 50 Q172 84 186 118 M184 70 Q188 96 196 108" stroke="#D5D8E0" stroke-width="1.5" fill="none"/>
+    <path d="M120 150 L86 136 L104 150 L84 166 Z" fill="#FBFBFD" stroke="#C9CCD6" stroke-width="2"/>
+    <circle cx="232" cy="124" r="14" fill="#FBFBFD" stroke="#C9CCD6" stroke-width="2"/><circle cx="236" cy="121" r="2.6" fill="#3B2E2C"/><path d="M245 124 L254 128 L245 131Z" fill="#E1A473"/>
+    <path d="M252 130 V140" stroke="#C9A27A" stroke-width="1.4"/>${smallGift(252,152,.45,'#E3B65A')}`,
+  ramazon_col:`<circle cx="158" cy="132" r="56" fill="#F2CE6B"/><circle cx="184" cy="110" r="50" fill="#FFFDF5"/>${[[100,72,8],[218,88,7],[110,150,6],[240,150,9],[150,200,7],[222,200,6],[90,110,5],[178,52,5]].map(([x,y,r])=>star5(x,y,r,'#E3B65A')).join('')}`,
+  qurbon_give:`<path d="M170 28 V48" stroke="#8A5A3A" stroke-width="3"/><path d="M140 62 L150 48 H190 L200 62Z" fill="#C8894E"/><rect x="134" y="62" width="72" height="128" rx="6" fill="#E9B65A"/><rect x="144" y="74" width="52" height="104" rx="4" fill="#FFF3D2"/>
+    ${smallGift(170,130,1,'#EE9677')}<path d="M134 66 L104 80 V184 L134 190Z" fill="#F2C97A" stroke="#D9A54A" stroke-width="2"/><path d="M112 110 l10 4 M112 140 l12 0" stroke="#fff" stroke-width="2"/><path d="M126 190 H214 L224 206 H116Z" fill="#B57E45"/><path d="M222 120 l14 -4 M98 132 l-12 2" stroke="#F6E7C1" stroke-width="2.4"/>`,
+  qurbon_col:`<g>${[[132,120,18],[150,108,18],[170,106,18],[188,114,16],[140,140,17],[164,142,17],[184,136,16]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#E3E0D8" stroke-width="2"/>`).join('')}
+    <ellipse cx="206" cy="110" rx="16" ry="19" fill="#5A5452"/><circle cx="212" cy="104" r="3.2" fill="#fff"/><circle cx="212.5" cy="104.5" r="1.6" fill="#2B2321"/>
+    ${[136,152,168,184].map(x=>`<rect x="${x}" y="152" width="6" height="20" rx="3" fill="#5A5452"/>`).join('')}</g>
+    ${Array.from({length:14},(_,i)=>{const x=196+i*7;return `<path d="M${x} 174 Q${x+2} ${156+(i%3)*4} ${x+5} ${150+(i%4)*3}" stroke="#7EAE5B" stroke-width="2.6" fill="none" stroke-linecap="round"/>`}).join('')}<path d="M192 175 H296" stroke="#A9C68E" stroke-width="3" stroke-linecap="round"/>`,
+  graduation_give:`${[[112,134,'#F7C3A8'],[140,98,'#F2B3C8'],[176,84,'#C9B3E8'],[212,100,'#AEDDBF'],[238,134,'#F5D978']].map(([x,y,c])=>`<path d="M${x} ${y+24} L174 206" stroke="#BFB3A3" stroke-width="2"/>`).join('')}
+    ${[[112,134,'#F7C3A8'],[140,98,'#F2B3C8'],[176,84,'#C9B3E8'],[212,100,'#AEDDBF'],[238,134,'#F5D978']].map(([x,y,c])=>balloon(x,y,24,c)).join('')}
+    ${smallGift(174,228,1.5,'#7DA1C4')}<path d="M144 270 H162 M186 270 H204" stroke="#C9B39A" stroke-width="4" stroke-linecap="round"/>`,
+  graduation_col:`${star5(170,72,11,'#E3B65A')}${smallGift(152,104,.9,'#9CC3E6')}${smallGift(188,104,.9,'#EE9677')}
+    <path d="M118 120 H222 Q222 164 170 170 Q118 164 118 120Z" fill="#3A3D4A"/><ellipse cx="170" cy="120" rx="52" ry="12" fill="#2E313C"/>
+    <path d="M86 196 L170 176 L254 196 L170 212Z" fill="#4A4E5C"/><path d="M212 150 Q232 168 230 198" stroke="#E3B65A" stroke-width="3.5" fill="none"/><circle cx="230" cy="202" r="6" fill="#E3B65A"/>`,
+  wedding_give:`${water(200,'#CFE3DC','#A9CFC3')}
+    <path d="M116 200 Q100 168 132 160 Q160 156 176 180 Q168 204 116 200Z" fill="#FFFFFF" stroke="#E6E1DA" stroke-width="2"/><path d="M158 176 Q168 120 150 96 Q140 84 128 92" stroke="#FFFFFF" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M160 170 Q168 120 152 98" stroke="#E6E1DA" stroke-width="1.5" fill="none"/>
+    <circle cx="130" cy="92" r="9" fill="#fff"/><circle cx="128" cy="90" r="2.6" fill="#2B2321"/><path d="M121 92 L108 95 L121 97Z" fill="#E1A473"/>
+    <path d="M268 200 Q284 168 252 160 Q224 156 208 180 Q216 204 268 200Z" fill="#363A47"/><path d="M224 176 Q214 120 232 96 Q242 84 254 92" stroke="#363A47" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <circle cx="252" cy="92" r="9" fill="#363A47"/><circle cx="254" cy="90" r="2.6" fill="#fff"/><path d="M261 92 L274 95 L261 97Z" fill="#E05A5A"/>
+    <path d="M190 150 C162 128 168 104 190 120 C212 104 218 128 190 150Z" fill="#E9879E"/>
+    <path d="M190 156 V198" stroke="#FFF6EC" stroke-width="8"/><path d="M190 160 C180 148 170 152 180 160Z M190 160 C200 148 210 152 200 160Z" fill="#FFF6EC"/>`,
+  wedding_col:`<circle cx="170" cy="150" r="56" fill="none" stroke="#E3B65A" stroke-width="16"/><circle cx="170" cy="150" r="56" fill="none" stroke="#F2D27E" stroke-width="5"/>
+    <path d="M148 86 L158 72 H182 L192 86 L170 106Z" fill="#CFE6F7" stroke="#A9CDEB" stroke-width="2"/><path d="M148 86 H192 M158 72 L164 86 L170 106 M182 72 L176 86 L170 106" stroke="#A9CDEB" stroke-width="1.5" fill="none"/>
+    ${[[134,108,'#F2A3B8'],[116,132,'#A9D9B7'],[206,108,'#C9B3E8'],[222,132,'#F5D978']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="#fff" stroke-width="1.5"/>`).join('')}
+    ${star5(112,80,8,'#fff')}${star5(236,76,10,'#fff')}${star5(240,146,7,'#fff')}`,
+  random_give:`${water(206,'#A8CDEE','#7EB0DC')}<path d="M120 190 H226 L208 220 H140Z" fill="#C8905A"/>
+    <path d="M178 72 V190" stroke="#8A5A3A" stroke-width="5"/><path d="M181 74 L198 80 L181 86Z" fill="#E88AA6"/><path d="M182 86 L228 160 H182Z" fill="#FFF8F0" stroke="#E3D6CA" stroke-width="2"/><path d="M174 96 L140 166 H174Z" fill="#F5D978"/>
+    ${smallGift(152,178,.9,'#EE9677')}`,
+  random_col:`<circle cx="170" cy="136" r="34" fill="#F5D35E"/><circle cx="158" cy="124" r="7" fill="#FBE7A0"/>
+    ${Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2;return `<path d="M${(170+46*Math.cos(a)).toFixed(1)} ${(136+46*Math.sin(a)).toFixed(1)} L${(170+60*Math.cos(a)).toFixed(1)} ${(136+60*Math.sin(a)).toFixed(1)}" stroke="#EDB84A" stroke-width="5" stroke-linecap="round"/>`}).join('')}
+    ${cloud(96,72)}${cloud(244,66)}${cloud(90,196)}${cloud(250,192)}${cloud(170,224,.95)}`
+};
+let heroSVG=function(day,mode){ const h=HERO[day+'_'+mode]; return h?`<svg viewBox="0 0 340 290" preserveAspectRatio="xMidYMid meet">${h}</svg>`:''; };
+function openFooter(day){ return DAYS.find(d=>d.id===day).hayit ? 'Hayit kuni bomdod vaqtida ochiladi' : day==='graduation' ? 'Bitiruv kuni 00:00 da ochiladi' : day==='wedding' ? 'Nikoh kuni 00:00 da ochiladi' : day==='random' ? 'Belgilangan kuni 00:00 da ochiladi' : "Tug'ilgan kuni 00:00 da ochiladi"; }
+function kindLabel(k){ return ({letter:'Maktub', voucher:voucherName(), voice:'Ovozli tabrik', warm:"Iliq so'zlar", flowers:'Gullar', wish:'Istak', tg:"Telegram sovg'asi", cake:'Tort'})[k]; }
+function sentLine(k,it){ if(k==='letter') return "Qog'oz tanlandi, muhrlangan"; if(k==='voucher') return it.kind==='hand'?`"${esc(it.text)}"`:`${money(it.amount)} so'm`; return itemLine(k,it); }
+function renderOnwayDay(f,items){
+  document.getElementById('owdSub').textContent=`${f.name}ga`;
+  const pill=document.getElementById('owdPill'), sv=state.sending; state.sending=true; fillPill(pill); state.sending=sv;
+  const c=document.getElementById('owdHero'); c.style.background=HERO_BG[state.day]; c.innerHTML=heroSVG(state.day,'give');
+  const T=GIFT_TYPES();
+  document.getElementById('owdItems').innerHTML=ITEM_ORDER.filter(k=>items[k]).map(k=>{ const t=T.find(x=>x.id===k);
+    return `<div class="bi-row"><div class="bi-ic" style="background:${t.bg}">${t.svg}</div><div class="grow"><h5>${kindLabel(k)}</h5><p>${sentLine(k,items[k])}</p></div></div>`; }).join('');
+  document.getElementById('owdFoot').textContent=openFooter(state.day);
+}
+
+
+/* =========================================================
+   DIZAYN BILAN TO'LIQ MOSLASH
+   08/13 Mehmon (havola orqali kelgan do'st) · 32–38 Berish orqali kelgan sovg'alar
+   16–24, 42, 43 Yig'ishdagi ro'yxatlar · Javob berish · Shishani sindirish
+   ========================================================= */
+// Yig'ishdagi (mehmon) sovg'a turlari nomlari — dizayn 08
+const GUEST_NAMES={letter:'Tilaklar', voucher:'Vaucherlar', voice:'Ovozli tabriklar', warm:"Iliq so'zlar", flowers:'Gullar', wish:'Istaklar', tg:"Telegram sovg'asi", cake:'Tortlar'};
+const GUEST_ORDER=['letter','voucher','voice','warm','flowers','wish','tg','cake'];
+
+/* --- 08 Mehmon: sovg'a tanlash --- */
+const _renderGiftGrid0=renderGiftGrid;
+renderGiftGrid=function(){
+  _renderGiftGrid0();
+  const g=document.getElementById('gtGuest'), head=document.querySelector('#scr-gifttype .head'), q=document.getElementById('gtQ');
+  if(!state.guest){ g.style.display='none'; head.style.display=''; q.style.display='none'; return; }
+  const f=curFriend(), p=f.profile||{}, dt=f.dd?dateText(f.dd,f.mm):'', day=DAYS.find(d=>d.id===state.day);
+  head.style.display='none'; q.style.display='block'; g.style.display='flex';
+  const ph=safeImg(p.photo);
+  g.innerHTML=`<div class="gav" style="background:${p.bg||'#C9E0F2'}">${ph?`<img src="${ph}" alt="">`:esc(initials(f.name))}</div><div class="grow"><h3>${esc(p.name||f.name)}</h3><p>${[p.bio?esc(p.bio):'', dt?`${day.emoji} ${dt}`:''].filter(Boolean).join(' · ')}</p></div>`;
+  const sv=state.sending; state.sending=true; document.querySelectorAll('#scr-gifttype [data-pill]').forEach(fillPill); state.sending=sv;
+  const grid=document.getElementById('giftGrid'), btns=[...grid.children], T=GIFT_TYPES();
+  grid.innerHTML='';
+  GUEST_ORDER.forEach(k=>{ const i=T.findIndex(t=>t.id===k), b=btns[i], C=COLLECT[k]; if(!b) return;
+    b.style.background=C.bg; b.innerHTML=`<span class="chk">✓</span>${C.svg}<span style="color:${C.ink}">${k==='voucher'&&isHayit()?'Hayitliklar':k==='voucher'&&state.day==='wedding'?'Pul hadyalari':GUEST_NAMES[k]}</span>`; grid.appendChild(b); });
+  document.getElementById('gtNext').textContent=`Yuborish (${Object.keys(state.draft.items).length})`;
+};
+document.getElementById('gtNext').onclick=()=>{ sClick(); state.sending=true;
+  // Velosiped faqat tug'ilgan kunda (dizayn 29–30). Boshqa kunlarda darhol yuboriladi (dizayn 51–55)
+  if(state.guest || state.day!=='birthday'){ if(!state.draft.bikePicked) state.draft.bike=BIKE_COLORS[Math.floor(Math.random()*BIKE_COLORS.length)]; document.getElementById('sendBtn').onclick(); return; }
+  renderBike(); show('bike'); };
+
+/* --- 13 Mehmon: sovg'angiz yo'lga chiqdi --- */
+function guestBalloon(){ return `<svg viewBox="0 0 160 260" class="gb-svg"><path d="M80 112 V196" stroke="#B9AE9E" stroke-width="2"/>${balloon(80,74,40,'#7DA1C4')}
+  <path d="M60 206 H100 L95 244 H65Z" fill="#D9A86C"/><rect x="57" y="202" width="46" height="8" rx="4" fill="#C48E52"/><path d="M62 220 H98 M63 232 H97" stroke="#B57E45" stroke-width="2"/>${smallGift(80,198,.7,'#EE9677')}</svg>`; }
+function renderOnwayGuest(f){
+  document.getElementById('owgArt').innerHTML=`<div class="floaty">${guestBalloon()}</div>`;
+  const d=DAYS.find(x=>x.id===state.day);
+  document.getElementById('owgSub').textContent = d.hayit ? 'Hayit kuni bomdod vaqtida yetib boradi 🎈' : `${dateText(f.dd,f.mm)}da yetib boradi 🎈`;
+}
+
+/* --- Javob berish: yuborgan do'stga qaytib sovg'a (maktub) --- */
+function replyTo(from,prefill){
+  closeSheet(); const day=state.day; goDay(day,'give');
+  const L=friends(), now=new Date(Date.now()+5*3600e3);
+  let f=L.find(x=>x.name===from && x.reply);
+  if(!f){ f={id:'f'+Date.now().toString(36), name:from, dd:now.getUTCDate(), mm:now.getUTCMonth(), color:FRIEND_COLORS[L.length%FRIEND_COLORS.length], gifts:[], reply:true}; L.push(f); }
+  else { f.dd=now.getUTCDate(); f.mm=now.getUTCMonth(); }
+  save(); state.friendId=f.id; state.friend=f.name; state.draft={items:{},bike:BIKE_COLORS[0]}; state.sending=false;
+  renderFriends(); navStack.push('friends'); renderGiftGrid(); show('gifttype');
+  openLetter(); show('letter');
+  if(prefill){ const el=document.getElementById('letter'); el.innerHTML=esc(prefill); state.letter.html=el.innerHTML; try{ updateCount(); }catch(e){} }
+}
+
+/* --- Qaysi uslub: yig'ganmi (savat) yoki berish orqali kelganmi --- */
+function giveStyle(){ return !dayData().sealed; }
+const GIVE_SUB={letter:n=>`${n} ta maktub`, voucher:n=>`${n} ta chipta`, voice:n=>`${n} ta telefoncha`, warm:n=>`${n} ta shamcha`, flowers:n=>`${n} ta guldasta`, wish:n=>`${n} ta istagingiz amalga oshdi`, tg:n=>`${n} ta`, cake:n=>`${n} ta tort`};
+const GIVE_BG={letter:'#F6E3DA', voucher:'#F6EBCB', voice:'#E3EAEC', warm:'#EFE3DA', flowers:'#E3ECD6', wish:'#EEE1E7', tg:'#E1E6F0', cake:'#F5E1E5'};
+
+async function openGiveGifts(){
+  await refreshInbox(); const L=yearGifts().filter(g=>!isLocked(g));
+  if(!L.length){ toast("Hali ochiladigan sovg'a yo'q 🙂"); return; }
+  let first=false; for(const g of L){ if(!g.opened){ first=true; await openOnServer(g); } }
+  state.kindYear=null; renderKinds(); show('kinds'); if(first) celebrateOpen();
+}
+
+/* --- 14b / 32 Turlar bo'yicha --- */
+renderKinds=function(){
+  const day=DAYS.find(d=>d.id===state.day), dd=dayData(), P=kindPool(), total=Object.values(P).reduce((a,x)=>a+x.length,0), gs=giveStyle();
+  const dt=dd.dd?dateText(dd.dd,dd.mm):(()=>{ const g=yearGifts().find(x=>x.opensAt); if(!g) return ''; const d=new Date(g.opensAt+5*3600e3); return `${d.getUTCDate()}-${MONTHS[d.getUTCMonth()]}`; })();
+  document.querySelector('#scr-kinds h1').innerHTML = gs ? `<span class="kb">${miniBike(yearGifts()[0]?.bike||'#7DA1C4')}</span>Sovg'alaringiz ochildi!` : "Sovg'alaringiz yetib keldi!";
+  document.getElementById('kSub').textContent = gs ? `${dt?dt+' · ':''}${total} ta sovg'a` : `${day.emoji} ${day.name}${dt?' · '+dt:''} · ${total} ta sovg'a`;
+  const T=GIFT_TYPES(), grid=document.getElementById('kGrid');
+  const keys = gs ? GUEST_ORDER.filter(k=>(P[k]||[]).length) : GUEST_ORDER;
+  grid.innerHTML=keys.map(k=>{ const n=(P[k]||[]).length;
+    if(gs){ const t=T.find(x=>x.id===k); return `<button class="kcard" data-k="${k}" style="background:${t.bg}">${n?`<span class="kn" style="color:${t.ink}">${n}</span>`:''}${t.svg}<span style="color:${t.ink}">${t.name}</span></button>`; }
+    const C=COLLECT[k], name=k==='voucher'?(isHayit()?'Hayitliklar':state.day==='wedding'?'Pul hadyalari':'Vaucherlar'):C.n;
+    return `<button class="kcard${n?'':' empty'}" data-k="${k}" style="background:${C.bg}">${n?`<span class="kn" style="color:${C.ink}">${n}</span>`:''}${C.svg}<span style="color:${C.ink}">${name}</span></button>`; }).join('');
+  grid.querySelectorAll('.kcard').forEach(b=>b.onclick=()=>{ if(b.classList.contains('empty')){ toast("Bu turdagi sovg'a hali yo'q"); return; } sClick(); state.kind=b.dataset.k; renderKind(); show('kind'); });
+};
+
+/* --- Ro'yxatlardagi kichik belgilar --- */
+const coneSVG=cols=>`<svg viewBox="0 0 44 52"><path d="M10 18 L22 50 L34 18Z" fill="#E8C49A"/><path d="M14 22 L22 44 M30 22 L22 44" stroke="#D4AD80" stroke-width="1.2"/>${cols.slice(0,3).map((c,i)=>`<circle cx="${14+i*8}" cy="${12+(i%2)*-3}" r="6" fill="${c}"/>`).join('')}</svg>`;
+const bottleSVG=c=>`<svg viewBox="0 0 20 52"><rect x="6" y="2" width="8" height="6" rx="1.5" fill="#C9A27A"/><rect x="3" y="8" width="14" height="42" rx="5" fill="#FBF8F4" stroke="#D9CBBE" stroke-width="1.4"/><rect x="5" y="30" width="10" height="18" rx="3" fill="${c}"/></svg>`;
+const phoneSVG=c=>`<svg viewBox="0 0 48 40"><path d="M4 16 Q4 6 24 6 Q44 6 44 16 L38 18 L34 12 H14 L10 18Z" fill="${c}"/><path d="M12 20 H36 L40 36 H8Z" fill="${c}"/><circle cx="24" cy="28" r="5" fill="#fff"/><circle cx="24" cy="28" r="2" fill="${c}"/></svg>`;
+const candleSVG=c=>`<svg viewBox="0 0 30 44"><path d="M15 2 C18 7 18 10 15 13 C12 10 12 7 15 2Z" fill="#F2A84B"/><rect x="14.3" y="12" width="1.4" height="5" fill="#5A3A2A"/><rect x="6" y="16" width="18" height="26" rx="3" fill="#FBF6EE" stroke="#E3D6C6"/><rect x="6" y="28" width="18" height="14" rx="3" fill="${c}"/></svg>`;
+const miniCake=c=>`<svg viewBox="0 0 48 40"><rect x="8" y="20" width="32" height="16" rx="3" fill="${c}"/><rect x="12" y="10" width="24" height="12" rx="3" fill="${shade(c,1.04)}"/><circle cx="24" cy="8" r="3" fill="#D9545E"/><path d="M8 26 H40" stroke="#fff" stroke-width="2" opacity=".7"/></svg>`;
+const tgWin=`<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#DDE3EE"/><path d="M10 12 L15 10 V32 L10 30Z M30 12 L25 10 V32 L30 30Z" fill="#E3B65A"/><ellipse cx="20" cy="21" rx="7" ry="11" fill="#2E4A7A" stroke="#B9874E" stroke-width="2"/><path d="M20 10 V32 M13 21 H27" stroke="#B9874E" stroke-width="1.2"/></svg>`;
+const FL_COL={atirgul:'#E98A9C',lola:'#E9757A',kungaboqar:'#F2C24C',moychechak:'#F6F1E6',lavanda:'#B08CA6',kaktus:'#91AF72',romashka:'#F6F1E6',nilufar:'#D9A3C8'};
+function flowerCols(list){ return (list||[]).map(id=>FL_COL[id]||'#E3B65A'); }
+
+/* --- 15–23, 33–38, 42, 43 Bitta tur ichi --- */
+renderKind=function(){
+  const k=state.kind, gs=giveStyle(), C=COLLECT[k], T=GIFT_TYPES().find(t=>t.id===k), L=(kindPool()[k]||[]);
+  const seenN=L.filter(x=>x.g.seen&&x.g.seen[k]).length, n=L.length;
+  const title = k==='voucher'?(isHayit()?'Hayitliklar':state.day==='wedding'?'Pul hadyalari':'Vaucherlar') : gs ? ({letter:'Tilaklar',voice:'Ovozli tabriklar',warm:"Iliq so'zlar",flowers:'Gullar',wish:'Istaklar',tg:"Telegram sovg'alari",cake:'Tortlar'})[k] : ({letter:'Tilaklar',voice:'Ovozli tabriklar',warm:"Iliq so'zlar",flowers:'Gullar',wish:'Istaklar',tg:"Telegram sovg'alari",cake:'Tortlar'})[k];
+  document.getElementById('kdTitle').textContent=title;
+  document.getElementById('kdSub').textContent = gs ? GIVE_SUB[k](n) : ({
+    letter:`${n} ta maktub · ${seenN} tasi o'qildi`, voucher:`Hamyoningizda ${n} ta chipta`, voice:`${n} ta kasseta`, warm:`${n} ta shishacha`,
+    flowers:`${n} ta guldasta`, wish:`${n} ta istagingiz amalga oshmoqda`, tg:`${n} ta · yulduzli qutidan`, cake:`${n} ta · qandolat vitrinasidan`})[k];
+  const scr=document.getElementById('scr-kind'); scr.style.background = gs ? GIVE_BG[k] : mixWhite(C.bg,.45);
+  const pill=document.getElementById('kdPill'), hero=document.getElementById('kdHero');
+  const heroOn = !gs && (k==='tg'||k==='cake');
+  pill.style.display=heroOn?'inline-block':'none'; if(heroOn){ const fr=state.friend, md=state.mode; state.friend=null; state.mode='collect'; fillPill(pill); state.friend=fr; state.mode=md; }
+  hero.style.display=heroOn?'flex':'none';
+  if(heroOn) hero.innerHTML = k==='tg' ? `<div class="kh" style="background:#2E4A7A"><svg viewBox="0 0 120 92" style="width:44%"><path d="M30 24 L44 18 V74 L30 70 Z M90 24 L76 18 V74 L90 70 Z" fill="#E3B65A"/><ellipse cx="60" cy="46" rx="20" ry="30" fill="#2E4A7A" stroke="#C9974E" stroke-width="5"/><path d="M60 16 V76 M40 46 H80" stroke="#C9974E" stroke-width="2.4"/><circle cx="52" cy="34" r="1.6" fill="#F5D36B"/><circle cx="68" cy="30" r="1.6" fill="#F5D36B"/><circle cx="50" cy="56" r="1.6" fill="#F5D36B"/><circle cx="70" cy="58" r="1.6" fill="#F5D36B"/><rect x="34" y="78" width="52" height="5" rx="2.5" fill="#C9974E"/></svg></div>`
+    : `<div class="kh" style="background:#F2D3DA">${T.svg.replace('<svg','<svg style="width:44%"')}</div>`;
+  document.getElementById('kdBg').innerHTML = heroOn ? '' : (gs ? T.svg : C.svg);
+  const box=document.getElementById('kdList');
+  box.innerHTML=L.map((x,i)=>{ const g=x.g, it=x.it, seen=g.seen&&g.seen[k], yr=gs?'':` · ${g.year||''}`;
+    if(k==='voucher'){ const col=it.kind==='hand'?'#E3B65A':it.how==='narsa'?'#B08CA6':'#7DA1C4', ic=it.kind==='hand'?'☕':it.how==='narsa'?'🛍':'💵';
+      const act = gs ? '' : it.kind==='hand' ? '' : it.how==='narsa' ? `<span class="tk-act" data-act="wish" data-i="${i}">Istagimni yozish</span>` : `<span class="tk-act" data-act="card" data-i="${i}">Kartamni yuborish</span>`;
+      return `<div class="ticket${it.used?' used':''}" data-i="${i}"><div class="tk-l" style="background:${col}">${gs?'':ic}</div><div class="tk-r"><h5 class="${it.kind==='hand'?'hand':''}">${it.kind==='hand'?esc(it.text):`${money(it.amount)} so'm`}</h5><p>${esc(g.from)}dan · ${it.kind==='hand'?"qo'lda yozilgan":it.how==='narsa'?"o'zing tanla, men olib beraman":'pul qilib beradi'}${yr}</p>${act}</div></div>`; }
+    let icon, sub, name=`<h5>${esc(g.from)}</h5>`;
+    if(k==='letter'){ icon=envelope(g.bike||'#7DA1C4'); sub=`${SEAL_NAME[g.bike]||'Rangli'} muhr${yr}`; }
+    else if(k==='voice'){ icon=gs?phoneSVG(g.bike||'#7DA1C4'):cassetteMini(CASSETTE[cassetteIdx(g.from)].c); sub=`${fmtSec(it.sec||0)}${yr}`; }
+    else if(k==='warm'){ icon=gs?candleSVG(g.bike||'#E3B65A'):bottleSVG(g.bike||'#E3B65A'); name=gs?name:`<h5 class="hand-tag">${esc(g.from)}</h5>`; sub=gs?(seen?'Ochildi':''):`${g.year||''}${seen?' · Ochildi':''}`; }
+    else if(k==='flowers'){ icon=coneSVG(flowerCols(it.list)); name=gs?name:`<h5 class="hand-tag">${esc(g.from)}</h5>`; sub=`${(it.list||[]).length} ta gul${yr}`; }
+    else if(k==='wish'){ icon=`<div class="bi-ic" style="background:${(WISH_ICONS[it.icon]||WISH_ICONS.sovga).bg}">${wishIcon(it.icon)}</div>`; name=`<h5>${esc(it.name)}</h5>`; sub=gs?`${esc(g.from)}dan`:`${esc(g.from)} olib keldi${yr}`; }
+    else if(k==='tg'){ icon=tgWin; name=`<h5>${it.kind==='stars'?`⭐ ${money(it.n)} Stars`:`💎 Telegram Premium · ${it.n} oy`}</h5>`; sub=`${esc(g.from)}dan${yr}`; }
+    else if(k==='cake'){ icon=miniCake(it.cream&&it.cream[0]||'#F4C6CF'); name=`<h5>${esc(g.from)}dan tort</h5>`; sub=`${it.tiers||1} qavat${it.top&&it.top.text?` · "${esc(String(it.top.text))}"`:''}${yr}`; }
+    if(k==='warm' && !gs && seen && g.jar!==false){ const T=(it.texts||(it.cards||[]).map(c=>WARM_WORDS[c])||[]);
+      return `<button class="kd-row kd-open" data-i="${i}"><div class="kd-top"><span class="kd-ic">${icon}</span><div class="grow">${name}<p>${g.year||''}</p></div><span class="kd-badge">Ochildi</span></div><div class="kd-panel">${T.map(t=>`<p>${esc(t)}</p>`).join('')}</div></button>`; }
+    return `<button class="kd-row" data-i="${i}"><span class="kd-ic">${icon}</span><div class="grow">${name}<p>${sub}</p></div>${seen?'<span class="kd-ok">✓</span>':'<span class="go">▶</span>'}</button>`; }).join('') || `<p class="shelf-empty">Hali yo'q</p>`;
+  box.querySelectorAll('[data-act]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); sClick(); const x=L[+b.dataset.i];
+    replyTo(x.g.from, b.dataset.act==='card' ? 'Rahmat! Mana kartam: ' : 'Rahmat! Mening istagim: '); });
+  box.querySelectorAll('[data-i]:not([data-act])').forEach(b=>b.onclick=()=>{ sClick(); const x=L[+b.dataset.i]; x.g.seen=x.g.seen||{}; x.g.seen[k]=true; save();
+    itemView(k,x.it,{from:x.g.from,to:prof().name||'Siz',inbox:true,gid:x.g.id,gift:x.g,after:()=>{ if(current==='kind') renderKind(); }}); });
+};
+
+/* --- 20 Shishani sindiring (iliq so'zlar birinchi marta ochilganda) --- */
+function jarSVG(n,crack){ return `<svg viewBox="0 0 200 230" class="jar${crack?' crack':''}"><rect x="70" y="6" width="60" height="26" rx="5" fill="#C9A27A"/><path d="M78 6 V32 M90 6 V32 M102 6 V32 M114 6 V32 M126 6 V32" stroke="#B08A60" stroke-width="2"/>
+  <path d="M62 34 Q60 30 70 30 H130 Q140 30 138 34 L156 62 V206 Q156 222 140 222 H60 Q44 222 44 206 V62Z" fill="#FBF8F4" stroke="#C9B3A3" stroke-width="3"/>
+  <path d="M74 44 Q100 58 126 44" stroke="#A87C52" stroke-width="2.5" fill="none"/><rect x="104" y="52" width="40" height="22" rx="4" fill="#fff" stroke="#E3D6C6" transform="rotate(-8 124 63)"/><text x="124" y="68" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="15" fill="#2F4A6B" transform="rotate(-8 124 63)">${n} ta</text>
+  ${[[60,92,'#D98A78'],[90,86,'#7DA1C4'],[118,92,'#E3B65A'],[60,120,'#91AF72'],[88,118,'#B08CA6'],[118,120,'#E1A473'],[62,150,'#E3B65A'],[90,148,'#D98A78'],[118,150,'#7DA1C4'],[62,178,'#B08CA6'],[90,176,'#91AF72'],[118,178,'#D98A78']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="24" height="17" rx="3" fill="${c}" transform="rotate(${(i%3-1)*8} ${x+12} ${y+8})"/>`).join('')}
+  <rect x="52" y="200" width="96" height="12" rx="4" fill="#E1A473"/>
+  ${crack?'<path d="M100 40 L92 80 L108 110 L94 150 L106 190" stroke="#8A7A6A" stroke-width="2.5" fill="none"/><path d="M92 80 L70 96 M108 110 L132 120 M94 150 L72 160" stroke="#8A7A6A" stroke-width="2" fill="none"/>':''}</svg>
+  <svg viewBox="0 0 60 60" class="hammer"><rect x="26" y="24" width="8" height="34" rx="3" fill="#C9935A" transform="rotate(35 30 40)"/><rect x="14" y="10" width="30" height="16" rx="4" fill="#8A8F99" transform="rotate(35 30 18)"/></svg>`; }
+const _itemView0=itemView;
+itemView=function(k,it,ctx){
+  if(k==='warm' && ctx.inbox && !giveStyle() && ctx.gift && !(ctx.gift.jar) && !(ctx.gift.demo)){
+    let left=3; const n=(it.texts||it.cards||[]).length;
+    const draw=()=>{ openSheet(`<h3>Iliq so'zlar</h3><div class="jar-box" id="jarBox">${jarSVG(n,left<3)}</div><div class="jar-t">Shishani sindiring</div><p class="c">Bolg'achani bosing · yana ${left} marta</p>`);
+      document.getElementById('jarBox').onclick=()=>{ left--; sPop(); haptic(); const j=document.querySelector('#jarBox .jar'); j.classList.remove('shake'); void j.getBoundingClientRect(); j.classList.add('shake');
+        if(left<=0){ ctx.gift.jar=true; save(); confetti(); setTimeout(()=>_itemView0(k,it,ctx),450); } else setTimeout(draw,260); }; };
+    draw(); return;
+  }
+  _itemView0(k,it,ctx);
+  if(!(ctx.inbox && ctx.gid && !(ctx.gift&&ctx.gift.demo))) return;
+  // 16, 19, 24: "Javob berish" va "Rahmat"
+  const h3=document.querySelector('#sheet h3'); if(h3 && (k==='letter'||k==='cake')) h3.textContent=`${ctx.from}dan ${k==='letter'?'maktub':'tort'}`;
+  const row=document.querySelector('#sheet .iv-actions'); if(!row) return;
+  const th=document.getElementById('ivThanks'), cl=document.getElementById('ivClose');
+  const rep=document.createElement('button'); rep.className='btn ghost'; rep.innerHTML='💬 Javob berish'; rep.onclick=()=>{ sClick(); replyTo(ctx.from); };
+  row.insertBefore(rep,th); th.classList.remove('ghost'); th.classList.add('thanks'); if(!(ctx.gift&&ctx.gift.thanked)) th.innerHTML='🥳 Rahmat';
+  cl.classList.add('ghost'); cl.style.marginTop='10px'; row.after(cl);
+};
+
+
+/* =========================================================
+   KUN RAMZLARI VELOSIPED O'RNIDA (harakat bilan)
+   Kabutar sovg'ani tumshug'ida olib uchadi · Fonus ichiga sovg'a kiradi · Sharlar qutini ko'taradi
+   Oqqushlar suzib kelib yurak ochiladi · Qayiq suzib ketadi
+   ========================================================= */
+(function(){
+  const H=HERO;
+  const wrap=(s,c)=>`<g class="${c}">${s}</g>`;
+  // Kabutar: qanot alohida, qanot qoqadi va uchib keladi
+  H.ramazon_give=wrap(`<path d="M120 150 Q170 172 222 150 Q236 140 232 128 Q220 134 196 132 Q150 128 120 150Z" fill="#FBFBFD" stroke="#C9CCD6" stroke-width="2"/>
+    <g class="wing"><path d="M168 134 Q150 80 176 44 Q182 74 200 92 Q194 112 186 132Z" fill="#F4F5F9" stroke="#C9CCD6" stroke-width="2"/><path d="M176 50 Q172 84 186 118 M184 70 Q188 96 196 108" stroke="#D5D8E0" stroke-width="1.5" fill="none"/></g>
+    <path d="M120 150 L86 136 L104 150 L84 166 Z" fill="#FBFBFD" stroke="#C9CCD6" stroke-width="2"/>
+    <circle cx="232" cy="124" r="14" fill="#FBFBFD" stroke="#C9CCD6" stroke-width="2"/><circle cx="236" cy="121" r="2.6" fill="#3B2E2C"/><path d="M245 124 L254 128 L245 131Z" fill="#E1A473"/>
+    <path d="M252 130 V140" stroke="#C9A27A" stroke-width="1.4"/>${smallGift(252,152,.45,'#E3B65A')}`,'mv-fly');
+  // Fonus: sovg'a tepadan tushib fonus ichiga kiradi
+  H.qurbon_give=`<path d="M170 28 V48" stroke="#8A5A3A" stroke-width="3"/><path d="M140 62 L150 48 H190 L200 62Z" fill="#C8894E"/><rect x="134" y="62" width="72" height="128" rx="6" fill="#E9B65A"/><rect x="144" y="74" width="52" height="104" rx="4" fill="#FFF3D2"/>
+    ${wrap(smallGift(170,130,1,'#EE9677'),'mv-drop')}<g class="mv-door"><path d="M134 66 L104 80 V184 L134 190Z" fill="#F2C97A" stroke="#D9A54A" stroke-width="2"/><path d="M112 110 l10 4 M112 140 l12 0" stroke="#fff" stroke-width="2"/></g><path d="M126 190 H214 L224 206 H116Z" fill="#B57E45"/><g class="mv-glow"><path d="M222 120 l14 -4 M98 132 l-12 2" stroke="#F6E7C1" stroke-width="2.4"/></g>`;
+  // Sharlar qutini ko'tarib keladi
+  H.graduation_give=wrap(H.graduation_give.replace(/<path d="M144 270[^>]*>/,''),'mv-rise')+`<path d="M144 270 H162 M186 270 H204" stroke="#C9B39A" stroke-width="4" stroke-linecap="round"/>`;
+  // Oqqushlar bir-biriga suzib keladi, yurak paydo bo'ladi
+  { const s=H.wedding_give, i1=s.indexOf('<path d="M116 200'), i2=s.indexOf('<path d="M268 200'), i3=s.indexOf('<path d="M190 150');
+    H.wedding_give=s.slice(0,i1)+wrap(s.slice(i1,i2),'mv-left')+wrap(s.slice(i2,i3),'mv-right')+wrap(s.slice(i3),'mv-pop'); }
+  // Qayiq suzib keladi va to'lqinda chayqaladi
+  { const s=H.random_give, i=s.indexOf('<path d="M120 190'); H.random_give=s.slice(0,i)+wrap(wrap(s.slice(i),'rock'),'mv-sail'); }
+})();
+// Yig'ishdagi savatlar sahifasi: har bir do'st bitta yulduz/maysa/bulut... qo'shadi
+heroSVG=(function(orig){ return function(day,mode){ if(mode==='col'){ const n=(yearGifts?yearGifts():[]).length; return sym(day,n); } return orig(day,mode); }; })(heroSVG);
+// 31 Do'st tomonida: velosiped o'rniga kunning ramzi
+const _showArrived0=showArrived;
+showArrived=function(g){ _showArrived0(g); if(g.day!=='birthday'){ const box=document.getElementById('arBike'); box.innerHTML=`<div class="hero-card ar-hero" style="background:${HERO_BG[g.day]}">${heroSVG(g.day,'give')}</div>`; } };
+
+
+/* Kichik belgilar: velosiped faqat tug'ilgan kunda, qolgan kunlarda o'z ramzi */
+miniBike=(function(orig){ return function(col){ const d=state.day, h=HERO[d+'_give'];
+  if(d==='birthday'||!h) return orig(col);
+  const clean=h.replace(/class="(mv-[a-z]+|wing|rock|mv-glow)"/g,'');
+  return `<svg viewBox="70 30 210 200" class="bike-mini day-mini"><rect x="70" y="30" width="210" height="200" rx="40" fill="${HERO_BG[d]}"/>${clean}</svg>`; }; })(miniBike);
+
+/* Yig'uvchiga: do'stlari qanday sovg'alar yuborishi mumkinligini ko'rsatish */
+function canGetHTML(){ return `<div class="cg-t">Do'stlaringiz sizga 8 xil sovg'a yuborishi mumkin</div><div class="cg-row">${GUEST_ORDER.map(k=>`<span>${COLLECT[k].svg}</span>`).join('')}</div><div class="cg-s">Maktub, tort, ovozli tabrik, gullar va boshqalar · ko'rish ›</div>`; }
+function openCanGet(){ sClick();
+  openSheet(`<h3>Do'stlaringiz nima yuboradi?</h3><p class="sub">Havolangizni ochgan do'stingiz shu sovg'alardan tanlaydi. Hammasi muhrlanadi va ${isHayit()?'hayit kuni':'kuningizda'} ochiladi.</p>
+    <div class="gift-grid cg-grid">${GUEST_ORDER.map(k=>{ const C=COLLECT[k]; return `<div class="kcard" style="background:${C.bg}">${C.svg}<span style="color:${C.ink}">${k==='voucher'&&isHayit()?'Hayitliklar':k==='voucher'&&state.day==='wedding'?'Pul hadyalari':GUEST_NAMES[k]}</span></div>`; }).join('')}</div>
+    <p class="sub" style="margin-top:12px">Istaklar ro'yxati esa ixtiyoriy: do'stlaringiz nima olishni bilmay qolsa, shunga qarashadi.</p>
+    <button class="btn" id="cgOk" style="margin-top:8px">Tushunarli</button>`);
+  document.getElementById('cgOk').onclick=()=>{ sClick(); closeSheet(); }; }
+document.getElementById('wlKinds').onclick=openCanGet;
+document.getElementById('sKinds').onclick=openCanGet;
+const _renderWishes0=renderWishes; renderWishes=function(){ _renderWishes0(); document.getElementById('wlKinds').innerHTML=canGetHTML(); };
 (async function init(){
   if(tg){ try{ tg.ready(); tg.expand(); tg.BackButton.onClick(()=>{ sClick(); if(document.getElementById('sheetBg').classList.contains('show')) closeSheet(); else back(); }); }catch(e){} }
   buildDays();
