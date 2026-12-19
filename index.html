@@ -557,6 +557,51 @@
   .cg-s{font-size:13.5px;color:var(--muted)}
   .can-link{display:block;margin:14px auto 6px;color:var(--accent);font-weight:600;font-size:14.5px;background:rgba(255,255,255,.7);border-radius:999px;padding:7px 14px}
   .cg-grid .kcard svg{height:70px}
+  .symbol g.drift,.symbol g.sway,.symbol g.drop,.symbol g.drift-x,.symbol .gem,.symbol .glint{transform-box:fill-box;transform-origin:center}
+  .drift{animation:drift 8s ease-in-out infinite alternate}
+  @keyframes drift{0%{transform:translate(0,0)}33%{transform:translate(6px,-5px)}66%{transform:translate(-5px,4px)}100%{transform:translate(4px,6px)}}
+  .drift-x{animation:driftX 10s ease-in-out infinite alternate}
+  @keyframes driftX{from{transform:translateX(-10px)}to{transform:translateX(12px)}}
+  .symbol g.sway{transform-origin:50% 100%;animation:sway 2.8s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+  .drop{animation:drop .9s cubic-bezier(.35,.1,.6,1) both}
+  @keyframes drop{0%{transform:translateY(-240px) rotate(var(--rot));opacity:0}15%{opacity:1}70%{transform:translateY(6px) rotate(0)}85%{transform:translateY(-4px)}100%{transform:none}}
+  .gem{animation:mvPop .5s cubic-bezier(.3,1.6,.5,1) both, gem 2.6s ease-in-out infinite}
+  @keyframes gem{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35) saturate(1.2)}}
+  .glint{opacity:0;animation:glint 2.8s ease-in-out infinite}
+  @keyframes glint{0%,60%,100%{opacity:0;transform:scale(.3)}75%{opacity:1;transform:scale(1.15)}}
+  @media (prefers-reduced-motion:reduce){.drift,.drift-x,.sway,.drop,.gem,.glint{animation:none!important;opacity:1}}
+  #dayBg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  #dayBg svg{position:absolute;left:0;width:100%;height:auto} #dayBg .dd-top{top:0;max-height:34vh} #dayBg .dd-bot{bottom:0;max-height:26vh}
+  .screen{z-index:1}
+  #dayBg g,#dayBg rect,#dayBg path,#dayBg circle{transform-box:fill-box;transform-origin:center}
+  .dd-float{animation:bob 4s ease-in-out infinite}
+  .dd-tw{animation:ddTw 3s ease-in-out infinite} @keyframes ddTw{50%{opacity:.25}}
+  #dayBg .dd-sway{transform-origin:50% 100%;animation:sway 3s ease-in-out infinite alternate}
+  .dd-fall{animation:ddFall 7s linear infinite} @keyframes ddFall{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(220px) rotate(220deg)}}
+  .dd-cloud{animation:driftX 12s ease-in-out infinite alternate}
+  .countdown{text-align:center;margin:-4px 0 10px} .cd-num{font-size:44px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:1px}
+  .cd-lbl{font-size:14px;color:var(--muted);margin-top:-2px}
+  .story-btn{display:block;margin:14px auto 0;background:var(--white);color:var(--ink);font-weight:600;font-size:15px;border-radius:999px;padding:10px 18px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+  .story-prev{display:block;width:62%;margin:0 auto 14px;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+  .ck-fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .ck-font{background:var(--white);border-radius:14px;padding:10px 4px 8px;font-size:20px;color:#B8892E;outline:2.5px solid transparent;outline-offset:1px;display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden;white-space:nowrap}
+  .ck-font small{font-family:Fredoka,sans-serif;font-size:11.5px;color:var(--muted)} .ck-font.sel{outline-color:var(--accent)}
+  .ck-inks{display:flex;flex-wrap:wrap;gap:8px} .ck-ink{background:var(--white);border-radius:999px;padding:7px 12px 7px 8px;display:flex;align-items:center;gap:6px;font-size:14px;outline:2.5px solid transparent;outline-offset:1px}
+  .ck-ink i{width:18px;height:18px;border-radius:50%;border:2px solid} .ck-ink.sel{outline-color:var(--accent)}
+  .flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .6s ease-in-out infinite alternate} @keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.08) rotate(3deg)}}
+  /* Ochilish lahzasi */
+  .symbol .fullmoon{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6)}
+  .party-ramazon .fullmoon{animation:fullMoon 2.4s .2s ease-out forwards} @keyframes fullMoon{to{opacity:1;transform:scale(1)}}
+  .party-ramazon .symbol{animation:glowY 2.6s ease-in-out .6s infinite alternate} @keyframes glowY{to{filter:drop-shadow(0 0 24px rgba(247,220,124,.9))}}
+  .party-birthday .symbol > g{animation:flyUp 2.8s cubic-bezier(.5,0,.7,.4) forwards} @keyframes flyUp{to{transform:translateY(-130vh) rotate(-6deg)}}
+  .party-qurbon .symbol g.sway{animation:grow 1.4s ease-out forwards, sway 2.4s 1.4s ease-in-out infinite alternate} @keyframes grow{from{transform:scaleY(.2)}to{transform:scaleY(1.35)}}
+  .party-qurbon .symbol > g.floaty{animation:hop .5s ease-in-out 4} @keyframes hop{50%{transform:translateY(-18px)}}
+  .party-graduation .symbol > g{transform-box:fill-box;transform-origin:center;animation:toss 1.6s cubic-bezier(.3,.6,.4,1) 2} @keyframes toss{40%{transform:translateY(-90px) rotate(-14deg)}100%{transform:none}}
+  .party-wedding .symbol{animation:ringGlow 1.2s ease-in-out infinite alternate} @keyframes ringGlow{from{filter:drop-shadow(0 0 4px rgba(245,218,138,.6))}to{filter:drop-shadow(0 0 26px rgba(245,218,138,1)) brightness(1.12)}}
+  .party-wedding .gem{animation:gem .5s ease-in-out infinite!important}
+  .party-random .rays{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite} @keyframes spin{to{transform:rotate(360deg)}}
+  .party-random .sun-core{transform-box:fill-box;transform-origin:center;animation:pulseSun 1s ease-in-out infinite alternate} @keyframes pulseSun{to{transform:scale(1.12)}}
 </style>
 </head>
 <body>
@@ -666,9 +711,11 @@
       </div>
     </div>
     <div id="symbolBox"></div>
+    <div class="countdown" id="sCount" style="display:none"></div>
     <div class="count-pill" id="countPill"></div>
     <div class="sealed-title" id="sealedTitle">Savat muhrlangan</div>
     <div class="sealed-sub" id="sealedSub"></div>
+    <button class="story-btn" id="storyBtn">📸 Storisga ulashish</button>
     <button class="can-link" id="sKinds">🎁 Do'stlaringiz sizga nimalar yuborishi mumkin? ›</button>
     <div class="bottom-btn"><button class="btn" id="openGifts" style="display:none;margin-bottom:10px">🎁 Sovg'alarni ochish</button><button class="btn" id="shareBtn">Havolani do'stlarga yuborish</button></div>
   </section>
@@ -1544,13 +1591,13 @@ function sym(dayId,n){
   }
   if(dayId==='ramazon'){
     let st=''; for(let i=0;i<Math.min(n,STAR_POS.length);i++){ const [x,y]=STAR_POS[i], s=6+(i%3)*2;
-      st+=`<path class="twinkle" style="animation-delay:${(i%5)*.4}s" d="M${x} ${y-s} L${x+s*.3} ${y-s*.3} L${x+s} ${y} L${x+s*.3} ${y+s*.3} L${x} ${y+s} L${x-s*.3} ${y+s*.3} L${x-s} ${y} L${x-s*.3} ${y-s*.3}Z" fill="#F5D36B"/>`; }
-    return `<svg class="symbol" viewBox="0 0 300 320"><circle cx="150" cy="160" r="120" fill="#F7E7A8" opacity=".25"/>${st}<g class="floaty"><path d="M175 55 A105 105 0 1 0 245 215 A83 83 0 1 1 175 55Z" fill="#F5D36B"/></g></svg>`;
+      st+=`<g class="drift" style="animation-duration:${7+(i%4)*1.5}s;animation-delay:-${(i*1.3)%6}s"><path class="twinkle" style="animation-delay:${(i%5)*.4}s" d="M${x} ${y-s} L${x+s*.3} ${y-s*.3} L${x+s} ${y} L${x+s*.3} ${y+s*.3} L${x} ${y+s} L${x-s*.3} ${y+s*.3} L${x-s} ${y} L${x-s*.3} ${y-s*.3}Z" fill="#F5D36B"/></g>`; }
+    return `<svg class="symbol" viewBox="0 0 300 320"><circle cx="150" cy="160" r="120" fill="#F7E7A8" opacity=".25"/>${st}<g class="floaty"><path d="M175 55 A105 105 0 1 0 245 215 A83 83 0 1 1 175 55Z" fill="#F5D36B"/><circle class="fullmoon" cx="146" cy="158" r="104" fill="#F7DC7C"/></g></svg>`;
   }
   if(dayId==='qurbon'){
     const GP=[[50,250],[250,250],[90,275],[210,275],[30,280],[270,282],[140,290],[170,288],[60,225],[240,225],[115,300],[190,302]];
     let gr=''; for(let i=0;i<Math.min(n,GP.length);i++){ const [x,y]=GP[i];
-      gr+=`<g><path d="M${x} ${y} q-6 -22 -12 -26 M${x} ${y} q-1 -26 2 -32 M${x} ${y} q6 -20 14 -24 M${x} ${y} q-3 -18 -8 -22" stroke="#86B26A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${x-7} ${y-6} h14" stroke="#D9B26A" stroke-width="3" stroke-linecap="round"/></g>`; }
+      gr+=`<g class="sway" style="animation-delay:-${(i*.37)%2.4}s;animation-duration:${2.6+(i%3)*.5}s"><path d="M${x} ${y} q-6 -22 -12 -26 M${x} ${y} q-1 -26 2 -32 M${x} ${y} q6 -20 14 -24 M${x} ${y} q-3 -18 -8 -22" stroke="#86B26A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${x-7} ${y-6} h14" stroke="#D9B26A" stroke-width="3" stroke-linecap="round"/></g>`; }
     return `<svg class="symbol" viewBox="0 0 300 320"><ellipse cx="150" cy="268" rx="135" ry="26" fill="#CFE2C3"/>
       <g class="floaty"><rect x="110" y="200" width="12" height="52" rx="6" fill="#7B7A80"/><rect x="178" y="200" width="12" height="52" rx="6" fill="#7B7A80"/>
       <g fill="#fff" stroke="#E6E2DA" stroke-width="2">${[[105,160,32],[140,130,34],[180,132,32],[210,165,30],[180,195,32],[125,195,32],[155,165,36]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>
@@ -1558,25 +1605,25 @@ function sym(dayId,n){
       <circle cx="68" cy="145" r="4.5" fill="#2F2B2B"/><ellipse cx="62" cy="166" rx="7" ry="4" fill="#F3B7C0"/><circle cx="88" cy="118" r="14" fill="#fff"/></g>${gr}</svg>`;
   }
   if(dayId==='graduation'){
-    const GC=['#F3A9B5','#9CC3E6','#C8E6D3','#F6E58D','#DCCBEA','#F7CDB0']; const GP=[[116,150],[150,150],[184,150],[133,120],[167,120],[150,90]];
+    const GC=['#F3A9B5','#9CC3E6','#C8E6D3','#F6E58D','#DCCBEA','#F7CDB0']; const GP=[[116,166],[150,170],[184,166],[133,140],[167,140],[150,112]];
     let g=''; for(let i=0;i<Math.min(n,GP.length);i++){ const [x,y]=GP[i], c=GC[i%GC.length];
-      g+=`<rect x="${x-17}" y="${y-15}" width="34" height="30" rx="3" fill="${c}"/><rect x="${x-3}" y="${y-15}" width="6" height="30" fill="#fff" opacity=".85"/><path d="M${x} ${y-15} c-8 -10 -16 -3 -8 0z M${x} ${y-15} c8 -10 16 -3 8 0z" fill="#fff"/>`; }
+      g+=`<g class="drop" style="animation-delay:${.2+i*.35}s;--rot:${(i%2?1:-1)*(8+i*3)}deg"><rect x="${x-17}" y="${y-15}" width="34" height="30" rx="3" fill="${c}"/><rect x="${x-3}" y="${y-15}" width="6" height="30" fill="#fff" opacity=".85"/><path d="M${x} ${y-15} c-8 -10 -16 -3 -8 0z M${x} ${y-15} c8 -10 16 -3 8 0z" fill="#fff"/></g>`; }
     return `<svg class="symbol" viewBox="0 0 300 320"><g class="floaty">${g}
       <path d="M80 165 H220 L205 240 Q150 262 95 240 Z" fill="#4A4F66"/><path d="M80 165 H220" stroke="#2F3346" stroke-width="5" stroke-linecap="round"/>
       <path d="M150 238 L265 275 L150 312 L35 275 Z" fill="#3A3F55"/><path d="M228 266 Q246 270 250 300" stroke="#E8C46A" stroke-width="4" fill="none"/><path d="M244 298 h12 l3 18 h-18z" fill="#F0CE72"/></g></svg>`;
   }
   if(dayId==='wedding'){
     let st=''; const k=Math.min(n,14); for(let i=0;i<k;i++){ const a=-Math.PI/2 + (i%2?1:-1)*(0.55+Math.floor(i/2)*0.36), x=150+88*Math.cos(a), y=175+88*Math.sin(a);
-      st+=`<circle cx="${x}" cy="${y}" r="9" fill="${['#F2A3B8','#A9D9B7','#C9B3E8','#F5D978','#9CC3E6'][i%5]}" stroke="#fff" stroke-width="2.5" class="pop-in" style="animation-delay:${i*.08}s"/>`; }
+      st+=`<circle cx="${x}" cy="${y}" r="9" fill="${['#F2A3B8','#A9D9B7','#C9B3E8','#F5D978','#9CC3E6'][i%5]}" stroke="#fff" stroke-width="2.5" class="gem" style="animation-delay:${i*.08}s, ${.6+i*.37}s"/><path class="glint" style="animation-delay:${.8+i*.53}s" d="M${x+4} ${y-9} l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6z" fill="#fff"/>`; }
     return `<svg class="symbol" viewBox="0 0 300 320"><g class="floaty"><circle cx="150" cy="175" r="88" fill="none" stroke="#E9C060" stroke-width="20"/><circle cx="150" cy="175" r="88" fill="none" stroke="#F5DA8A" stroke-width="6" stroke-dasharray="40 300" stroke-dashoffset="-60" opacity=".8"/>
       <path d="M150 50 L178 80 L150 104 L122 80 Z" fill="#CFEAF7" stroke="#9FCBE3" stroke-width="3"/><path d="M122 80 H178 M150 50 L140 80 L150 104 M150 50 L160 80" stroke="#9FCBE3" stroke-width="2" fill="none"/>${st}</g></svg>`;
   }
   // random — quyosh (yuzsiz), bulutlar yig'iladi
   const CP=[[60,70],[240,80],[40,190],[260,200],[150,40],[90,250],[210,255],[30,120],[270,135],[150,280]];
   let cl=''; for(let i=0;i<Math.min(n,CP.length);i++){ const [x,y]=CP[i];
-    cl+=`<g class="floaty" style="animation-delay:${i*.3}s"><ellipse cx="${x}" cy="${y}" rx="30" ry="13" fill="#fff"/><circle cx="${x-10}" cy="${y-8}" r="13" fill="#fff"/><circle cx="${x+9}" cy="${y-11}" r="15" fill="#fff"/></g>`; }
+    cl+=`<g class="drift-x" style="animation-delay:-${i*1.7}s;animation-duration:${9+(i%3)*2}s"><ellipse cx="${x}" cy="${y}" rx="30" ry="13" fill="#fff"/><circle cx="${x-10}" cy="${y-8}" r="13" fill="#fff"/><circle cx="${x+9}" cy="${y-11}" r="15" fill="#fff"/></g>`; }
   let rays=''; for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; rays+=`<path d="M${150+75*Math.cos(a)} ${160+75*Math.sin(a)} L${150+98*Math.cos(a)} ${160+98*Math.sin(a)}" stroke="#F2C24C" stroke-width="9" stroke-linecap="round"/>`; }
-  return `<svg class="symbol" viewBox="0 0 300 320">${rays}<circle cx="150" cy="160" r="62" fill="#F5D36B"/><circle cx="150" cy="160" r="50" fill="#F8DE84"/>${cl}</svg>`;
+  return `<svg class="symbol" viewBox="0 0 300 320"><g class="rays">${rays}</g><circle class="sun-core" cx="150" cy="160" r="62" fill="#F5D36B"/><circle cx="150" cy="160" r="50" fill="#F8DE84"/>${cl}</svg>`;
 }
 const COUNT_WORD = { birthday:['🎈','ta shar'], ramazon:['⭐','ta yulduz'], qurbon:['🌿','ta maysa bog\'lami'], graduation:['🎁',"ta sovg'a"], wedding:['💎','ta toshcha'], random:['☁️','ta bulut'] };
 function openText(dayId,d){
@@ -2015,6 +2062,7 @@ function foilShape(kind,cx,cy,F,text){
 const DAY_FOIL={ramazon:'moon',qurbon:'sheep',graduation:'cap',random:'flower',wedding:'swan'};
 
 function cakeSVG(c,opts={}){
+  if(c.top && c.top.font && c.top.font!=='Fredoka') try{ loadFonts(); }catch(e){}
   const L=cakeLayout(c); let s='';
   // mayda pastel sharlar (orqada)
   if(c.balloon.extra){ const P=[[70,70,24],[118,46,26],[168,40,25],[212,58,24],[44,120,22],[256,108,22],[92,112,20],[232,150,20],[60,175,19]];
@@ -2030,7 +2078,7 @@ function cakeSVG(c,opts={}){
   const T=L[L.length-1], txt=c.top.text||'';
   if(txt){ const fs=txt.length>6?18:txt.length>3?22:30, y=T.top-22;
     s+=`<g class="${opts.anim!==false?'twinkle':''}"><path d="M${170-txt.length*fs*.16} ${y+4} V${T.top+2} M${170+txt.length*fs*.16} ${y+4} V${T.top+2}" stroke="#C9A45A" stroke-width="2"/>
-      <text x="170" y="${y}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${fs}" fill="#E3B65A" stroke="#B8892E" stroke-width="1.6" paint-order="stroke">${esc(txt)}</text>
+      <text x="170" y="${y}" text-anchor="middle" font-family="'${(c.top.font||'Fredoka').replace(/[^A-Za-z ]/g,'')}',Fredoka,sans-serif" font-weight="700" font-size="${Math.round(fs*(({'Great Vibes':1.25,'Amatic SC':1.3,'Pacifico':.95,'Dancing Script':1.15,'Caveat':1.2})[c.top.font]||1))}" fill="${(CAKE_INK[c.top.ink]||CAKE_INK.oltin).f}" stroke="${(CAKE_INK[c.top.ink]||CAKE_INK.oltin).s}" stroke-width="1.6" paint-order="stroke">${esc(txt)}</text>
       <path d="M${170+txt.length*fs*.3+6} ${y-fs*.8} l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#F5DA8A"/></g>`; }
   // bezaklar
   c.decor.forEach((d,i)=>{ const D0=DECOR[d.k]; if(D0) s+=`<g class="dec-item" data-i="${i}" transform="translate(${d.x} ${d.y}) scale(1.15)">${D0.s}<rect x="-12" y="-12" width="24" height="24" fill="transparent"/></g>`; });
@@ -2064,9 +2112,9 @@ function renderCakePanel(){
   if(tab==='decor'){ h=`<h4>Bezaklar</h4><div class="drag-hint">👆 Mevani ushlab turib tortga suring</div><div class="decor-pal">${Object.entries(DECOR).map(([k,d])=>`<button class="dpal" data-k="${k}"><svg viewBox="-14 -14 28 28">${d.s}</svg><span>${d.n}</span></button>`).join('')}</div>
        <p class="hint">Bossangiz tortga tushadi, keyin barmog'ingiz bilan suring. Olib tashlash uchun bezakni tortdan tashqariga suring.${c.decor.length?` <button class="link-btn red" id="decClear">Hammasini olib tashlash</button>`:''}</p>`; }
   if(tab==='top'){ if(isHayit()) h=`<h4>Tort ustiga</h4><p class="hint" style="margin-top:0">Hayitda tort ustiga oltin rangli <b>"Hayitlik"</b> yozuvi qo'yiladi ✨</p>`;
-    else if(state.day==='birthday') h=`<h4>Tort ustiga <small>· oltin rangda, tayoqchada</small></h4><div class="chips" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px">${chips([['name','Ism'],['num','Raqam']],c.top.mode,'tm')}</div>
+    else if(state.day==='birthday') h=`<h4>Tort ustiga <small>· tayoqchada</small></h4><div class="chips" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px">${chips([['name','Ism'],['num','Raqam']],c.top.mode,'tm')}</div>
        <div class="field" style="margin:0"><input id="topTxt" ${c.top.mode==='num'?'inputmode="numeric" maxlength="3" placeholder="22"':'maxlength="12" placeholder="Ism"'} value="${esc(c.top.text)}"></div>`;
-    else h=`<h4>Tort ustiga <small>· ism, oltin rangda</small></h4><div class="field" style="margin:0"><input id="topTxt" maxlength="12" placeholder="Ism" value="${esc(c.top.text)}"></div>`; }
+    else h=`<h4>Tort ustiga <small>· ism</small></h4><div class="field" style="margin:0"><input id="topTxt" maxlength="12" placeholder="Ism" value="${esc(c.top.text)}"></div>`; }
   if(tab==='balloon'){ const lbl={birthday:'raqam',ramazon:'hilol oy',qurbon:"qo'y",graduation:'qalpoqcha',random:'gul',wedding:'oq oqqush'}[state.day];
     h=`<h4>Tort yoniga shar <small>· ixtiyoriy, ${lbl} shaklida</small></h4><div class="foil-row">${Object.entries(FOILS).map(([k,F])=>`<button class="foil${c.balloon.color===k?' sel':''}" data-f="${k}"><span style="color:${F.c};-webkit-text-stroke:1.5px ${F.d}">${state.day==='birthday'?(c.balloon.num||'22'):'★'}</span>${F.n}</button>`).join('')}<button class="foil${!c.balloon.color?' sel':''}" data-f=""><span style="color:#B9AE9C">✕</span>Sharsiz</button></div>
        <div class="row" style="align-items:center;margin-top:12px">${state.day==='birthday'?`<div style="display:flex;align-items:center;gap:8px;flex:1"><span style="color:var(--muted)">Raqam:</span><input id="balNum" inputmode="numeric" maxlength="3" value="${esc(c.balloon.num)}" placeholder="22" class="num-in"></div>`:'<div></div>'}
@@ -2718,6 +2766,7 @@ document.getElementById('sendBtn').onclick=async()=>{
   const nd=nextDate(f.dd,f.mm), opensAt=Date.UTC(nd.getFullYear(),nd.getMonth(),nd.getDate())-5*3600e3;
   const gift={ id:'g'+Date.now().toString(36), items:state.draft.items, bike:state.draft.bike, sentAt:Date.now(), year:nd.getFullYear(), opened:false, opensAt };
   let claim=null;
+  if(ONLINE && !me){ try{ const c=await api('check'); me=c.me; }catch(e){ apiErr(e); return; } }
   if(me){
     btn.disabled=true; btn.textContent='Yuborilmoqda…';
     try{ const r=await api('send',{ day:state.day, to_id:f.tg_id||null, to_name:f.name, friend_key:f.id, from_name:(prof().name||'').trim()||undefined,
@@ -2898,6 +2947,7 @@ function renderOnwayDay(f,items){
   document.getElementById('owdItems').innerHTML=ITEM_ORDER.filter(k=>items[k]).map(k=>{ const t=T.find(x=>x.id===k);
     return `<div class="bi-row"><div class="bi-ic" style="background:${t.bg}">${t.svg}</div><div class="grow"><h5>${kindLabel(k)}</h5><p>${sentLine(k,items[k])}</p></div></div>`; }).join('');
   document.getElementById('owdFoot').textContent=openFooter(state.day);
+  setTimeout(()=>daySound(state.day),350);
 }
 
 
@@ -3088,7 +3138,7 @@ itemView=function(k,it,ctx){
 heroSVG=(function(orig){ return function(day,mode){ if(mode==='col'){ const n=(yearGifts?yearGifts():[]).length; return sym(day,n); } return orig(day,mode); }; })(heroSVG);
 // 31 Do'st tomonida: velosiped o'rniga kunning ramzi
 const _showArrived0=showArrived;
-showArrived=function(g){ _showArrived0(g); if(g.day!=='birthday'){ const box=document.getElementById('arBike'); box.innerHTML=`<div class="hero-card ar-hero" style="background:${HERO_BG[g.day]}">${heroSVG(g.day,'give')}</div>`; } };
+showArrived=function(g){ _showArrived0(g); if(g.day!=='birthday') setTimeout(()=>daySound(g.day),300); if(g.day!=='birthday'){ const box=document.getElementById('arBike'); box.innerHTML=`<div class="hero-card ar-hero" style="background:${HERO_BG[g.day]}">${heroSVG(g.day,'give')}</div>`; } };
 
 
 /* Kichik belgilar: velosiped faqat tug'ilgan kunda, qolgan kunlarda o'z ramzi */
@@ -3108,6 +3158,163 @@ function openCanGet(){ sClick();
 document.getElementById('wlKinds').onclick=openCanGet;
 document.getElementById('sKinds').onclick=openCanGet;
 const _renderWishes0=renderWishes; renderWishes=function(){ _renderWishes0(); document.getElementById('wlKinds').innerHTML=canGetHTML(); };
+
+/* =========================================================
+   QO'SHIMCHALAR: storis rasmi · ochilish lahzasi · kunlarga xos fon · kunlarga xos ovozlar · tortga yangi bezaklar
+   ========================================================= */
+
+/* ---------- 5) Kunlarga xos yengil ovozlar (musiqa emas, faqat effekt) ---------- */
+function tone(f,t0,dur,vol,type='sine'){ const c=ac(); if(!c) return; const o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.value=f;
+  const t=c.currentTime+t0; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+.05); }
+function swell(dur,freq,vol,type='lowpass',q=.8){ const c=ac(); if(!c) return; const len=Math.floor(c.sampleRate*dur), buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1);
+  const src=c.createBufferSource(); src.buffer=buf; const f=c.createBiquadFilter(); f.type=type; f.frequency.value=freq; f.Q.value=q;
+  const g=c.createGain(), t=c.currentTime; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+dur*.45); g.gain.linearRampToValueAtTime(0,t+dur);
+  src.connect(f).connect(g).connect(c.destination); src.start(t); return {f,g,t}; }
+function daySound(day){
+  try{
+    if(day==='birthday'){ sound('bell'); return; }
+    if(day==='ramazon'){ [1046,1318,1568,2093].forEach((f,i)=>tone(f,i*.16,1.4,.07)); return; }                // yulduzcha qo'ng'iroqlar
+    if(day==='qurbon'){ [0,.55].forEach(t=>{ tone(1568,t,1.6,.09,'triangle'); tone(2350,t,1.1,.035); tone(3136,t,.6,.02); }); return; } // fonusdagi qo'ng'iroqcha
+    if(day==='graduation'){ noise(.12,1800,5000,.12,.6); [784,988,1175,1568].forEach((f,i)=>tone(f,.08+i*.09,.5,.05,'triangle')); return; } // chirs + quvonch
+    if(day==='wedding'){ const s=swell(1.6,700,.05,'bandpass',2.5); if(s){ s.f.frequency.setValueAtTime(400,s.t); s.f.frequency.linearRampToValueAtTime(1300,s.t+.8); s.f.frequency.linearRampToValueAtTime(600,s.t+1.6); }
+      [.2,.55,.9].forEach(t=>tone(1200+Math.random()*500,t,.18,.03)); return; }                                   // suv shildirashi
+    if(day==='random'){ const s=swell(2.4,520,.07); if(s){ s.f.frequency.setValueAtTime(300,s.t); s.f.frequency.linearRampToValueAtTime(900,s.t+1.1); s.f.frequency.linearRampToValueAtTime(350,s.t+2.4); } return; } // to'lqin
+  }catch(e){}
+}
+
+/* ---------- 4) Kunlarga xos fon ---------- */
+const DAY_DECO = {
+  birthday:()=>`<svg class="dd-top" viewBox="0 0 400 160" preserveAspectRatio="xMidYMin slice">${[[30,60,'#F4C6CF'],[370,48,'#C9E0F2'],[345,110,'#F6E58D'],[60,128,'#C8E6D3']].map(([x,y,c],i)=>`<g class="dd-float" style="animation-delay:-${i*1.3}s"><path d="M${x} ${y+16} q4 18 -2 34" stroke="#C9B9A0" stroke-width="1.2" fill="none"/><ellipse cx="${x}" cy="${y}" rx="12" ry="15" fill="${c}"/></g>`).join('')}
+      ${Array.from({length:14},(_,i)=>`<rect x="${(i*53)%400}" y="${12+(i*37)%140}" width="6" height="3" rx="1.5" fill="${['#F3A9B5','#9CC3E6','#F6E58D','#91AF72'][i%4]}" transform="rotate(${i*31} ${(i*53)%400} ${12+(i*37)%140})"/>`).join('')}</svg>`,
+  ramazon:()=>`<svg class="dd-top" viewBox="0 0 400 220" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="ddn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FA9CC" stop-opacity=".55"/><stop offset="1" stop-color="#9FA9CC" stop-opacity="0"/></linearGradient></defs>
+      <rect width="400" height="220" fill="url(#ddn)"/><path d="M352 30 A26 26 0 1 0 372 72 A20 20 0 1 1 352 30Z" fill="#F5D36B" opacity=".85"/>
+      ${Array.from({length:22},(_,i)=>{ const x=(i*67+13)%400, y=8+(i*41)%150, r=i%4?1.4:2.4; return `<circle class="dd-tw" style="animation-delay:-${(i*.7)%3}s" cx="${x}" cy="${y}" r="${r}" fill="#FFF8DC"/>`; }).join('')}</svg>`,
+  qurbon:()=>`<svg class="dd-bot" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice"><path d="M0 70 Q100 30 200 62 T400 52 V150 H0Z" fill="#CFE2BF" opacity=".75"/><path d="M0 100 Q120 72 230 98 T400 90 V150 H0Z" fill="#B9D6A4" opacity=".8"/>
+      ${Array.from({length:18},(_,i)=>{ const x=10+i*22.5, y=104+(i%3)*10; return `<g class="dd-sway" style="animation-delay:-${(i*.4)%2.6}s"><path d="M${x} ${y+20} q-3 -14 -7 -18 M${x} ${y+20} q0 -18 2 -22 M${x} ${y+20} q4 -13 9 -16" stroke="#86B26A" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`; }).join('')}</svg>`,
+  graduation:()=>`<svg class="dd-top" viewBox="0 0 400 170" preserveAspectRatio="xMidYMin slice"><path d="M0 22 Q100 52 200 24 T400 26" stroke="#E3B65A" stroke-width="2" fill="none" opacity=".7"/>
+      ${[[40,34,'#F3A9B5'],[95,44,'#9CC3E6'],[150,36,'#F6E58D'],[250,36,'#C8E6D3'],[305,44,'#DCCBEA'],[360,32,'#F7CDB0']].map(([x,y,c])=>`<path d="M${x-9} ${y} L${x+9} ${y} L${x} ${y+16}Z" fill="${c}" opacity=".9"/>`).join('')}
+      ${Array.from({length:16},(_,i)=>`<rect class="dd-fall" style="animation-delay:-${(i*.9)%7}s;animation-duration:${6+(i%4)}s" x="${(i*47+20)%400}" y="0" width="6" height="3" rx="1.5" fill="${['#F3A9B5','#9CC3E6','#F6E58D','#91AF72','#DCCBEA'][i%5]}"/>`).join('')}</svg>`,
+  wedding:()=>`<svg class="dd-top" viewBox="0 0 400 200" preserveAspectRatio="xMidYMin slice">${Array.from({length:14},(_,i)=>{ const x=(i*61+17)%400; return `<path class="dd-fall" style="animation-delay:-${(i*1.1)%8}s;animation-duration:${7+(i%3)*2}s" d="M${x} 6 c-4 -6 -10 -2 -6 3 l6 6 6 -6 c4 -5 -2 -9 -6 -3z" fill="${['#F2B6C3','#F7D3DA','#EBC2B5'][i%3]}" opacity=".85"/>`; }).join('')}</svg>`,
+  random:()=>`<svg class="dd-top" viewBox="0 0 400 170" preserveAspectRatio="xMidYMin slice"><circle cx="372" cy="28" r="30" fill="#F7DC7C" opacity=".7"/>
+      ${[[60,40,1],[200,26,.8],[300,80,.9],[120,110,.7]].map(([x,y,s],i)=>`<g class="dd-cloud" style="animation-delay:-${i*3}s"><g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="6" rx="32" ry="12" fill="#fff" opacity=".9"/><circle cx="-10" cy="-2" r="13" fill="#fff" opacity=".9"/><circle cx="10" cy="-6" r="16" fill="#fff" opacity=".9"/></g></g>`).join('')}</svg>`
+};
+const NO_DECO=['color','day','sub','next'];
+function updDayBg(){
+  let el=document.getElementById('dayBg');
+  if(!el){ el=document.createElement('div'); el.id='dayBg'; document.body.insertBefore(el,document.body.firstChild); }
+  const d=state.day, on=d && DAY_DECO[d] && current && !NO_DECO.includes(current);
+  if(!on){ el.innerHTML=''; el.dataset.d=''; return; }
+  if(el.dataset.d!==d){ el.dataset.d=d; el.innerHTML=DAY_DECO[d](); }
+}
+const _show0=show; show=function(id,push){ const r=_show0(id,push); try{ updDayBg(); }catch(e){} return r; };
+
+/* ---------- 2) Ochilish lahzasi ---------- */
+let openTimer=null;
+function dayOpensAt(){ // Toshkent vaqti bilan yarim tun (hayitda — sovg'alardagi bomdod vaqti)
+  const L=(store.inbox&&store.inbox[state.day])||[], ats=L.map(g=>g.opensAt).filter(Boolean).filter(t=>t>Date.now()-86400e3);
+  if(isHayit()) return ats.length?Math.min(...ats):null;
+  const d=dayData(); if(d.dd==null) return null;
+  const nd=nextDate(d.dd,d.mm); return Date.UTC(nd.getFullYear(),nd.getMonth(),nd.getDate())-5*3600e3;
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function tickOpening(){
+  const box=document.getElementById('sCount'); if(!box) return;
+  if(current!=='sealed'){ clearInterval(openTimer); openTimer=null; return; }
+  const at=dayOpensAt(), left=at?at-Date.now():null;
+  if(left==null || left>86400e3){ box.style.display='none'; return; }
+  if(left<=0){ box.style.display='none'; clearInterval(openTimer); openTimer=null; if(!tickOpening.done){ tickOpening.done=true; celebrateDay(); } return; }
+  const s=Math.floor(left/1000); box.style.display='block';
+  box.innerHTML=`<div class="cd-num">${pad2(Math.floor(s/3600))}:${pad2(Math.floor(s%3600/60))}:${pad2(s%60)}</div><div class="cd-lbl">ochilishiga qoldi</div>`;
+}
+function celebrateDay(){
+  const sb=document.getElementById('symbolBox'); if(!sb) return;
+  sb.classList.remove('party'); void sb.offsetWidth; sb.classList.add('party','party-'+state.day);
+  daySound(state.day); haptic(); setTimeout(()=>{ confetti(); try{ tg&&tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred('success'); }catch(e){} },500);
+  document.getElementById('sealedTitle').textContent="Vaqt keldi! 🎉";
+  document.getElementById('sealedSub').textContent="Sovg'alaringiz ochildi, savatni oching";
+  setTimeout(async()=>{ try{ await refreshInbox(); }catch(e){} if(current==='sealed'){ sealedExtras(); document.getElementById('sealedTitle').textContent="Sovg'alaringiz ochildi!"; } },3200);
+}
+const _renderSealed1=renderSealed;
+renderSealed=function(){ _renderSealed1(); document.getElementById('symbolBox').className=''; tickOpening.done=false; tickOpening(); clearInterval(openTimer); openTimer=setInterval(tickOpening,1000);
+  document.getElementById('storyBtn').style.display = me||!ONLINE ? 'block':'none'; };
+
+/* ---------- 1) Storis uchun rasm ---------- */
+const STORY_TXT={ birthday:['ta shar','🎈'], ramazon:['ta yulduz','⭐'], qurbon:['ta maysa','🌿'], graduation:["ta sovg'a",'🎁'], wedding:['ta toshcha','💎'], random:['ta bulut','☁️'] };
+const STORY_BG={ birthday:['#F8D9E0','#F2C3CE'], ramazon:['#C7CFE6','#9FA9CC'], qurbon:['#E3EFD6','#C9DFB6'], graduation:['#DCE8F3','#BFD3E8'], wedding:['#F8E3D8','#EFCDBE'], random:['#F7E9C2','#EED79A'] };
+function svgImg(svg){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')); }); }
+function roundRect(x,c,y,w,h,r){ x.beginPath(); x.moveTo(c+r,y); x.arcTo(c+w,y,c+w,y+h,r); x.arcTo(c+w,y+h,c,y+h,r); x.arcTo(c,y+h,c,y,r); x.arcTo(c,y,c+w,y,r); x.closePath(); }
+async function makeStory(day,n,opts={}){
+  const W=1080,H=1920, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d');
+  const [c1,c2]=STORY_BG[day], g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,c1); g.addColorStop(1,c2); x.fillStyle=g; x.fillRect(0,0,W,H);
+  // fon bezaklari
+  try{ const deco=DAY_DECO[day]().replace(/class="[^"]*"/g,''); const im=await svgImg(deco); const r=im.width/im.height||2.4; x.globalAlpha=.9; x.drawImage(im,0,day==='qurbon'?H-W/r:0,W,W/r); x.globalAlpha=1; }catch(e){}
+  try{ await document.fonts.ready; }catch(e){}
+  const F="'Fredoka','SQEmoji',system-ui,sans-serif", D=DAYS.find(d=>d.id===day), ink='#3B2E2C';
+  x.textAlign='center'; x.fillStyle='#6E6259'; x.font=`500 46px ${F}`; x.fillText(`${D.emoji} ${D.name}`,W/2,250);
+  x.fillStyle=ink; x.font=`700 92px ${F}`;
+  const [w,e]=STORY_TXT[day]; const title = opts.static ? "Sovg'a qutim tayyor" : n>0 ? (day==='birthday'?`Savatimda ${n} ${w}`:`Menda ${n} ${w}`) : (day==='birthday'?'Savatim muhrlandi':"Sovg'alarim muhrlandi");
+  const lines = title.length>18 ? [title.slice(0,title.lastIndexOf(' ',18)), title.slice(title.lastIndexOf(' ',18)+1)] : [title];
+  lines.forEach((l,i)=>x.fillText(l+(i===lines.length-1?' '+e:''),W/2,370+i*110));
+  // ramz
+  try{ const s=sym(day, opts.static?8:Math.max(n, day==='birthday'?3:1)).replace(/<circle class="fullmoon"[^>]*>/,'').replace(/class="[^"]*"/g,'').replace(/style="[^"]*"/g,''); const im=await svgImg(s.replace(/viewBox="0 0 300 (\d+)"/,'viewBox="0 0 300 $1" width="900" height="1000"'));
+    const sw=860, sh=sw*im.height/im.width; x.drawImage(im,(W-sw)/2,560+(1000-sh)/2,sw,sh); }catch(e){}
+  x.fillStyle=ink; x.font=`500 56px ${F}`; x.fillText(isHayit()?"Hayitda ochaman. Siz ham yuboring!":"Kunimda ochaman. Siz ham yuboring!",W/2,1660);
+  roundRect(x,W/2-300,1730,600,104,52); x.fillStyle='rgba(255,255,255,.85)'; x.fill();
+  x.fillStyle='#4E5B2C'; x.font=`600 48px ${F}`; x.fillText('🎁 @sovgaqutisi_bot',W/2,1798);
+  return cv;
+}
+async function openStory(){
+  sClick(); const d=dayData(), n=d.gifts||0;
+  openSheet(`<h3>Storisga ulashish</h3><p class="sub">Rasm tayyorlanmoqda…</p>`);
+  let cv; try{ cv=await makeStory(state.day,n); }catch(e){ closeSheet(); toast("Rasm tayyorlab bo'lmadi"); return; }
+  const url=cv.toDataURL('image/png'), [w,e]=STORY_TXT[state.day];
+  const canTg = !!(tg && tg.shareToStory && me);
+  openSheet(`<h3>Storisga ulashish</h3><img src="${url}" class="story-prev" alt="Storis rasmi">
+    ${canTg?`<button class="btn" id="stTg">📲 Telegram storisga joylash</button>`:''}
+    <button class="btn ${canTg?'ghost':''}" id="stSave" style="margin-top:10px">⬇️ Rasmni saqlash (Instagram uchun)</button>
+    <p class="hint" style="text-align:center">Saqlab bo'lmasa, rasmni bosib turing va "Saqlash" ni tanlang</p>`);
+  if(canTg) document.getElementById('stTg').onclick=()=>{ sClick();
+    const link=`https://t.me/sovgaqutisi_bot?startapp=${me}_${state.day}`, prem=!!(tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.is_premium);
+    const text = n>0 ? `${state.day==='birthday'?'Savatimda':'Menda'} ${n} ${w} ${e} Menga ham sovg'a yuboring!` : `Sovg'a qutim tayyor ${e} Menga ham sovg'a yuboring!`;
+    const o={text: prem ? text : `${text} ${link}`.slice(0,200)}; if(prem) o.widget_link={url:link, name:"Sovg'a yuborish"};
+    try{ tg.shareToStory(`${APP_URL_PUBLIC}story_${state.day}.png`, o); }catch(err){ toast("Telegram storisi bu qurilmada ochilmadi"); } };
+  document.getElementById('stSave').onclick=async()=>{ sClick();
+    try{ const blob=await new Promise(r=>cv.toBlob(r,'image/png')), file=new File([blob],`sovga_qutisi_${state.day}.png`,{type:'image/png'});
+      if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return; } }catch(err){ if(err&&err.name==='AbortError') return; }
+    const a=document.createElement('a'); a.href=url; a.download=`sovga_qutisi_${state.day}.png`; document.body.appendChild(a); a.click(); a.remove(); };
+}
+const APP_URL_PUBLIC='https://izumidan.github.io/Sovg-a-qutisida/';
+document.getElementById('storyBtn').onclick=openStory;
+
+/* ---------- 6) Tortga yangi bezaklar, shamlar va yozuv shriftlari ---------- */
+Object.assign(DECOR,{
+  sham:{n:'Sham',s:`<g class="flick"><path d="M0 -13 C2.6 -9.5 2.6 -7.5 0 -5.8 C-2.6 -7.5 -2.6 -9.5 0 -13Z" fill="#F2A84B"/><path d="M0 -11 C1.2 -9.2 1.2 -8 0 -7 C-1.2 -8 -1.2 -9.2 0 -11Z" fill="#FCE3A0"/></g><rect x="-.5" y="-6" width="1" height="2.4" fill="#5A3A2A"/><rect x="-2.6" y="-4" width="5.2" height="15" rx="1.4" fill="#FFF8EC" stroke="#E8D9C6" stroke-width=".6"/>`},
+  shamchiz:{n:'Chiziqli sham',s:`<g class="flick"><path d="M0 -13 C2.6 -9.5 2.6 -7.5 0 -5.8 C-2.6 -7.5 -2.6 -9.5 0 -13Z" fill="#F2A84B"/></g><rect x="-.5" y="-6" width="1" height="2.4" fill="#5A3A2A"/><rect x="-2.6" y="-4" width="5.2" height="15" rx="1.4" fill="#9CC3E6"/><path d="M-2.6 -1 L2.6 -3 M-2.6 3 L2.6 1 M-2.6 7 L2.6 5" stroke="#fff" stroke-width="1.3"/>`},
+  shampushti:{n:'Pushti sham',s:`<g class="flick"><path d="M0 -13 C2.6 -9.5 2.6 -7.5 0 -5.8 C-2.6 -7.5 -2.6 -9.5 0 -13Z" fill="#F2A84B"/></g><rect x="-.5" y="-6" width="1" height="2.4" fill="#5A3A2A"/><rect x="-2.6" y="-4" width="5.2" height="15" rx="1.4" fill="#F3A9B5"/><path d="M-2.6 -1 L2.6 -3 M-2.6 3 L2.6 1 M-2.6 7 L2.6 5" stroke="#fff" stroke-width="1.3"/>`},
+  limon:{n:'Limon',s:`<circle r="8" fill="#F2D24C"/><circle r="6.6" fill="#FBEFA6"/><g stroke="#F2D24C" stroke-width="1">${[0,1,2,3,4,5].map(i=>`<path d="M0 0 L${6.4*Math.cos(i*1.047)} ${6.4*Math.sin(i*1.047)}"/>`).join('')}</g>`},
+  shaftoli:{n:'Shaftoli',s:`<circle cx="0" cy="1" r="8" fill="#F7B68A"/><path d="M0 -6 Q-3 1 0 9" stroke="#E79A6E" stroke-width="1.2" fill="none"/><ellipse cx="4" cy="-8" rx="4" ry="2" fill="#7FAE5A" transform="rotate(-25 4 -8)"/>`},
+  tarvuz:{n:'Tarvuz',s:`<path d="M-10 -2 A10 10 0 0 0 10 -2Z" fill="#E0505F"/><path d="M-10 -2 A10 10 0 0 0 10 -2" stroke="#6E9B56" stroke-width="2.4" fill="none"/><g fill="#2F2B2B"><ellipse cx="-4" cy="2" rx=".9" ry="1.4"/><ellipse cx="0" cy="4" rx=".9" ry="1.4"/><ellipse cx="4" cy="2" rx=".9" ry="1.4"/></g>`},
+  ananas:{n:'Ananas',s:`<path d="M0 -6 L-4 -13 L-1 -9 L0 -14 L1 -9 L4 -13Z" fill="#6E9B56"/><ellipse cx="0" cy="2" rx="6" ry="8" fill="#F2C24C"/><path d="M-5 -2 L5 6 M5 -2 L-5 6 M-5 2 L1 8 M5 2 L-1 8" stroke="#D9A23A" stroke-width=".9"/>`},
+  yalpiz:{n:'Yalpiz',s:`<path d="M0 8 Q-9 0 -3 -8 Q4 -2 0 8Z" fill="#7FB98E"/><path d="M0 8 Q5 2 7 -6 Q12 2 0 8Z" fill="#91C79E"/><path d="M0 8 Q-3 0 -3 -6" stroke="#5E9A6E" stroke-width=".9" fill="none"/>`},
+  yurak:{n:'Shokolad yurak',s:`<path d="M0 8 C-12 0 -8 -10 0 -4 C8 -10 12 0 0 8Z" fill="#7A4A2E"/><path d="M-4 -4 Q-2 -6 0 -4" stroke="#A26B48" stroke-width="1.2" fill="none"/>`},
+  yulduz:{n:'Yulduzcha',s:`<path d="M0 -9 L2.6 -2.8 L9 -2.6 L4 1.6 L5.6 8 L0 4.4 L-5.6 8 L-4 1.6 L-9 -2.6 L-2.6 -2.8Z" fill="#F5D36B" stroke="#E3B65A" stroke-width=".8"/>`},
+  marvarid:{n:'Marvaridlar',s:`${[[-6,2],[-2,-3],[3,-1],[6,4],[0,4]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.6" fill="#FFF8F0" stroke="#E6D8C6" stroke-width=".6"/>`).join('')}`},
+});
+const CAKE_FONTS=[{id:'Fredoka',n:'Oddiy'},{id:'Pacifico',n:'Pacifico'},{id:'Caveat',n:'Qo\u02bblyozma'},{id:'Dancing Script',n:'Nafis'},{id:'Great Vibes',n:'Bayramona'},{id:'Amatic SC',n:'Ingichka'}];
+const CAKE_INK={oltin:{f:'#E3B65A',s:'#B8892E',n:'Oltin'}, kumush:{f:'#DCE2EA',s:'#9AA6B4',n:'Kumush'}, pushti:{f:'#F2A3B8',s:'#C9677A',n:'Pushti'}, oq:{f:'#FFFFFF',s:'#C9B9A0',n:'Oq'}, shokolad:{f:'#8B5E3C',s:'#5A3A22',n:'Shokolad'}};
+// Yozuv: shrift va rang tanlash (tort ustiga tabi)
+const _renderCakePanel0=renderCakePanel;
+renderCakePanel=function(){ _renderCakePanel0();
+  if(state.cakeTab!=='top' || isHayit()) return; const c=state.cake; c.top.font=c.top.font||'Fredoka'; c.top.ink=c.top.ink||'oltin'; loadFonts();
+  const P=document.getElementById('cakePanel');
+  P.insertAdjacentHTML('beforeend',`<h4 style="margin-top:16px">Yozuv shrifti</h4><div class="ck-fonts">${CAKE_FONTS.map(f=>`<button class="ck-font${c.top.font===f.id?' sel':''}" data-cf="${f.id}" style="font-family:'${f.id}',Fredoka,cursive">${esc(c.top.text||'Ism')}<small>${f.n}</small></button>`).join('')}</div>
+    <h4 style="margin-top:14px">Yozuv rangi</h4><div class="ck-inks">${Object.entries(CAKE_INK).map(([k,v])=>`<button class="ck-ink${c.top.ink===k?' sel':''}" data-ci="${k}"><i style="background:${v.f};border-color:${v.s}"></i>${v.n}</button>`).join('')}</div>`);
+  P.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{ sClick(); c.top.font=b.dataset.cf; renderCake(); renderCakePanel(); });
+  P.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{ sClick(); c.top.ink=b.dataset.ci; renderCake(); renderCakePanel(); });
+};
+
 (async function init(){
   if(tg){ try{ tg.ready(); tg.expand(); tg.BackButton.onClick(()=>{ sClick(); if(document.getElementById('sheetBg').classList.contains('show')) closeSheet(); else back(); }); }catch(e){} }
   buildDays();
