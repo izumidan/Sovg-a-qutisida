@@ -61,7 +61,7 @@
   .day-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:12px;margin-top:22px}
   .day{border-radius:24px;min-height:122px;padding:14px 12px;display:flex;align-items:center;gap:12px;text-align:left;font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.2;transition:transform .15s}
   .day:active{transform:scale(.95)}
-  .day .em{font-size:36px;line-height:1;flex-shrink:0;width:42px;text-align:center}
+  .day .em{font-size:36px;line-height:1;flex-shrink:0;width:46px;text-align:center;display:flex;align-items:center;justify-content:center} .big-em svg{display:block;margin:0 auto}
 
   /* ---------- 03 ---------- */
   .big-em{font-size:42px;text-align:center;line-height:1;margin-bottom:10px}
@@ -293,7 +293,7 @@
   .dpal svg{width:40px;height:40px;background:var(--chip);border-radius:12px;padding:5px}
   .dpal span{font-size:10px;color:var(--muted);text-align:center;line-height:1.1}
   .hint{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.45}
-  .foil-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .foil-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
   .foil{background:var(--chip);border-radius:16px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13.5px;color:var(--muted);outline:2.5px solid transparent;outline-offset:1px}
   .foil span{font-size:26px;font-weight:700;line-height:1.1}
   .foil.sel{outline-color:var(--accent);color:var(--ink)}
@@ -338,7 +338,7 @@
   .wcard.sel{outline-color:var(--accent)}
   .wcard .wn{position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;background:var(--white);display:none;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--accent)}
   .wcard.sel .wn{display:flex}
-  .wcard .wc{position:absolute;top:10px;left:12px;width:16px;height:22px}
+  .wcard .wc{position:absolute;top:8px;left:10px;width:34px;height:26px} .wcard .wc .tw{animation:satTw 2.4s ease-in-out infinite;transform-origin:29px 4.8px} @keyframes satTw{0%,100%{opacity:.4;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
 
   /* Gullar */
   .bouquet{background:#EEF2E2;border-radius:24px;margin-bottom:12px;display:flex;justify-content:center}
@@ -1033,8 +1033,6 @@ qurbon_collect: `<svg viewBox="0 0 64 64">
   </g>
   <ellipse cx="13" cy="33" rx="8" ry="9" fill="#8E8C93"/>
   <ellipse cx="9" cy="25" rx="4.5" ry="2.4" fill="#8E8C93" transform="rotate(-25 9 25)"/>
-  <circle cx="10.5" cy="32" r="1.4" fill="#2F2B2B"/>
-  <ellipse cx="9" cy="37" rx="2" ry="1.2" fill="#F3B7C0"/>
   <circle cx="14" cy="24" r="4" fill="#FFFFFF"/>
 </svg>`,
 
@@ -1114,6 +1112,62 @@ const COLORS = [
   {id:'osmon',name:'Osmon',hex:'#C9E0F2'},{id:'lavanda',name:'Lavanda',hex:'#DCCBEA'},
   {id:'shokolad',name:'Shokolad',hex:'#8B5E3C'},{id:'sutli',name:'Sutli qahva',hex:'#C8A27E'}
 ];
+const ICO_O='#6B4A32';
+const DAY_ICON={
+ramazon:`<svg viewBox="0 0 64 64">
+<path d="M38 8a24 24 0 1 0 18 38A19 19 0 1 1 38 8z" fill="#F7CF6B" stroke="${ICO_O}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M22 20a17 17 0 0 0-2 18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+<circle cx="30" cy="40" r="2.2" fill="#E9A23B" opacity=".6"/><circle cx="24" cy="30" r="1.5" fill="#E9A23B" opacity=".5"/>
+<line x1="46" y1="44" x2="46" y2="50" stroke="${ICO_O}" stroke-width="1.6"/>
+<path d="M42 50h8l1 3-1 8h-8l-1-8z" fill="#E7735B" stroke="${ICO_O}" stroke-width="1.6" stroke-linejoin="round"/><rect x="44" y="53" width="4" height="5" rx="1" fill="#FFE29A"/>
+<path d="M52 12l1.3 3.2 3.2 1.3-3.2 1.3L52 21l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#FFD66B" stroke="${ICO_O}" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M57 28l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#FFD66B"/><circle cx="44" cy="22" r="1.4" fill="#FFD66B"/></svg>`,
+graduation:`<svg viewBox="0 0 64 64">
+<g transform="rotate(-18 40 46)"><rect x="22" y="40" width="34" height="12" rx="6" fill="#FFF7E6" stroke="${ICO_O}" stroke-width="1.8"/><ellipse cx="22.5" cy="46" rx="3" ry="6" fill="#F3E3C4" stroke="${ICO_O}" stroke-width="1.6"/>
+<rect x="37" y="39" width="5" height="14" fill="#D9534F" stroke="${ICO_O}" stroke-width="1.4"/></g>
+<path d="M14 28v8c0 5 8 8 18 8s18-3 18-8v-8" fill="#3E4A6B" stroke="${ICO_O}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M14 32c4 3 10 4 18 4s14-1 18-4" fill="none" stroke="#56628A" stroke-width="2"/>
+<path d="M32 10L4 22l28 12 28-12z" fill="#4C5A82" stroke="${ICO_O}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 13L11 22" stroke="#7684AE" stroke-width="2" stroke-linecap="round"/>
+<circle cx="32" cy="22" r="2.4" fill="#F2B94B" stroke="${ICO_O}" stroke-width="1.2"/>
+<path d="M32 22l14 6v12" fill="none" stroke="#F2B94B" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M43.5 40h5l1 9h-7z" fill="#F2B94B" stroke="${ICO_O}" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+random:`<svg viewBox="0 0 64 64">
+<rect x="12" y="30" width="40" height="26" rx="4" fill="#F7B7C3" stroke="${ICO_O}" stroke-width="2"/>
+<rect x="8" y="22" width="48" height="11" rx="3.5" fill="#FAD0D8" stroke="${ICO_O}" stroke-width="2"/>
+<rect x="28" y="22" width="8" height="34" fill="#FFF3D6" stroke="${ICO_O}" stroke-width="1.8"/>
+<path d="M32 22c-6-12-20-12-17-3 2 5 11 5 17 3z" fill="#E8667E" stroke="${ICO_O}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 22c6-12 20-12 17-3-2 5-11 5-17 3z" fill="#E8667E" stroke="${ICO_O}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M20 15c3-1 7 1 9 4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+<circle cx="32" cy="22" r="3.6" fill="#D24E68" stroke="${ICO_O}" stroke-width="1.6"/>
+<path d="M17 38h8M17 44h6" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+<path d="M54 8l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="#FFD66B"/><circle cx="9" cy="12" r="1.8" fill="#9DC3E6"/><circle cx="58" cy="34" r="1.6" fill="#B6D99A"/>
+<path d="M6 40l.9 2.2 2.2.9-2.2.9L6 46.2l-.9-2.2-2.2-.9 2.2-.9z" fill="#FFD66B"/></svg>`,
+wedding:`<svg viewBox="0 0 64 64">
+<path d="M12 40h40v14a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#B5485C" stroke="${ICO_O}" stroke-width="2"/>
+<path d="M12 40h40" stroke="${ICO_O}" stroke-width="2"/><rect x="18" y="42" width="28" height="9" rx="4.5" fill="#8E3346"/>
+<path d="M12 40l4-14h32l4 14z" fill="#C9586D" stroke="${ICO_O}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M17 37l2.5-8h25l2.5 8z" fill="#E7DCCB" stroke="${ICO_O}" stroke-width="1.4" stroke-linejoin="round"/>
+<ellipse cx="32" cy="34" rx="9" ry="7.5" fill="none" stroke="#E2B54A" stroke-width="4"/>
+<ellipse cx="32" cy="34" rx="9" ry="7.5" fill="none" stroke="${ICO_O}" stroke-width="1" opacity=".5"/>
+<path d="M27 26l5-6 5 6-5 4z" fill="#BFE6F3" stroke="${ICO_O}" stroke-width="1.6" stroke-linejoin="round"/><path d="M27 26h10" stroke="${ICO_O}" stroke-width="1.2"/>
+<path d="M30 24l2-2" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M46 10l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#FFD66B"/><path d="M15 12l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#FFD66B"/>
+<circle cx="53" cy="24" r="1.8" fill="#F7B7C3"/></svg>`};
+
+DAY_ICON.birthday=`<svg viewBox="0 0 64 64">
+<path d="M10 54h44" stroke="${ICO_O}" stroke-width="2" stroke-linecap="round"/><ellipse cx="32" cy="55" rx="25" ry="4" fill="#F3E3C4" stroke="${ICO_O}" stroke-width="1.8"/>
+<rect x="12" y="36" width="40" height="18" rx="4" fill="#F7B7C3" stroke="${ICO_O}" stroke-width="2"/>
+<path d="M12 40q4 6 8 0t8 0 8 0 8 0 8 0v-2a4 4 0 0 0-4-4H16a4 4 0 0 0-4 4z" fill="#FFF7EA" stroke="${ICO_O}" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="18" y="22" width="28" height="14" rx="4" fill="#FAD0D8" stroke="${ICO_O}" stroke-width="2"/>
+<path d="M18 26q3.5 5 7 0t7 0 7 0 7 0v-1a3 3 0 0 0-3-3H21a3 3 0 0 0-3 3z" fill="#FFF7EA" stroke="${ICO_O}" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="20" cy="46" r="2.2" fill="#E15A6F"/><circle cx="32" cy="47" r="2.2" fill="#E15A6F"/><circle cx="44" cy="46" r="2.2" fill="#E15A6F"/>
+<path d="M16 48v2M48 48v2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+${[24,32,40].map((x,i)=>`<rect x="${x-1.8}" y="12" width="3.6" height="10" rx="1.2" fill="${['#9DC3E6','#FFE29A','#B6D99A'][i]}" stroke="${ICO_O}" stroke-width="1.4"/><path d="M${x} 4c2.4 2.6 2.4 5 0 6.4-2.4-1.4-2.4-3.8 0-6.4z" fill="#F7A23B" stroke="${ICO_O}" stroke-width="1.2" stroke-linejoin="round"/>`).join('')}
+<path d="M53 14l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#FFD66B"/><circle cx="9" cy="20" r="1.6" fill="#F7B7C3"/></svg>`;
+DAY_ICON.qurbon=ICONS.qurbon_collect;
+
+function dayIco(d,sz){ return DAY_ICON[d.id] ? DAY_ICON[d.id].replace('<svg',`<svg width="${sz}" height="${sz}"`) : d.emoji; }
 const DAYS = [
   {id:'birthday',  name:"Tug'ilgan kun",        emoji:'🎂', color:'#EFC6CC', hayit:false},
   {id:'ramazon',   name:'Ramazon hayiti',       emoji:'🌙', color:'#E1E3E7', hayit:true},
@@ -1237,7 +1291,7 @@ async function afterLogin(){
   await handleStartParam();
 }
 function prepMode(d){ const D0=DAYS.find(x=>x.id===d);
-  document.getElementById('modeEmoji').textContent=D0.emoji; document.getElementById('modeDay').textContent=D0.name;
+  document.getElementById('modeEmoji').innerHTML=dayIco(D0,72); document.getElementById('modeDay').textContent=D0.name;
   document.getElementById('giveIco').innerHTML=ICONS[d+'_give']; document.getElementById('collectIco').innerHTML=ICONS[d+'_collect'];
   document.getElementById('giveCard').style.background=MODE_BG[d].give; document.getElementById('collectCard').style.background=MODE_BG[d].collect; }
 function goDay(d,mode){ if(!state.color){ state.color='qaymoq'; applyColor('qaymoq'); save(); }
@@ -1392,9 +1446,9 @@ function buildDays(){
   const grid=document.getElementById('dayGrid'); grid.innerHTML='';
   DAYS.forEach(d=>{ const b=document.createElement('button'); b.className='day'; b.style.background=d.color;
     const label = d.id==='random' ? "Sababsiz<br>sovg'a kuni" : (d.id==='graduation'||d.id==='wedding') ? d.name : d.name.replace(' ','<br>');
-    b.innerHTML=`<span class="em">${d.emoji}</span><span>${label}</span>`;
+    b.innerHTML=`<span class="em">${dayIco(d,46)}</span><span>${label}</span>`;
     b.onclick=()=>{ sClick(); haptic(); state.day=d.id;
-      document.getElementById('modeEmoji').textContent=d.emoji; document.getElementById('modeDay').textContent=d.name;
+      document.getElementById('modeEmoji').innerHTML=dayIco(d,72); document.getElementById('modeDay').textContent=d.name;
       document.getElementById('giveIco').innerHTML=ICONS[d.id+'_give']; document.getElementById('collectIco').innerHTML=ICONS[d.id+'_collect'];
       document.getElementById('giveCard').style.background=MODE_BG[d.id].give; document.getElementById('collectCard').style.background=MODE_BG[d.id].collect;
       show('mode'); };
@@ -2045,7 +2099,7 @@ const TIER_W=[[200],[200,148],[204,156,110]], TIER_H=[[70],[62,54],[56,48,42]];
 function cakeLayout(c){ const n=c.tiers, W=TIER_W[n-1].map(w=>c.shape==='rect'||c.shape==='oval'?w*.9:w), H=TIER_H[n-1]; let yb=262; const L=[];
   for(let i=0;i<n;i++){ const top=yb-H[i]; L.push({w:W[i],h:H[i],yb,top}); yb=top+2; } return L; }
 
-function foilShape(kind,cx,cy,F,text){
+let foilShape=function(kind,cx,cy,F,text){
   const g=`<defs><linearGradient id="fg${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F.l}"/><stop offset=".55" stop-color="${F.c}"/><stop offset="1" stop-color="${F.d}"/></linearGradient></defs>`, fill=`url(#fg${kind})`;
   if(kind==='num') return g+`<text x="${cx}" y="${cy}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${text.length>2?52:66}" fill="${fill}" stroke="${F.d}" stroke-width="3" paint-order="stroke">${esc(text)}</text>`;
   if(kind==='moon') return g+`<path d="M${cx+10} ${cy-46} A40 40 0 1 0 ${cx+38} ${cy+18} A31 31 0 1 1 ${cx+10} ${cy-46}Z" fill="${fill}" stroke="${F.d}" stroke-width="2.5"/>`;
@@ -2060,6 +2114,39 @@ function foilShape(kind,cx,cy,F,text){
     <circle cx="${cx+30}" cy="${cy-42}" r="7" fill="${fill}" stroke="${F.d}" stroke-width="2.5"/><path d="M${cx+36} ${cy-44} l9 3 -9 3z" fill="#E1A473"/><circle cx="${cx+31}" cy="${cy-44}" r="1.5" fill="#3B2E2C"/></g>`;
 }
 const DAY_FOIL={ramazon:'moon',qurbon:'sheep',graduation:'cap',random:'flower',wedding:'swan'};
+const DECOR_OLD_YURAK={yurak:{n:'Shokolad yurak',s:`<path d="M0 8 C-12 0 -8 -10 0 -4 C8 -10 12 0 0 8Z" fill="#7A4A2E"/><path d="M-4 -4 Q-2 -6 0 -4" stroke="#A26B48" stroke-width="1.2" fill="none"/>`}};
+Object.assign(FOILS,{oq:{n:'Oq',c:'#F4F1EA',d:'#B9B2A4',l:'#FFFFFF'}, binafsha:{n:'Binafsha',c:'#B89BE0',d:'#7E5FB4',l:'#E4D6F7'}, havorang:{n:'Havorang',c:'#9CC4E8',d:'#5E8DBA',l:'#D8EAF8'}});
+const DAY_FOILS={birthday:['num','star','crown','gift','candy'], ramazon:['moon','star','lantern','dome','kettle'], qurbon:['sheep','lantern','flower','star','sun'], graduation:['cap','scroll','star','book','medal'], random:['bear','flower','star','cloud','sun'], wedding:['swan','ring','diamond','bell','flower']};
+const FOIL_NAME={num:'Raqam',heart:'Yurak',star:'Yulduz',crown:'Toj',gift:"Sovg'a",moon:'Hilol',lantern:'Fonus',dome:'Gumbaz',sheep:"Qo'y",flower:'Gul',cap:'Qalpoq',scroll:'Diplom',book:'Kitob',medal:'Medal',bear:'Ayiqcha',cloud:'Bulut',sun:'Quyosh',swan:'Oqqush',ring:'Uzuk',hearts2:'Ikki yurak',bell:"Qo'ng'iroq",candy:'Konfet',kettle:'Choynak',diamond:'Olmos'};
+const FOIL_EXTRA={
+ candy:(x,y,F,f)=>`<path d="M${x-24} ${y} L${x-46} ${y-16} L${x-42} ${y} L${x-46} ${y+16}Z M${x+24} ${y} L${x+46} ${y-16} L${x+42} ${y} L${x+46} ${y+16}Z" fill="${f}" stroke="${F.d}" stroke-width="2.3" stroke-linejoin="round"/><ellipse cx="${x}" cy="${y}" rx="27" ry="20" fill="${f}" stroke="${F.d}" stroke-width="2.5"/><path d="M${x-12} ${y-17} Q${x-2} ${y} ${x-12} ${y+17} M${x+4} ${y-19} Q${x+14} ${y} ${x+4} ${y+19}" stroke="${F.d}" stroke-width="2" fill="none" opacity=".45"/>`,
+ kettle:(x,y,F,f)=>`<path d="M${x+28} ${y-2} Q${x+50} ${y-10} ${x+48} ${y-26}" stroke="${F.d}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M${x+28} ${y-2} Q${x+50} ${y-10} ${x+48} ${y-26}" stroke="${F.c}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x-30} ${y-14} Q${x-50} ${y-6} ${x-38} ${y+14}" stroke="${F.d}" stroke-width="2.5" fill="none"/><path d="M${x-32} ${y+26} Q${x-40} ${y-2} ${x-20} ${y-18} H${x+20} Q${x+40} ${y-2} ${x+32} ${y+26}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x-18} ${y-18} Q${x} ${y-36} ${x+18} ${y-18}" fill="${f}" stroke="${F.d}" stroke-width="2.3"/><circle cx="${x}" cy="${y-32}" r="5" fill="${f}" stroke="${F.d}" stroke-width="2"/>`,
+ diamond:(x,y,F,f)=>`<path d="M${x-40} ${y-14} L${x-24} ${y-34} H${x+24} L${x+40} ${y-14} L${x} ${y+38}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x-40} ${y-14} H${x+40} M${x-24} ${y-34} L${x-12} ${y-14} L${x} ${y-34} L${x+12} ${y-14} L${x+24} ${y-34} M${x-12} ${y-14} L${x} ${y+38} L${x+12} ${y-14}" stroke="${F.d}" stroke-width="1.8" fill="none" opacity=".6"/>`,
+ heart:(x,y,F,f)=>`<path d="M${x} ${y+34} C${x-52} ${y} ${x-40} ${y-46} ${x} ${y-22} C${x+40} ${y-46} ${x+52} ${y} ${x} ${y+34}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/>`,
+ star:(x,y,F,f)=>{ let p=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?20:44; p.push((x+Math.cos(a)*r).toFixed(1)+','+(y+Math.sin(a)*r).toFixed(1)); } return `<polygon points="${p.join(' ')}" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/>`; },
+ crown:(x,y,F,f)=>`<path d="M${x-40} ${y+24} L${x-44} ${y-22} L${x-20} ${y} L${x} ${y-34} L${x+20} ${y} L${x+44} ${y-22} L${x+40} ${y+24}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x-44}" cy="${y-24}" r="5" fill="${f}" stroke="${F.d}" stroke-width="2"/><circle cx="${x}" cy="${y-36}" r="5" fill="${f}" stroke="${F.d}" stroke-width="2"/><circle cx="${x+44}" cy="${y-24}" r="5" fill="${f}" stroke="${F.d}" stroke-width="2"/><rect x="${x-40}" y="${y+12}" width="80" height="12" fill="${F.d}" opacity=".35"/>`,
+ gift:(x,y,F,f)=>`<rect x="${x-36}" y="${y-12}" width="72" height="46" rx="5" fill="${f}" stroke="${F.d}" stroke-width="2.5"/><rect x="${x-40}" y="${y-24}" width="80" height="14" rx="4" fill="${f}" stroke="${F.d}" stroke-width="2.5"/><path d="M${x} ${y-24} V${y+34}" stroke="${F.d}" stroke-width="7" opacity=".45"/><path d="M${x} ${y-24} C${x-10} ${y-48} ${x-34} ${y-40} ${x} ${y-24} C${x+34} ${y-40} ${x+10} ${y-48} ${x} ${y-24}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5"/>`,
+ lantern:(x,y,F,f)=>`<path d="M${x-10} ${y-46} H${x+10} L${x+14} ${y-36} H${x-14}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x-14} ${y-36} Q${x-36} ${y-6} ${x-22} ${y+26} H${x+22} Q${x+36} ${y-6} ${x+14} ${y-36}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x} ${y-36} V${y+26} M${x-14} ${y-36} Q${x-22} ${y-4} ${x-12} ${y+26} M${x+14} ${y-36} Q${x+22} ${y-4} ${x+12} ${y+26}" stroke="${F.d}" stroke-width="1.6" fill="none" opacity=".6"/><path d="M${x-22} ${y+26} H${x+22} L${x+14} ${y+36} H${x-14}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/>`,
+ dome:(x,y,F,f)=>`<path d="M${x-38} ${y+30} V${y+6} Q${x-38} ${y-18} ${x} ${y-36} Q${x+38} ${y-18} ${x+38} ${y+6} V${y+30}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x} ${y-36} V${y-46}" stroke="${F.d}" stroke-width="2.5"/><path d="M${x+2} ${y-60} A8 8 0 1 0 ${x+6} ${y-48} A6 6 0 1 1 ${x+2} ${y-60}Z" fill="${f}" stroke="${F.d}" stroke-width="2"/><path d="M${x-12} ${y+30} V${y+12} Q${x} ${y} ${x+12} ${y+12} V${y+30}" fill="${F.d}" opacity=".35"/>`,
+ scroll:(x,y,F,f)=>`<g transform="rotate(-14 ${x} ${y})"><rect x="${x-44}" y="${y-14}" width="88" height="28" rx="14" fill="${f}" stroke="${F.d}" stroke-width="2.5"/><ellipse cx="${x-44}" cy="${y}" rx="7" ry="14" fill="${F.l}" stroke="${F.d}" stroke-width="2.2"/><rect x="${x-6}" y="${y-16}" width="12" height="32" fill="#D9534F" stroke="${F.d}" stroke-width="1.8"/><path d="M${x-4} ${y+16} l-6 14 6-4 4 6 2-16z" fill="#D9534F" stroke="${F.d}" stroke-width="1.4"/></g>`,
+ book:(x,y,F,f)=>`<path d="M${x} ${y-24} Q${x-24} ${y-34} ${x-44} ${y-26} V${y+28} Q${x-24} ${y+20} ${x} ${y+30} Q${x+24} ${y+20} ${x+44} ${y+28} V${y-26} Q${x+24} ${y-34} ${x} ${y-24}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x} ${y-24} V${y+30}" stroke="${F.d}" stroke-width="2.2"/><path d="M${x-36} ${y-12} Q${x-20} ${y-18} ${x-8} ${y-12} M${x-36} ${y} Q${x-20} ${y-6} ${x-8} ${y} M${x+8} ${y-12} Q${x+20} ${y-18} ${x+36} ${y-12} M${x+8} ${y} Q${x+20} ${y-6} ${x+36} ${y}" stroke="${F.d}" stroke-width="1.6" fill="none" opacity=".55"/>`,
+ medal:(x,y,F,f)=>`<path d="M${x-22} ${y-48} L${x-6} ${y-10} M${x+22} ${y-48} L${x+6} ${y-10}" stroke="#D9534F" stroke-width="12"/><circle cx="${x}" cy="${y+10}" r="30" fill="${f}" stroke="${F.d}" stroke-width="2.5"/><circle cx="${x}" cy="${y+10}" r="20" fill="none" stroke="${F.d}" stroke-width="1.8" opacity=".6"/>${FOIL_EXTRA.star(0,0,F,'none').replace(/(-?\d+\.\d),(-?\d+\.\d)/g,(m,a,b)=>(x+a*.3).toFixed(1)+','+(y+10+b*.3).toFixed(1))}`,
+ bear:(x,y,F,f)=>`<circle cx="${x-30}" cy="${y-28}" r="15" fill="${f}" stroke="${F.d}" stroke-width="2.5"/><circle cx="${x+30}" cy="${y-28}" r="15" fill="${f}" stroke="${F.d}" stroke-width="2.5"/><circle cx="${x-30}" cy="${y-28}" r="7" fill="${F.d}" opacity=".18"/><circle cx="${x+30}" cy="${y-28}" r="7" fill="${F.d}" opacity=".18"/><ellipse cx="${x}" cy="${y+2}" rx="42" ry="38" fill="${f}" stroke="${F.d}" stroke-width="2.5"/>`,
+ cloud:(x,y,F,f)=>`<path d="M${x-40} ${y+24} Q${x-58} ${y+22} ${x-52} ${y+2} Q${x-50} ${y-16} ${x-30} ${y-12} Q${x-24} ${y-38} ${x} ${y-34} Q${x+24} ${y-40} ${x+30} ${y-14} Q${x+54} ${y-14} ${x+52} ${y+6} Q${x+56} ${y+26} ${x+36} ${y+24}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/>`,
+ sun:(x,y,F,f)=>`${[...Array(12)].map((_,i)=>{ const a=i*Math.PI/6; return `<path d="M${(x+Math.cos(a)*32).toFixed(1)} ${(y+Math.sin(a)*32).toFixed(1)} L${(x+Math.cos(a+.13)*46).toFixed(1)} ${(y+Math.sin(a+.13)*46).toFixed(1)} L${(x+Math.cos(a-.13)*46).toFixed(1)} ${(y+Math.sin(a-.13)*46).toFixed(1)}Z" fill="${f}" stroke="${F.d}" stroke-width="2" stroke-linejoin="round"/>`; }).join('')}<circle cx="${x}" cy="${y}" r="30" fill="${f}" stroke="${F.d}" stroke-width="2.5"/>`,
+ ring:(x,y,F,f)=>`<circle cx="${x}" cy="${y+12}" r="32" fill="none" stroke="${F.d}" stroke-width="15"/><circle cx="${x}" cy="${y+12}" r="32" fill="none" stroke="${f}" stroke-width="10"/><path d="M${x-16} ${y-26} L${x} ${y-44} L${x+16} ${y-26} L${x} ${y-12}Z" fill="#CFEFF8" stroke="${F.d}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${x-16} ${y-26} H${x+16}" stroke="${F.d}" stroke-width="1.6"/>`,
+ hearts2:(x,y,F,f)=>`${FOIL_EXTRA.heart(0,0,F,f).replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,(m,a,b)=>`${(x-14+a*.7).toFixed(1)} ${(y-6+b*.7).toFixed(1)}`)}${FOIL_EXTRA.heart(0,0,F,f).replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,(m,a,b)=>`${(x+18+a*.62).toFixed(1)} ${(y+12+b*.62).toFixed(1)}`)}`,
+ bell:(x,y,F,f)=>`<path d="M${x} ${y-44} V${y-36}" stroke="${F.d}" stroke-width="3"/><path d="M${x-34} ${y+22} Q${x-30} ${y-4} ${x-26} ${y-18} Q${x-20} ${y-38} ${x} ${y-38} Q${x+20} ${y-38} ${x+26} ${y-18} Q${x+30} ${y-4} ${x+34} ${y+22} Q${x+40} ${y+28} ${x+30} ${y+30} H${x-30} Q${x-40} ${y+28} ${x-34} ${y+22}Z" fill="${f}" stroke="${F.d}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x}" cy="${y+34}" r="7" fill="${f}" stroke="${F.d}" stroke-width="2.2"/><path d="M${x-28} ${y+18} Q${x} ${y+12} ${x+28} ${y+18}" stroke="${F.d}" stroke-width="1.6" fill="none" opacity=".5"/>`
+};
+const _foilShape0=foilShape;
+foilShape=function(kind,cx,cy,F,text){
+  if(!FOIL_EXTRA[kind]) return _foilShape0(kind,cx,cy,F,text);
+  const id='fg'+kind+Math.round(cx), f=`url(#${id})`;
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F.l}"/><stop offset=".55" stop-color="${F.c}"/><stop offset="1" stop-color="${F.d}"/></linearGradient></defs>${FOIL_EXTRA[kind](cx,cy,F,f)}<path d="M${cx-24} ${cy-12} Q${cx-20} ${cy-24} ${cx-8} ${cy-26}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>`;
+};
+function foilKind(c){ const L=DAY_FOILS[state.day]||DAY_FOILS.birthday; return L.includes(c.balloon.shape)?c.balloon.shape:L[0]; }
+function foilMini(kind,F){ return `<svg viewBox="0 0 120 120" width="40" height="40" style="overflow:visible">${foilShape(kind,60,62,F,'22')}</svg>`; }
+
 
 function cakeSVG(c,opts={}){
   if(c.top && c.top.font && c.top.font!=='Fredoka') try{ loadFonts(); }catch(e){}
@@ -2083,9 +2170,9 @@ function cakeSVG(c,opts={}){
   // bezaklar
   c.decor.forEach((d,i)=>{ const D0=DECOR[d.k]; if(D0) s+=`<g class="dec-item" data-i="${i}" transform="translate(${d.x} ${d.y}) scale(1.15)">${D0.s}<rect x="-12" y="-12" width="24" height="24" fill="transparent"/></g>`; });
   // asosiy shar
-  if(c.balloon.color && !(state.day==='birthday' && !c.balloon.num)){ const F=FOILS[c.balloon.color], kind=state.day==='birthday'?'num':DAY_FOIL[state.day];
-    const bx=274, by=state.day==='birthday'?96:88;
-    s+=`<path d="M${bx} ${by+(kind==='num'?8:30)} Q${bx-8} ${by+90} ${bx-24} 250" stroke="#9AA8B6" stroke-width="1.6" fill="none"/><g class="${opts.anim?'floaty':''}">${foilShape(kind,bx,by,F,c.balloon.num||'?')}</g>`; }
+  { const kind0=foilKind(c); if(c.balloon.color && !(kind0==='num' && !c.balloon.num)){ const F=FOILS[c.balloon.color]||FOILS.oltin, kind=kind0;
+    const bx=274, by=kind==='num'?96:88;
+    s+=`<path d="M${bx} ${by+(kind==='num'?8:30)} Q${bx-8} ${by+90} ${bx-24} 250" stroke="#9AA8B6" stroke-width="1.6" fill="none"/><g class="${opts.anim?'floaty':''}">${foilShape(kind,bx,by,F,c.balloon.num||'?')}</g>`; } }
   return `<svg viewBox="0 0 340 300" id="${opts.id||''}" style="width:100%;display:block;touch-action:none;overflow:visible">${s}</svg>`;
 }
 
@@ -2109,15 +2196,16 @@ function renderCakePanel(){
     const curCol = state.creamTier==='all'?c.cream[0]:c.cream[state.creamTier];
     h=`<h4>Qaysi qavat?</h4><div class="chips" style="grid-template-columns:repeat(${Math.min(opts.length,4)},1fr);margin-bottom:14px">${chips(opts,state.creamTier,'ct')}</div>
        <h4>Krem rangi <small>· har qavat alohida</small></h4><div class="cream-grid">${CREAMS.map(k=>`<button class="crm${curCol===k.h?' sel':''}" data-c="${k.h}"><i style="background:${k.h}"></i><span>${k.n}</span></button>`).join('')}</div>`; }
-  if(tab==='decor'){ h=`<h4>Bezaklar</h4><div class="drag-hint">👆 Mevani ushlab turib tortga suring</div><div class="decor-pal">${Object.entries(DECOR).map(([k,d])=>`<button class="dpal" data-k="${k}"><svg viewBox="-14 -14 28 28">${d.s}</svg><span>${d.n}</span></button>`).join('')}</div>
+  if(tab==='decor'){ h=`<h4>Bezaklar</h4><div class="drag-hint"><svg viewBox="0 0 64 64" width="20" height="20" style="vertical-align:-4px;margin-right:4px"><path d="M12 46 Q14 20 40 18" fill="none" stroke="#6B4A32" stroke-width="9" stroke-linecap="round"/><path d="M12 46 Q14 20 40 18" fill="none" stroke="#F2B94B" stroke-width="5" stroke-linecap="round"/><path d="M36 8 L54 18 L36 30 Z" fill="#F2B94B" stroke="#6B4A32" stroke-width="2.6" stroke-linejoin="round"/></svg>Mevani ushlab turib tortga suring</div><div class="decor-pal">${Object.entries(DECOR).map(([k,d])=>`<button class="dpal" data-k="${k}"><svg viewBox="-14 -14 28 28">${d.s}</svg><span>${d.n}</span></button>`).join('')}</div>
        <p class="hint">Bossangiz tortga tushadi, keyin barmog'ingiz bilan suring. Olib tashlash uchun bezakni tortdan tashqariga suring.${c.decor.length?` <button class="link-btn red" id="decClear">Hammasini olib tashlash</button>`:''}</p>`; }
   if(tab==='top'){ if(isHayit()) h=`<h4>Tort ustiga</h4><p class="hint" style="margin-top:0">Hayitda tort ustiga oltin rangli <b>"Hayitlik"</b> yozuvi qo'yiladi ✨</p>`;
     else if(state.day==='birthday') h=`<h4>Tort ustiga <small>· tayoqchada</small></h4><div class="chips" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px">${chips([['name','Ism'],['num','Raqam']],c.top.mode,'tm')}</div>
        <div class="field" style="margin:0"><input id="topTxt" ${c.top.mode==='num'?'inputmode="numeric" maxlength="3" placeholder="22"':'maxlength="12" placeholder="Ism"'} value="${esc(c.top.text)}"></div>`;
     else h=`<h4>Tort ustiga <small>· ism</small></h4><div class="field" style="margin:0"><input id="topTxt" maxlength="12" placeholder="Ism" value="${esc(c.top.text)}"></div>`; }
-  if(tab==='balloon'){ const lbl={birthday:'raqam',ramazon:'hilol oy',qurbon:"qo'y",graduation:'qalpoqcha',random:'gul',wedding:'oq oqqush'}[state.day];
-    h=`<h4>Tort yoniga shar <small>· ixtiyoriy, ${lbl} shaklida</small></h4><div class="foil-row">${Object.entries(FOILS).map(([k,F])=>`<button class="foil${c.balloon.color===k?' sel':''}" data-f="${k}"><span style="color:${F.c};-webkit-text-stroke:1.5px ${F.d}">${state.day==='birthday'?(c.balloon.num||'22'):'★'}</span>${F.n}</button>`).join('')}<button class="foil${!c.balloon.color?' sel':''}" data-f=""><span style="color:#B9AE9C">✕</span>Sharsiz</button></div>
-       <div class="row" style="align-items:center;margin-top:12px">${state.day==='birthday'?`<div style="display:flex;align-items:center;gap:8px;flex:1"><span style="color:var(--muted)">Raqam:</span><input id="balNum" inputmode="numeric" maxlength="3" value="${esc(c.balloon.num)}" placeholder="22" class="num-in"></div>`:'<div></div>'}
+  if(tab==='balloon'){ const fk=foilKind(c), FC=FOILS[c.balloon.color]||FOILS.oltin;
+    h=`<h4>Shar shakli</h4><div class="foil-row">${(DAY_FOILS[state.day]||DAY_FOILS.birthday).map(k=>`<button class="foil${fk===k?' sel':''}" data-fs="${k}">${foilMini(k,FC)}${FOIL_NAME[k]}</button>`).join('')}</div>
+       <h4 style="margin-top:12px">Shar rangi <small>· ixtiyoriy</small></h4><div class="foil-row">${Object.entries(FOILS).map(([k,F])=>`<button class="foil${c.balloon.color===k?' sel':''}" data-f="${k}">${foilMini(fk,F)}${F.n}</button>`).join('')}<button class="foil${!c.balloon.color?' sel':''}" data-f=""><span style="color:#B9AE9C">✕</span>Sharsiz</button></div>
+       <div class="row" style="align-items:center;margin-top:12px">${fk==='num'?`<div style="display:flex;align-items:center;gap:8px;flex:1"><span style="color:var(--muted)">Raqam:</span><input id="balNum" inputmode="numeric" maxlength="3" value="${esc(c.balloon.num)}" placeholder="22" class="num-in"></div>`:'<div></div>'}
        <label class="tgl"><span><b>Shar qo'shish</b><small>mayda sharlar bilan</small></span><input type="checkbox" id="balExtra" ${c.balloon.extra?'checked':''}><i></i></label></div>`; }
   P.innerHTML=h;
   P.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ sClick(); c.shape=b.dataset.s; renderCake(); renderCakePanel(); });
@@ -2126,6 +2214,7 @@ function renderCakePanel(){
   P.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ sClick(); if(state.creamTier==='all') c.cream=[b.dataset.c,b.dataset.c,b.dataset.c]; else c.cream[state.creamTier]=b.dataset.c; renderCake(); renderCakePanel(); });
   P.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{ sClick(); c.top.mode=b.dataset.tm; c.top.text=c.top.mode==='num'?(c.balloon.num||''):curFriend().name; renderCake(); renderCakePanel(); });
   const tt=document.getElementById('topTxt'); if(tt) tt.oninput=e=>{ let v=e.target.value; if(c.top.mode==='num'&&state.day==='birthday') v=v.replace(/\D/g,''); e.target.value=v; c.top.text=v; renderCake(); };
+  P.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{ sClick(); c.balloon.shape=b.dataset.fs; if(!c.balloon.color) c.balloon.color='oltin'; renderCake(); renderCakePanel(); });
   P.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ sClick(); c.balloon.color=b.dataset.f||null; renderCake(); renderCakePanel(); });
   const bn=document.getElementById('balNum'); if(bn) bn.oninput=e=>{ e.target.value=e.target.value.replace(/\D/g,''); c.balloon.num=e.target.value; renderCake(); };
   const be=document.getElementById('balExtra'); if(be) be.onchange=e=>{ sClick(); c.balloon.extra=e.target.checked; renderCake(); };
@@ -2292,7 +2381,7 @@ const WARM_WORDS=[
   "Qanday bo'lsang, shundayligingcha ajoyibsan"
 ];
 const WARM_BG=['#F3DCCF','#EED9A3','#CCDCE6','#E3CEC4','#D3E0BB','#E3D3DE'];
-const candle=`<svg viewBox="0 0 16 22" class="wc"><path d="M8 1 C10 4 10 6 8 7.5 C6 6 6 4 8 1Z" fill="#F2A84B"/><rect x="5" y="9" width="6" height="12" rx="1.5" fill="#FFFBF4"/></svg>`;
+const candle=`<svg viewBox="0 0 34 26" class="wc"><defs><radialGradient id="satG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E9D4FF"/><stop offset=".45" stop-color="#A979E8"/><stop offset="1" stop-color="#6A3FB5"/></radialGradient><linearGradient id="satR" x1="0" x2="1"><stop offset="0" stop-color="#F3E3FF"/><stop offset=".5" stop-color="#C9A6F5"/><stop offset="1" stop-color="#F3E3FF"/></linearGradient></defs><path d="M3 16.5c-1.5-3 9-7.5 20-8.5 6-.5 9.5.5 8.3 2.6" fill="none" stroke="url(#satR)" stroke-width="2.6" stroke-linecap="round" opacity=".75"/><circle cx="17" cy="13" r="8" fill="url(#satG)"/><path d="M12 9.5c1.5-2 4-2.8 6-2.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><path d="M31.3 10.6c1.4 3-9 7.6-20 8.6-6 .5-9.5-.5-8.3-2.7" fill="none" stroke="url(#satR)" stroke-width="2.6" stroke-linecap="round"/><path d="M29 2l.8 2 2 .8-2 .8L29 7.6l-.8-2-2-.8 2-.8z" fill="#FFE9A8" class="tw"/><circle cx="5" cy="5" r="1.1" fill="#E9D4FF"/><circle cx="31" cy="21" r="1" fill="#FFE9A8"/></svg>`;
 function openWarm(){
   const ex=state.draft.items.warm; let sel = ex ? [...ex.cards] : [];
   const draw=()=>{
@@ -2323,20 +2412,55 @@ const FLOWERS=[
   {id:'liliya', n:'Liliya', m:"Qalbing juda pok", s:()=>`${[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-6" rx="3.4" ry="7" fill="#FFFDF8" stroke="#EADFC8" stroke-width=".8" transform="rotate(${a})"/>`).join('')}<circle r="2.4" fill="#F2C24C"/>`},
   {id:'kaktus', n:'Kaktus', m:"Sen tikanli va kuchlisan, ichingda esa iliqlik bor", s:()=>`<rect x="-5" y="-8" width="10" height="19" rx="5" fill="#6FA06A"/><path d="M-5 0 H-8 V-5" stroke="#6FA06A" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M5 3 H8 V-2" stroke="#6FA06A" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M-2 -4 l-1.5 -.6 M2 -1 l1.5 -.6 M-2 3 l-1.5 -.6 M2 6 l1.5 -.6" stroke="#EAF2D6" stroke-width=".8"/>${flw(0,-9,'#F2A0B4',.5)}`}
 ];
-const FL_MAX=7;
-function flowerIcon(id){ const F=FLOWERS.find(x=>x.id===id); return `<svg viewBox="-14 -14 28 28">${F.s()}</svg>`; }
-function bouquetSVG(list){
-  const n=list.length, spots=[]; // savat ustidagi yoy bo'ylab joylashuv
-  for(let i=0;i<n;i++){ const t=n===1?.5:i/(n-1), a=Math.PI*(.82-t*.64), R=n>4?62:54;
-    spots.push([120+Math.cos(a)*R*1.25, 112-Math.sin(a)*R*(i%2?.82:1)]); }
-  const stems=spots.map(([x,y])=>`<path d="M120 128 Q${(x+120)/2} ${y+26} ${x} ${y+6}" stroke="#6E9B56" stroke-width="2.4" fill="none"/>`).join('');
-  const heads=spots.map(([x,y],i)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.55)">${FLOWERS.find(f=>f.id===list[i]).s()}</g>`).join('');
-  const empty=n?'':`<text x="120" y="80" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="13" fill="#8A8F72">Pastdan gul tanlang</text>`;
-  return `<svg viewBox="0 0 240 200">${empty}${stems}${heads}
-    <path d="M62 128 H178 L168 188 H72 Z" fill="#D9A86C"/>
-    <path d="M65 145 H175 M68 162 H172 M70 176 H170 M92 128 V188 M120 128 V188 M148 128 V188" stroke="#B57E45" stroke-width="2"/>
-    <path d="M64 128 Q120 110 176 128" stroke="#B57E45" stroke-width="3" fill="none"/></svg>`;
+const FO='#6B4A32';
+function ring(n,r,rx,ry,fill,rot0=0,sw=.7){ let h=''; for(let i=0;i<n;i++){ const a=rot0+i*360/n; h+=`<ellipse cx="0" cy="${-r}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${FO}" stroke-width="${sw}" transform="rotate(${a.toFixed(1)})"/>`; } return h; }
+function five(x,y,c,s){ let h=`<g transform="translate(${x} ${y}) scale(${s})">`; for(let i=0;i<5;i++) h+=`<circle cx="0" cy="-3.2" r="3" fill="${c}" stroke="${FO}" stroke-width=".7" transform="rotate(${i*72})"/>`; return h+`<circle r="1.7" fill="#F6D36B" stroke="${FO}" stroke-width=".5"/></g>`; }
+const FLOWER_S={
+ atirgul:()=>`<circle r="10" fill="#C94C60" stroke="${FO}" stroke-width=".9"/>${ring(5,5.2,5,5.2,'#DC6276',18,.6)}<circle r="5.6" fill="#E57A8B" stroke="${FO}" stroke-width=".6"/><path d="M-2.6 -1.2 A3 3 0 1 1 1.8 2.6 A1.8 1.8 0 1 1 -.6 .2" fill="none" stroke="#A93A4F" stroke-width="1.1" stroke-linecap="round"/><path d="M-6 -5 Q-4 -7.5 -1 -8" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round" opacity=".6"/>`,
+ lola:()=>`<path d="M-8 -7 Q-9 3 -4 7 Q0 9 4 7 Q9 3 8 -7 Q5 -2 4 -3 Q2 -9 0 -10 Q-2 -9 -4 -3 Q-5 -2 -8 -7Z" fill="#EF7F72" stroke="${FO}" stroke-width=".9" stroke-linejoin="round"/><path d="M0 -10 Q-3 -3 -1 7 M0 -10 Q3 -3 1 7" fill="none" stroke="#D9584C" stroke-width=".9"/><path d="M-6 -3 Q-6 2 -4 4" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round" opacity=".55"/>`,
+ moychechak:()=>`${ring(14,6.2,2.2,5,'#FFFDF6',0,.6)}<circle r="4" fill="#F4C13E" stroke="${FO}" stroke-width=".7"/><circle cx="-1.2" cy="-1" r=".6" fill="#C98A1E"/><circle cx="1.2" cy=".6" r=".6" fill="#C98A1E"/><circle cx="-.2" cy="1.6" r=".6" fill="#C98A1E"/>`,
+ kungaboqar:()=>`${ring(14,8,2.6,4.6,'#E9B23A',12,.6)}${ring(14,6.2,2.4,4,'#F6CB4E',0,.6)}<circle r="5.6" fill="#7A4A26" stroke="${FO}" stroke-width=".8"/>${[[-2,-2],[1.5,-2.5],[2.5,1],[-1,2.5],[-2.8,.6],[.6,-.2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".7" fill="#4E2E16"/>`).join('')}`,
+ lavanda:()=>`<path d="M0 12 V-10" stroke="#5E8C4C" stroke-width="1.3"/>${[-10,-6,-2,2,6].map((y,i)=>`<ellipse cx="-2.3" cy="${y}" rx="2.5" ry="3.1" fill="${i%2?'#9E7FC6':'#8B6AB8'}" stroke="${FO}" stroke-width=".5"/><ellipse cx="2.3" cy="${y+1.6}" rx="2.5" ry="3.1" fill="#B49AD8" stroke="${FO}" stroke-width=".5"/>`).join('')}`,
+ pion:()=>`${ring(8,6.4,4.6,5.4,'#F2AFC0',0,.6)}${ring(7,3.8,3.8,4.4,'#EC93AA',25,.6)}<circle r="3.2" fill="#E47C97" stroke="${FO}" stroke-width=".6"/><path d="M-1.4 -.6 Q0 -2 1.4 -.6" stroke="#C25E7A" stroke-width=".8" fill="none"/>`,
+ unutmaygul:()=>`${five(-4.5,-3.5,'#8EB5E6',1)}${five(4.8,-1.5,'#7CA4DD',.95)}${five(0,5.5,'#A3C4EC',1)}`,
+ liliya:()=>`${[0,60,120,180,240,300].map(a=>`<path d="M0 0 Q-6 -5 0 -11.5 Q6 -5 0 0Z" fill="#FFFDF6" stroke="${FO}" stroke-width=".7" transform="rotate(${a})"/><path d="M0 -2 V-8" stroke="#F2B8C4" stroke-width=".8" transform="rotate(${a})"/>`).join('')}${[20,140,260].map(a=>`<g transform="rotate(${a})"><path d="M0 0 V-6" stroke="#9BBF6A" stroke-width=".6"/><ellipse cx="0" cy="-6.5" rx=".9" ry="1.4" fill="#D98A3A"/></g>`).join('')}<circle r="1.6" fill="#E9D36B"/>`,
+ kaktus:()=>`<path d="M-6 6 H6 L5 12 H-5Z" fill="#D9895E" stroke="${FO}" stroke-width=".8"/><rect x="-4.5" y="-8" width="9" height="15" rx="4.5" fill="#6FA06A" stroke="${FO}" stroke-width=".8"/><path d="M-4.5 0 H-7.5 V-4" stroke="${FO}" stroke-width="4.2" stroke-linecap="round" fill="none"/><path d="M-4.5 0 H-7.5 V-4" stroke="#6FA06A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M0 -6 V5" stroke="#5A8A55" stroke-width=".7"/>${five(0,-9,'#F2A0B4',.55)}`
+};
+function bqSpots(n){
+  const T={1:[[120,62]],2:[[106,66],[136,70]],3:[[120,54],[99,72],[143,72]],4:[[109,52],[134,54],[93,76],[149,78]],
+    5:[[120,50],[98,62],[143,62],[84,84],[158,84]],6:[[108,48],[134,48],[90,66],[152,66],[80,90],[162,90]],
+    7:[[120,44],[98,56],[143,56],[80,76],[162,76],[104,88],[138,90]]};
+  return T[Math.min(Math.max(n,1),7)];
 }
+function bouquetSVG(list,mode){
+  const n=list.length, give=mode!=='recv', spots=n?bqSpots(n):[];
+  const bx=120, by=give?160:130;
+  const nl=n?Math.min(4,1+Math.floor(n/2)):0, spread=n?Math.min(1,.45+n*.09):0;
+  const leaves=[[-1,1],[1,1],[-1,.7],[1,.7]].slice(0,nl).map(([d,k],i)=>{ const x=bx+d*(22+i*6)*(.6+spread*.5), y=by-14-k*24;
+    return `<path d="M${bx} ${by} Q${(bx+x)/2} ${y+18} ${x} ${y}" stroke="#5E8C4C" stroke-width="2" fill="none"/><path d="M${x} ${y} q${d*-10} -2 ${d*-16} 10 q${d*12} 2 ${d*16} -10z" fill="#86B06A" stroke="${FO}" stroke-width=".9" stroke-linejoin="round"/>`; }).join('');
+  const stems=spots.map(([x,y])=>`<path d="M${bx} ${by+2} Q${(x+bx)/2} ${y+34} ${x} ${y+8}" stroke="#5E8C4C" stroke-width="2.4" fill="none"/>`).join('');
+  const heads=spots.map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(1.75)">${FLOWER_S[list[i]]()}</g>`).join('');
+  const empty=n?'':`<text x="120" y="78" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="13" fill="#8A8F72">Pastdan gul tanlang</text>`;
+  if(give){ if(!n) return `<svg viewBox="0 0 240 200">${empty}</svg>`;
+    // gullar soniga moslashgan kraft o'ram; pastda novdalar ko'rinib turadi
+    const xs=spots.map(p=>p[0]), minY=Math.min(...spots.map(p=>p[1])), half=Math.max(14,(Math.max(...xs)-Math.min(...xs))/2+14);
+    const k=Math.max(2,Math.min(n,5)), below=[...Array(k)].map((_,i)=>{ const t=k===1?0:i/(k-1)-.5; return `<path d="M${bx+t*6} ${by} L${bx+t*(10+k*3)} 196" stroke="#5E8C4C" stroke-width="2.4" stroke-linecap="round"/>`; }).join('');
+    const topY=Math.max(minY+18,96), wy=by-46;
+    const back=`<path d="M${bx-6} ${by} L${bx-half-8} ${topY} Q${bx} ${topY-16} ${bx+half+8} ${topY} L${bx+6} ${by}Z" fill="#D9BC92" stroke="${FO}" stroke-width="1.5" stroke-linejoin="round"/>`;
+    const front=`<path d="M${bx-7} ${by+2} L${bx-half} ${wy} Q${bx-half*.4} ${wy+10} ${bx} ${wy+6} Q${bx+half*.4} ${wy+10} ${bx+half} ${wy} L${bx+7} ${by+2}Z" fill="#E8D0A8" stroke="${FO}" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M${bx-half+8} ${wy+5} Q${bx-half*.4} ${wy+12} ${bx-4} ${wy+9}" stroke="#F6E6C8" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    const bow=`<path d="M${bx-10} ${by-2} H${bx+10}" stroke="#5E9B5A" stroke-width="7" stroke-linecap="round"/>
+      <path d="M${bx} ${by-2} C${bx-12} ${by-14} ${bx-24} ${by-10} ${bx-16} ${by+2} C${bx-10} ${by+6} ${bx-4} ${by+2} ${bx} ${by-2} C${bx+12} ${by-14} ${bx+24} ${by-10} ${bx+16} ${by+2} C${bx+10} ${by+6} ${bx+4} ${by+2} ${bx} ${by-2}Z" fill="#7DB56F" stroke="${FO}" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M${bx-2} ${by} L${bx-9} ${by+18} M${bx+2} ${by} L${bx+9} ${by+18}" stroke="#7DB56F" stroke-width="4" stroke-linecap="round"/><circle cx="${bx}" cy="${by-2}" r="3.6" fill="#5E9B5A" stroke="${FO}" stroke-width="1.1"/>`;
+    return `<svg viewBox="0 0 240 200">${below}${back}${leaves}${stems}${heads}${front}${bow}</svg>`; }
+  // qabul qiluvchida: gullar soniga moslashgan guldon
+  const w=n<=1?12:n<=2?16:n<=4?24:30, top=126, bot=192;
+  const vase=n<=2
+    ? `<path d="M${bx-6} ${top} Q${bx-7} ${top+10} ${bx-4} ${top+14} Q${bx-w-6} ${top+34} ${bx-w+2} ${bot} H${bx+w-2} Q${bx+w+6} ${top+34} ${bx+4} ${top+14} Q${bx+7} ${top+10} ${bx+6} ${top}Z" fill="#8DB3A8" stroke="${FO}" stroke-width="1.6" stroke-linejoin="round"/><rect x="${bx-9}" y="${top-4}" width="18" height="7" rx="3.5" fill="#A6C7BD" stroke="${FO}" stroke-width="1.4"/><path d="M${bx-w+6} ${top+44} Q${bx} ${top+50} ${bx+w-6} ${top+44}" stroke="#EAF3EF" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+    : `<path d="M${bx-w} ${top} Q${bx-w-2} ${top+12} ${bx-w+6} ${top+22} Q${bx-w-2} ${top+40} ${bx-w+8} ${bot} H${bx+w-8} Q${bx+w+2} ${top+40} ${bx+w-6} ${top+22} Q${bx+w+2} ${top+12} ${bx+w} ${top}Z" fill="#8DB3A8" stroke="${FO}" stroke-width="1.6" stroke-linejoin="round"/><rect x="${bx-w-2}" y="${top-4}" width="${2*w+4}" height="8" rx="4" fill="#A6C7BD" stroke="${FO}" stroke-width="1.4"/><path d="M${bx-w+8} ${top+34} Q${bx} ${top+42} ${bx+w-8} ${top+34}" stroke="#EAF3EF" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${bx-w+12} ${top+16} Q${bx-w+10} ${top+30} ${bx-w+14} ${top+44}" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>`;
+  return `<svg viewBox="0 0 240 200">${empty}${leaves}${stems}${heads}${vase}<ellipse cx="${bx}" cy="193" rx="${w+6}" ry="3" fill="#000" opacity=".06"/></svg>`;
+}
+function flowerIcon(id){ const F=FLOWERS.find(x=>x.id===id); return `<svg viewBox="-14 -14 28 28">${F.s()}</svg>`; }
 function openFlowers(){
   const ex=state.draft.items.flowers; let list = ex ? [...ex.list] : [];
   const draw=()=>{
@@ -2512,7 +2636,7 @@ function itemView(k,it,ctx){
     h+=`<div class="view-paper" style="${paperBg(p)}"><div class="deco">${decoHTML(p)}</div><div class="letter" style="font-family:'${F.id}','Fredoka',cursive;font-size:${F.size}px;font-weight:${F.w||400}">${safeHTML(it.html)}<span class="sign">— ${esc(ctx.from)}</span></div></div>`; }
   if(k==='cake') h+=`<div class="cake-card">${cakeSVG(it,{})}</div>${it.wish?`<div class="wish-card"><div style="font-size:17px;line-height:1.4">${esc(it.wish)}</div><div class="wsign">— ${esc(ctx.from)}</div></div>`:''}`;
   if(k==='flowers'){ const u=[...new Set(it.list)];
-    h+=`<div class="bouquet">${bouquetSVG(it.list)}</div><div class="meanings">${u.map(id=>{ const F=FLOWERS.find(x=>x.id===id); return F?`<div class="meaning">${flowerIcon(id)}<div><b>${F.n}</b><br><i>${F.m}</i></div></div>`:''; }).join('')}</div>`; }
+    h+=`<div class="bouquet">${bouquetSVG(it.list,'recv')}</div><div class="meanings">${u.map(id=>{ const F=FLOWERS.find(x=>x.id===id); return F?`<div class="meaning">${flowerIcon(id)}<div><b>${F.n}</b><br><i>${F.m}</i></div></div>`:''; }).join('')}</div>`; }
   if(k==='warm') h+=`<div class="warm-view">${(it.texts||it.cards.map(i=>WARM_WORDS[i])).map((w,i)=>`<div class="wcard" style="background:${WARM_BG[i%WARM_BG.length]}">${candle}${esc(w)}</div>`).join('')}</div>`;
   if(k==='voice') h+=playerHTML(it,ctx);
   if(k==='voucher') h+=voucherCard(it,ctx.to,ctx.from)+`<p class="gx-hint">${it.kind==='hand'?"Bu va'dani eslatib qo'yishingiz mumkin 🙂":it.how==='narsa'?`Nima olishni o'zingiz tanlaysiz, ${esc(ctx.from)} olib beradi`:`${esc(ctx.from)} bu summani sizga beradi`}</p>`;
@@ -3198,7 +3322,7 @@ const DAY_DECO = {
   graduation:()=>`<svg class="dd-top" viewBox="0 0 400 170" preserveAspectRatio="xMidYMin slice"><path d="M0 22 Q100 52 200 24 T400 26" stroke="#E3B65A" stroke-width="2" fill="none" opacity=".7"/>
       ${[[40,34,'#F3A9B5'],[95,44,'#9CC3E6'],[150,36,'#F6E58D'],[250,36,'#C8E6D3'],[305,44,'#DCCBEA'],[360,32,'#F7CDB0']].map(([x,y,c])=>`<path d="M${x-9} ${y} L${x+9} ${y} L${x} ${y+16}Z" fill="${c}" opacity=".9"/>`).join('')}
       ${Array.from({length:16},(_,i)=>`<rect class="dd-fall" style="animation-delay:-${(i*.9)%7}s;animation-duration:${6+(i%4)}s" x="${(i*47+20)%400}" y="0" width="6" height="3" rx="1.5" fill="${['#F3A9B5','#9CC3E6','#F6E58D','#91AF72','#DCCBEA'][i%5]}"/>`).join('')}</svg>`,
-  wedding:()=>`<svg class="dd-top" viewBox="0 0 400 200" preserveAspectRatio="xMidYMin slice">${Array.from({length:14},(_,i)=>{ const x=(i*61+17)%400; return `<path class="dd-fall" style="animation-delay:-${(i*1.1)%8}s;animation-duration:${7+(i%3)*2}s" d="M${x} 6 c-4 -6 -10 -2 -6 3 l6 6 6 -6 c4 -5 -2 -9 -6 -3z" fill="${['#F2B6C3','#F7D3DA','#EBC2B5'][i%3]}" opacity=".85"/>`; }).join('')}</svg>`,
+  wedding:()=>`<svg class="dd-top" viewBox="0 0 400 200" preserveAspectRatio="xMidYMin slice">${Array.from({length:14},(_,i)=>{ const x=(i*61+17)%400; return `<circle class="dd-fall" style="animation-delay:-${(i*1.1)%8}s;animation-duration:${7+(i%3)*2}s" cx="${x}" cy="8" r="${3+(i%3)*1.4}" fill="${['#F2B6C3','#F7E3B5','#EBC2B5','#D9C8EC'][i%4]}" opacity=".85"/>`; }).join('')}</svg>`,
   random:()=>`<svg class="dd-top" viewBox="0 0 400 170" preserveAspectRatio="xMidYMin slice"><circle cx="372" cy="28" r="30" fill="#F7DC7C" opacity=".7"/>
       ${[[60,40,1],[200,26,.8],[300,80,.9],[120,110,.7]].map(([x,y,s],i)=>`<g class="dd-cloud" style="animation-delay:-${i*3}s"><g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="6" rx="32" ry="12" fill="#fff" opacity=".9"/><circle cx="-10" cy="-2" r="13" fill="#fff" opacity=".9"/><circle cx="10" cy="-6" r="16" fill="#fff" opacity=".9"/></g></g>`).join('')}</svg>`
 };
@@ -3235,6 +3359,7 @@ function celebrateDay(){
   sb.classList.remove('party'); void sb.offsetWidth; sb.classList.add('party','party-'+state.day);
   daySound(state.day); haptic(); setTimeout(()=>{ confetti(); try{ tg&&tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred('success'); }catch(e){} },500);
   document.getElementById('sealedTitle').textContent="Vaqt keldi! 🎉";
+  { const c=document.getElementById('sCount'); if(c) c.style.display='none'; tickOpening.done=true; clearInterval(openTimer); openTimer=null; }
   document.getElementById('sealedSub').textContent="Sovg'alaringiz ochildi, savatni oching";
   setTimeout(async()=>{ try{ await refreshInbox(); }catch(e){} if(current==='sealed'){ sealedExtras(); document.getElementById('sealedTitle').textContent="Sovg'alaringiz ochildi!"; } },3200);
 }
@@ -3300,7 +3425,6 @@ Object.assign(DECOR,{
   tarvuz:{n:'Tarvuz',s:`<path d="M-10 -2 A10 10 0 0 0 10 -2Z" fill="#E0505F"/><path d="M-10 -2 A10 10 0 0 0 10 -2" stroke="#6E9B56" stroke-width="2.4" fill="none"/><g fill="#2F2B2B"><ellipse cx="-4" cy="2" rx=".9" ry="1.4"/><ellipse cx="0" cy="4" rx=".9" ry="1.4"/><ellipse cx="4" cy="2" rx=".9" ry="1.4"/></g>`},
   ananas:{n:'Ananas',s:`<path d="M0 -6 L-4 -13 L-1 -9 L0 -14 L1 -9 L4 -13Z" fill="#6E9B56"/><ellipse cx="0" cy="2" rx="6" ry="8" fill="#F2C24C"/><path d="M-5 -2 L5 6 M5 -2 L-5 6 M-5 2 L1 8 M5 2 L-1 8" stroke="#D9A23A" stroke-width=".9"/>`},
   yalpiz:{n:'Yalpiz',s:`<path d="M0 8 Q-9 0 -3 -8 Q4 -2 0 8Z" fill="#7FB98E"/><path d="M0 8 Q5 2 7 -6 Q12 2 0 8Z" fill="#91C79E"/><path d="M0 8 Q-3 0 -3 -6" stroke="#5E9A6E" stroke-width=".9" fill="none"/>`},
-  yurak:{n:'Shokolad yurak',s:`<path d="M0 8 C-12 0 -8 -10 0 -4 C8 -10 12 0 0 8Z" fill="#7A4A2E"/><path d="M-4 -4 Q-2 -6 0 -4" stroke="#A26B48" stroke-width="1.2" fill="none"/>`},
   yulduz:{n:'Yulduzcha',s:`<path d="M0 -9 L2.6 -2.8 L9 -2.6 L4 1.6 L5.6 8 L0 4.4 L-5.6 8 L-4 1.6 L-9 -2.6 L-2.6 -2.8Z" fill="#F5D36B" stroke="#E3B65A" stroke-width=".8"/>`},
   marvarid:{n:'Marvaridlar',s:`${[[-6,2],[-2,-3],[3,-1],[6,4],[0,4]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.6" fill="#FFF8F0" stroke="#E6D8C6" stroke-width=".6"/>`).join('')}`},
 });
