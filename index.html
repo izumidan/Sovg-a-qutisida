@@ -573,6 +573,11 @@
   .mk-big{width:min(62%,230px);margin:6px auto 4px;aspect-ratio:200/283;background-repeat:no-repeat;background-size:1000% 100%;border-radius:14px;box-shadow:0 3px 14px rgba(59,46,44,.12)}
   .bq-mini{width:44px;height:58px;border-radius:9px;overflow:hidden;background-color:#fff;background-repeat:no-repeat;flex-shrink:0;display:block;box-shadow:0 1px 4px rgba(59,46,44,.1)}
   .bq-mini svg{width:100%;height:100%;display:block}
+  .mk-pages{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+  .mk-pg{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:var(--ink);opacity:.95}
+  .mk-pg canvas{width:100%;height:auto;display:block;border-radius:12px;background:#fff;box-shadow:0 3px 14px rgba(59,46,44,.12)}
+  .mk-load{width:100%;aspect-ratio:210/297;border-radius:12px;background-color:#fff;background-repeat:no-repeat;background-size:1000% 100%;box-shadow:0 3px 14px rgba(59,46,44,.12)}
+  .mk-big{cursor:pointer}
   .bq-out{width:100%;border-radius:16px;display:block;margin-top:6px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
   .cg-s{font-size:13.5px;color:var(--muted)}
   .can-link{display:block;margin:14px auto 6px;color:var(--accent);font-weight:600;font-size:14.5px;background:rgba(255,255,255,.7);border-radius:999px;padding:7px 14px}
@@ -2668,7 +2673,7 @@ function itemView(k,it,ctx){
   if(k==='wish') h+=`<div class="big-ic"><div class="ic" style="background:${(WISH_ICONS[it.icon]||WISH_ICONS.sovga).bg}">${wishIcon(it.icon)}</div></div><div class="gift-line">${esc(it.name)}</div>${it.note?`<p class="gx-hint">"${esc(it.note)}"</p>`:''}<p class="gx-hint">${esc(ctx.from)} istaklaringizdan shuni olib beradi</p>`;
   if(k==='tg') h+=`<div class="big-ic">${it.kind==='stars'?starSVG:premSVG}</div><div class="gift-line">${itemLine(k,it)}</div><p class="gx-hint">${esc(ctx.from)} buni sizga Telegram orqali yuboradi</p>`;
   if(k==='boyoq') h+=`<p class="gx-hint" style="margin-top:0">${esc(bqName(it))} · rangni tanlab, joyni bosing</p><div id="bqEd"></div><button class="btn ghost" id="bqPng" style="margin-top:10px">🖼 Rasm qilib saqlash</button>`;
-  if(k==='maket') h+=`<div class="mk-big" style="${mkBg(it)}"></div><div class="gift-line">${esc(mkName(it))}</div><p class="gx-hint">${esc(ctx.from)} sizga qog'ozdan yasaladigan mitti maket yubordi. A4 qog'ozga rangli chop eting, tutash chiziqdan qirqing, punktirdan buklang ✂️</p><button class="btn" id="mkDl" style="margin-top:12px">📄 PDF faylni yuklab olish</button>`;
+  if(k==='maket') h+=`<div class="mk-big" style="${mkBg(it)}"></div><div class="gift-line">${esc(mkName(it))}</div><p class="gx-hint">${esc(ctx.from)} sizga qog'ozdan yasaladigan mitti maket yubordi. A4 qog'ozga rangli chop eting, tutash chiziqdan qirqing, punktirdan buklang ✂️</p><button class="btn" id="mkDl" style="margin-top:12px">📄 PDF faylni yuklab olish</button><button class="btn ghost" id="mkSee2" style="margin-top:10px">Ikkala varaqni ko'rish</button>`;
   const real=ctx.inbox && ctx.gid && !(ctx.gift&&ctx.gift.demo), closeTxt=ctx.next?'Keyingisi ›':'Yopish';
   openSheet(h+(real?`<div class="iv-actions"><button class="btn ghost" id="ivThanks">${ctx.gift&&ctx.gift.thanked?'Rahmat aytildi ✓':'💌 Rahmat'}</button><button class="btn" id="ivClose">${closeTxt}</button></div><button class="rep-link" id="ivRep">Shikoyat qilish</button>`
     :`<button class="btn" id="ivClose" style="margin-top:16px">${closeTxt}</button>`));
@@ -2676,7 +2681,8 @@ function itemView(k,it,ctx){
   if(k==='boyoq'){ const gid=ctx.gid&&!(ctx.gift&&ctx.gift.demo)?ctx.gid:null, fills=bqFills(it,gid);
     bqEditor(document.getElementById('bqEd'),it,fills,f=>{ if(gid){ store.bqf=store.bqf||{}; store.bqf[gid]=f; save(); } });
     document.getElementById('bqPng').onclick=()=>{ sClick(); bqSaveImage(it,fills,()=>itemView(k,it,ctx)); }; }
-  if(k==='maket') document.getElementById('mkDl').onclick=()=>{ sClick(); mkDownload(it); };
+  if(k==='maket'){ document.getElementById('mkDl').onclick=()=>{ sClick(); mkDownload(it); };
+    const sh=()=>{ sClick(); mkPreview(it,{back:()=>itemView(k,it,ctx)}); }; document.querySelector('#sheet .mk-big').onclick=sh; document.getElementById('mkSee2').onclick=sh; }
   document.getElementById('ivClose').onclick=()=>{ sClick(); closeSheet(); if(ctx.next) setTimeout(ctx.next,280); else if(ctx.after) ctx.after(); };
   if(real){
     document.getElementById('ivThanks').onclick=async()=>{ const g=ctx.gift; if(g.thanked) return; sClick();
@@ -3750,6 +3756,31 @@ function mkDownload(it){ const url=mkUrl(it); if(!url) return; const name=mkName
   try{ if(tg && tg.openLink){ tg.openLink(url); return; } }catch(e){}
   window.open(url,'_blank'); }
 
+/* Maketning ikki varag'ini katta ko'rsatish (pdf.js) */
+const PDFJS_SRC='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', PDFJS_WORKER='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let _pdfjsP=null;
+function loadPdfJs(){ if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib); if(_pdfjsP) return _pdfjsP;
+  _pdfjsP=new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src=PDFJS_SRC;
+    sc.onload=()=>{ try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER; res(window.pdfjsLib); }catch(e){ _pdfjsP=null; rej(e); } };
+    sc.onerror=()=>{ _pdfjsP=null; rej(new Error('pdfjs')); }; document.head.appendChild(sc); }); return _pdfjsP; }
+async function mkPreview(it,o){ o=o||{};
+  openSheet(`<h3>${esc(mkName(it))}</h3><p class="gx-hint" style="margin-top:2px">Ikki varaqli fayl: chop etib, qirqib-buklab yasaladi</p>
+    <div class="mk-pages" id="mkPages"><div class="mk-pg"><div class="mk-load" style="${mkBg(it)}"></div><span>Yuklanmoqda…</span></div></div>
+    ${o.pick?`<button class="btn" id="mkPick" style="margin-top:14px">Shuni tanlayman</button>`:''}<button class="btn ghost" id="mkPBack" style="margin-top:10px">‹ Orqaga</button>`);
+  if(o.pick) document.getElementById('mkPick').onclick=()=>{ sClick(); o.pick(); };
+  document.getElementById('mkPBack').onclick=()=>{ sClick(); o.back ? o.back() : closeSheet(); };
+  const host=document.getElementById('mkPages');
+  try{
+    const L=await loadPdfJs(); const doc=await L.getDocument(mkUrl(it)).promise;
+    if(!host.isConnected) return; const W=Math.round(host.clientWidth*Math.min(2.5,Math.max(1.5,window.devicePixelRatio||1))); const pages=[];
+    for(let n=1;n<=doc.numPages;n++){ const pg=await doc.getPage(n); const v0=pg.getViewport({scale:1}); const vp=pg.getViewport({scale:W/v0.width});
+      const c=document.createElement('canvas'); c.width=Math.round(vp.width); c.height=Math.round(vp.height);
+      const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:x,viewport:vp}).promise; if(!host.isConnected) return; pages.push(c); }
+    host.innerHTML=''; pages.forEach((c,i)=>{ const d=document.createElement('div'); d.className='mk-pg'; d.appendChild(c); d.insertAdjacentHTML('beforeend',`<span>${i+1}-varaq</span>`); host.appendChild(d); });
+  }catch(e){ if(host.isConnected) host.innerHTML=`<div class="mk-pg"><div class="mk-load" style="${mkBg(it)}"></div><span>To'liq faylni ochib bo'lmadi, internetni tekshiring</span></div>`; }
+}
+
 /* Bo'yash maydoni: rangni tanlab joyni bosing, ikki barmoq bilan kattalashtiring */
 function bqEditor(host,it,fills,onChange){
   host.innerHTML=`<div class="bq-wrap"><div class="bq-zoom"><div class="bq-pan">${bqSVG(it)}</div></div>
@@ -3814,12 +3845,11 @@ function openMaket(){
   const mode=bqMode(), N=MAKET_NAMES[state.day][mode], ex=state.draft.items.maket;
   let sel=ex&&bqSafe(ex)?ex.i:null;
   const draw=()=>{
-    openSheet(`<h3>Mini maket</h3><p class="gx-hint" style="margin-top:2px">Qog'ozdan yasaladigan mitti maket. Do'stingiz PDF faylni chop etib, qirqib-buklab yasaydi</p>
+    openSheet(`<h3>Mini maket</h3><p class="gx-hint" style="margin-top:2px">Qog'ozdan yasaladigan mitti maket. Bosing — ikkala varag'ini ko'rasiz</p>
       <div class="bq-grid">${N.map((n,i)=>`<button class="bq-th mk-th${i===sel?' sel':''}" data-i="${i}"><div class="im" style="${mkBg({d:state.day,m:mode,i})}"></div><span>${esc(n)}</span></button>`).join('')}</div>
-      <button class="btn" id="mkSave" style="margin-top:14px;${sel==null?'opacity:.45':''}">Saqlash</button>${sel!=null?`<button class="rep-link" id="mkSee">Tanlangan maketni ko'rish (PDF)</button>`:''}${gxDelBtn('maket')}`);
-    document.querySelectorAll('#sheet .mk-th').forEach(b=>b.onclick=()=>{ sClick(); sel=+b.dataset.i; draw(); });
+      <button class="btn" id="mkSave" style="margin-top:14px;${sel==null?'opacity:.45':''}">Saqlash</button>${gxDelBtn('maket')}`);
+    document.querySelectorAll('#sheet .mk-th').forEach(b=>b.onclick=()=>{ sClick(); const i=+b.dataset.i; mkPreview({d:state.day,m:mode,i},{pick:()=>{ sel=i; draw(); }, back:draw}); });
     document.getElementById('mkSave').onclick=()=>{ if(sel==null){ toast('Avval maketni tanlang 🙂'); return; } gxSaved('maket',{d:state.day,m:mode,i:sel,n:N[sel]}); };
-    const see=document.getElementById('mkSee'); if(see) see.onclick=()=>{ sClick(); mkDownload({d:state.day,m:mode,i:sel}); };
     gxBindDel('maket'); };
   draw();
 }
