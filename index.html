@@ -229,6 +229,13 @@
   .gtype .chk{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--white);display:none;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
   .gtype.done .chk{display:flex}
   .gtype.soon{opacity:.55}
+  /* ixcham: 10 ta tur bitta ekranga, 2 ustun × 5 qator */
+  .gift-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gtype span{min-width:0}
+  .gtype{flex-direction:row;justify-content:flex-start;padding:8px 8px 8px 6px;gap:6px;border-radius:24px;min-height:clamp(84px, calc((var(--tg-viewport-stable-height, 100vh) - 340px) / 5), 150px)}
+  .gtype svg{width:62px;max-width:62px;height:66px;flex-shrink:0}
+  .gtype span{font-size:15px;line-height:1.15;text-align:left}
+  .gtype .chk{top:6px;right:6px;width:20px;height:20px;font-size:12px}
 
   /* 09 Maktub */
   .tools{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -564,8 +571,8 @@
   .bq-pal::-webkit-scrollbar{display:none}
   .bq-pal button{border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(59,46,44,.18)}
   .bq-pal button.sel{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--ink)}
-  .bq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-  .bq-th{background:#fff;border-radius:16px;padding:6px 6px 8px;font-size:12.5px;line-height:1.2;color:var(--ink);display:flex;flex-direction:column;gap:5px;align-items:center;transition:transform .15s}
+  .bq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+  .bq-th{background:#fff;border-radius:18px;padding:8px 8px 10px;font-size:14.5px;line-height:1.2;color:var(--ink);display:flex;flex-direction:column;gap:5px;align-items:center;transition:transform .15s}
   .bq-th svg{width:100%;height:auto;aspect-ratio:3/4;display:block;border-radius:8px}
   .bq-th.sel{box-shadow:0 0 0 2.5px var(--accent)}
   .bq-th:active{transform:scale(.96)}
@@ -578,6 +585,33 @@
   .mk-pg canvas{width:100%;height:auto;display:block;border-radius:12px;background:#fff;box-shadow:0 3px 14px rgba(59,46,44,.12)}
   .mk-load{width:100%;aspect-ratio:210/297;border-radius:12px;background-color:#fff;background-repeat:no-repeat;background-size:1000% 100%;box-shadow:0 3px 14px rgba(59,46,44,.12)}
   .mk-big{cursor:pointer}
+  .sw-box{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px;padding:10px;border-radius:20px;background:#F7D3DB}
+  .sw-slot{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:#C98C9A;font-size:20px;border:2px dashed #E9AFBD}
+  .sw-slot.full{background:#fff;border:none;padding:2px}
+  .sw-slot svg{width:100%;height:100%}
+  .sw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .sw-it{background:#fff;border-radius:16px;padding:4px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;color:var(--ink);transition:transform .15s}
+  .sw-it:active{transform:scale(.95)} .sw-it svg{width:100%;height:auto;aspect-ratio:160/140}
+  .sw-prev{background:#fff;border-radius:22px;margin:6px 0 12px}
+  .sw-prev svg{width:100%;height:auto;display:block}
+  .sw-tabs .ctab{padding:8px 13px;font-size:14.5px}
+  .sw-row6,.sw-row7,.sw-row4{display:grid;gap:6px}
+  .sw-row6{grid-template-columns:repeat(6,1fr)} .sw-row7{grid-template-columns:repeat(7,1fr)} .sw-row4{grid-template-columns:repeat(4,1fr)}
+  .sw-sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:var(--ink)}
+  .sw-sw i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(91,58,46,.25)}
+  .sw-sw.sel i{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--ink)}
+  .sw-tops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .sw-top{background:#fff;border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:var(--ink)}
+  .sw-top svg{width:44px;height:44px}
+  .sw-top.sel{box-shadow:0 0 0 2.5px var(--accent)}
+  .sw-opt{background:#fff;border-radius:14px;padding:12px 4px;font-size:13px;color:var(--ink)}
+  .sw-opt.sel{background:var(--accent);color:#fff}
+  .sw-in{width:100%;border:none;outline:none;background:#fff;border-radius:14px;padding:13px 14px;font-size:17px;font-family:inherit;color:var(--ink)}
+  .sw-recv{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .sw-card{background:#fff;border-radius:22px;padding:4px 4px 10px;display:flex;flex-direction:column;align-items:center;font-size:15px;color:var(--ink)}
+  .sw-card svg{width:100%;height:auto;display:block}
+  .bq-mini.sw-mini{width:58px;height:52px;background:#fff} .sw-mini svg{width:100%;height:100%}
+  .bq-view svg{width:100%;height:100%;display:block}
   .bq-out{width:100%;border-radius:16px;display:block;margin-top:6px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
   .cg-s{font-size:13.5px;color:var(--muted)}
   .can-link{display:block;margin:14px auto 6px;color:var(--accent);font-weight:600;font-size:14.5px;background:rgba(255,255,255,.7);border-radius:999px;padding:7px 14px}
@@ -1910,7 +1944,8 @@ function GIFT_TYPES(){ const vn=voucherName(), vt=isHayit()?'HAYITLIK':state.day
   return `<svg viewBox="0 0 120 92"><path d="M60 72 L57 90 M60 72 L60 90 M60 72 L63 90" stroke="#5E8C4C" stroke-width="2" stroke-linecap="round"/><path d="M57 72 L36 38 Q60 30 84 38 L63 72Z" fill="#D9BC92" stroke="#6B4A32" stroke-width="1.4" stroke-linejoin="round"/>${P.map(([x,y])=>`<path d="M60 72 Q${(60+x)/2} ${y+22} ${x} ${y+4}" stroke="#5E8C4C" stroke-width="1.8" fill="none"/>`).join('')}${P.map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(1.05)">${FLOWER_S[L[i]]()}</g>`).join('')}<path d="M56 74 L40 48 Q50 54 60 52 Q70 54 80 48 L64 74Z" fill="#E8D0A8" stroke="#6B4A32" stroke-width="1.4" stroke-linejoin="round"/><path d="M60 72 C54 66 48 68 52 74 C55 76 58 74 60 72 C66 66 72 68 68 74 C65 76 62 74 60 72Z" fill="#7DB56F" stroke="#6B4A32" stroke-width="1.1"/><circle cx="60" cy="72" r="2.2" fill="#5E9B5A"/></svg>`; })()}`},
   {id:'wish', name:'Istaklar', short:'istak', bg:'#E3D3DE', ink:'#4A2E3E', svg:`<svg viewBox="0 0 120 92"><path d="M48 18 Q60 8 72 18 Z" fill="#C7A3BC"/><path d="M44 20 Q30 50 40 76 Q60 88 80 76 Q90 50 76 20 Z" fill="#B08CA6"/><path d="M46 22 Q60 34 74 22" stroke="#F4EAF0" stroke-width="2" fill="none"/><circle cx="44" cy="44" r="3" fill="#F4EAF0"/><circle cx="76" cy="44" r="3" fill="#F4EAF0"/><path d="M46 22 Q42 34 44 44 M74 22 Q78 34 76 44" stroke="#F4EAF0" stroke-width="1.6" fill="none"/><rect x="52" y="54" width="16" height="12" rx="2" fill="#E1A473"/><rect x="58" y="54" width="4" height="12" fill="#FFF6EC"/></svg>`},
   {id:'tg', name:"Telegram sovg'asi", short:"Telegram sovg'asi", bg:'#D5DCEC', ink:'#2B3E6B', svg:`<svg viewBox="0 0 120 92"><path d="M30 24 L44 18 V74 L30 70 Z M90 24 L76 18 V74 L90 70 Z" fill="#E3B65A"/><ellipse cx="60" cy="46" rx="20" ry="30" fill="#2E4A7A" stroke="#B9874E" stroke-width="5"/><path d="M60 16 V76 M40 46 H80" stroke="#B9874E" stroke-width="2.4"/><circle cx="52" cy="34" r="1.6" fill="#F5D36B"/><circle cx="68" cy="30" r="1.6" fill="#F5D36B"/><circle cx="50" cy="56" r="1.6" fill="#F5D36B"/><circle cx="70" cy="58" r="1.6" fill="#F5D36B"/><rect x="34" y="78" width="52" height="5" rx="2.5" fill="#B9874E"/></svg>`},
-  {id:'cake', name:'Tort', short:'tort', bg:'#F2D9DE', ink:'#7A2E3A', svg:`<svg viewBox="0 0 120 92"><path d="M60 22 c-9 -12 -22 -6 -11 0z M60 22 c9 -12 22 -6 11 0z" fill="#FFF6EC" stroke="#EADFC8"/><rect x="30" y="22" width="60" height="12" rx="3" fill="#EDB1BE"/><rect x="34" y="32" width="52" height="48" rx="3" fill="#F3C4CE"/><rect x="57" y="22" width="7" height="58" fill="#FFF6EC"/><rect x="38" y="46" width="16" height="9" rx="2" fill="#FFF6EC"/><text x="46" y="52.5" text-anchor="middle" font-size="5" fill="#B06070" font-family="Fredoka,sans-serif">TORT</text></svg>`},
+  {id:'sweets', name:'Shirinliklar', short:'shirinliklar', bg:'#F2D9DE', ink:'#7A2E3A', svg:`${swIcon()}`},
+  {id:'cake', hidden:true, name:'Tort', short:'tort', bg:'#F2D9DE', ink:'#7A2E3A', svg:`<svg viewBox="0 0 120 92"><path d="M60 22 c-9 -12 -22 -6 -11 0z M60 22 c9 -12 22 -6 11 0z" fill="#FFF6EC" stroke="#EADFC8"/><rect x="30" y="22" width="60" height="12" rx="3" fill="#EDB1BE"/><rect x="34" y="32" width="52" height="48" rx="3" fill="#F3C4CE"/><rect x="57" y="22" width="7" height="58" fill="#FFF6EC"/><rect x="38" y="46" width="16" height="9" rx="2" fill="#FFF6EC"/><text x="46" y="52.5" text-anchor="middle" font-size="5" fill="#B06070" font-family="Fredoka,sans-serif">TORT</text></svg>`},
   {id:'boyoq', name:"Bo'yoq varag'i", short:"bo'yoq varag'i", bg:'#F4E3C4', ink:'#6B4A12', svg:`<svg viewBox="0 0 120 92"><g transform="rotate(-7 50 44)"><rect x="24" y="8" width="54" height="72" rx="3" fill="#FFFDF8"/><g stroke="#3B2E2C" stroke-width="1.5" stroke-linejoin="round">${[0,1,2,3,4].map(i=>{const a=i*72*Math.PI/180;return `<ellipse cx="${51+9*Math.sin(a)}" cy="${34-9*Math.cos(a)}" rx="5.5" ry="8" transform="rotate(${i*72} ${51+9*Math.sin(a)} ${34-9*Math.cos(a)})" fill="${['#F4A3B4','#FFFDF8','#F7CDB0','#FFFDF8','#F4A3B4'][i]}"/>`}).join('')}<circle cx="51" cy="34" r="4.5" fill="#FFD66B"/><path d="M51 44 V70" fill="none"/><path d="M51 60 Q40 52 36 58 Q42 64 51 62Z" fill="#B6D99A"/></g></g><g transform="translate(80 18) rotate(16)"><rect width="8" height="46" rx="2" fill="#7DA1C4"/><path d="M0 46 L4 55 L8 46Z" fill="#C9E0F2"/></g><g transform="translate(92 22) rotate(26)"><rect width="8" height="40" rx="2" fill="#E3B65A"/><path d="M0 40 L4 49 L8 40Z" fill="#F6E7C1"/></g></svg>`},
   {id:'maket', name:'Mini maket', short:'mini maket', bg:'#D8E4DD', ink:'#2C4A3E', svg:`<svg viewBox="0 0 120 92"><path d="M24 80 V46 L46 26 L68 46 V80Z" fill="#FFF8EC"/><path d="M68 46 L94 36 V72 L68 80Z" fill="#E6D3B4"/><path d="M46 26 L72 16 L94 36 L68 46Z" fill="#D98A78"/><path d="M40 31 L46 26 L68 46" fill="none" stroke="#B5675A" stroke-width="1.4"/><rect x="38" y="58" width="14" height="22" rx="2" fill="#7FA89E"/><rect x="74" y="50" width="12" height="10" rx="1.5" fill="#C9E0F2"/><path d="M68 46 V80 M24 46 H68" stroke="#9C7A55" stroke-width="1.3" stroke-dasharray="3 2.4" fill="none"/><g transform="translate(96 66) rotate(-30)"><circle cx="-6" cy="10" r="4.4" fill="none" stroke="#3B2E2C" stroke-width="2.2"/><circle cx="6" cy="10" r="4.4" fill="none" stroke="#3B2E2C" stroke-width="2.2"/><path d="M-4 6 L3 -12 M4 6 L-3 -12" stroke="#8E8C93" stroke-width="2.4" stroke-linecap="round"/></g></svg>`}
   ]; }
@@ -1919,7 +1954,7 @@ function giftTitle(items){ const T=GIFT_TYPES(), names=Object.keys(items).map(k=
 function renderGiftGrid(){
   const f=curFriend(); document.getElementById('gtTitle').textContent=`${f.name}ga sovg'a`;
   const grid=document.getElementById('giftGrid'); grid.innerHTML='';
-  GIFT_TYPES().forEach(t=>{ const b=document.createElement('button'); b.className='gtype'+(state.draft.items[t.id]?' done':''); b.style.background=t.bg;
+  GIFT_TYPES().forEach(t=>{ if(t.hidden) return; const b=document.createElement('button'); b.className='gtype'+(state.draft.items[t.id]?' done':''); b.style.background=t.bg; b.dataset.k=t.id;
     b.innerHTML=`<span class="chk">✓</span>${t.svg}<span style="color:${t.ink}">${t.name}</span>`;
     b.onclick=()=>{ sClick();
       if(t.id==='letter'){ openLetter(); return; }
@@ -2672,6 +2707,7 @@ function itemView(k,it,ctx){
   if(k==='voucher') h+=voucherCard(it,ctx.to,ctx.from)+`<p class="gx-hint">${it.kind==='hand'?"Bu va'dani eslatib qo'yishingiz mumkin 🙂":it.how==='narsa'?`Nima olishni o'zingiz tanlaysiz, ${esc(ctx.from)} olib beradi`:`${esc(ctx.from)} bu summani sizga beradi`}</p>`;
   if(k==='wish') h+=`<div class="big-ic"><div class="ic" style="background:${(WISH_ICONS[it.icon]||WISH_ICONS.sovga).bg}">${wishIcon(it.icon)}</div></div><div class="gift-line">${esc(it.name)}</div>${it.note?`<p class="gx-hint">"${esc(it.note)}"</p>`:''}<p class="gx-hint">${esc(ctx.from)} istaklaringizdan shuni olib beradi</p>`;
   if(k==='tg') h+=`<div class="big-ic">${it.kind==='stars'?starSVG:premSVG}</div><div class="gift-line">${itemLine(k,it)}</div><p class="gx-hint">${esc(ctx.from)} buni sizga Telegram orqali yuboradi</p>`;
+  if(k==='sweets') h+=`<div class="sw-recv">${swtList(it).map(o=>`<div class="sw-card">${SWEETS.render(o)}<span>${SWEETS.SW[o.k].n}</span></div>`).join('')}</div>`;
   if(k==='boyoq') h+=`<p class="gx-hint" style="margin-top:0">${esc(bqName(it))} · rangni tanlab, joyni bosing</p><div id="bqEd"></div><button class="btn ghost" id="bqPng" style="margin-top:10px">🖼 Rasm qilib saqlash</button>`;
   if(k==='maket') h+=`<div class="mk-big" style="${mkBg(it)}"></div><div class="gift-line">${esc(mkName(it))}</div><p class="gx-hint">${esc(ctx.from)} sizga qog'ozdan yasaladigan mitti maket yubordi. A4 qog'ozga rangli chop eting, tutash chiziqdan qirqing, punktirdan buklang ✂️</p><button class="btn" id="mkDl" style="margin-top:12px">📄 PDF faylni yuklab olish</button><button class="btn ghost" id="mkSee2" style="margin-top:10px">Ikkala varaqni ko'rish</button>`;
   const real=ctx.inbox && ctx.gid && !(ctx.gift&&ctx.gift.demo), closeTxt=ctx.next?'Keyingisi ›':'Yopish';
@@ -3136,7 +3172,7 @@ renderGiftGrid=function(){
   const sv=state.sending; state.sending=true; document.querySelectorAll('#scr-gifttype [data-pill]').forEach(fillPill); state.sending=sv;
   const grid=document.getElementById('giftGrid'), btns=[...grid.children], T=GIFT_TYPES();
   grid.innerHTML='';
-  GUEST_ORDER.forEach(k=>{ const i=T.findIndex(t=>t.id===k), b=btns[i], C=COLLECT[k]; if(!b) return;
+  GUEST_ORDER.forEach(k=>{ const b=btns.find(x=>x.dataset.k===k), C=COLLECT[k]; if(!b) return;
     b.style.background=C.bg; b.innerHTML=`<span class="chk">✓</span>${C.svg}<span style="color:${C.ink}">${k==='voucher'&&isHayit()?'Hayitliklar':k==='voucher'&&state.day==='wedding'?'Pul hadyalari':GUEST_NAMES[k]}</span>`; grid.appendChild(b); });
   document.getElementById('gtNext').textContent=`Yuborish (${Object.keys(state.draft.items).length})`;
 };
@@ -3186,7 +3222,7 @@ renderKinds=function(){
   document.querySelector('#scr-kinds h1').innerHTML = gs ? `<span class="kb">${miniBike(yearGifts()[0]?.bike||'#7DA1C4')}</span>Sovg'alaringiz ochildi!` : "Sovg'alaringiz yetib keldi!";
   document.getElementById('kSub').textContent = gs ? `${dt?dt+' · ':''}${total} ta sovg'a` : `${day.emoji} ${day.name}${dt?' · '+dt:''} · ${total} ta sovg'a`;
   const T=GIFT_TYPES(), grid=document.getElementById('kGrid');
-  const keys = gs ? GUEST_ORDER.filter(k=>(P[k]||[]).length) : GUEST_ORDER;
+  const ORD=(P.cake||[]).length?[...GUEST_ORDER,'cake']:GUEST_ORDER; const keys = gs ? ORD.filter(k=>(P[k]||[]).length) : ORD;
   grid.innerHTML=keys.map(k=>{ const n=(P[k]||[]).length;
     if(gs){ const t=T.find(x=>x.id===k); return `<button class="kcard" data-k="${k}" style="background:${t.bg}">${n?`<span class="kn" style="color:${t.ink}">${n}</span>`:''}${t.svg}<span style="color:${t.ink}">${t.name}</span></button>`; }
     const C=COLLECT[k], name=k==='voucher'?(isHayit()?'Hayitliklar':state.day==='wedding'?'Pul hadyalari':'Vaucherlar'):C.n;
@@ -3208,11 +3244,11 @@ function flowerCols(list){ return (list||[]).map(id=>FL_COL[id]||'#E3B65A'); }
 renderKind=function(){
   const k=state.kind, gs=giveStyle(), C=COLLECT[k], T=GIFT_TYPES().find(t=>t.id===k), L=(kindPool()[k]||[]);
   const seenN=L.filter(x=>x.g.seen&&x.g.seen[k]).length, n=L.length;
-  const title = k==='voucher'?(isHayit()?'Hayitliklar':state.day==='wedding'?'Pul hadyalari':'Vaucherlar') : gs ? ({letter:'Tilaklar',voice:'Ovozli tabriklar',warm:"Iliq so'zlar",flowers:'Gullar',wish:'Istaklar',tg:"Telegram sovg'alari",cake:'Tortlar',boyoq:"Bo'yoq varaqlari",maket:'Mini maketlar'})[k] : ({letter:'Tilaklar',voice:'Ovozli tabriklar',warm:"Iliq so'zlar",flowers:'Gullar',wish:'Istaklar',tg:"Telegram sovg'alari",cake:'Tortlar',boyoq:"Bo'yoq varaqlari",maket:'Mini maketlar'})[k];
+  const title = k==='voucher'?(isHayit()?'Hayitliklar':state.day==='wedding'?'Pul hadyalari':'Vaucherlar') : gs ? ({letter:'Tilaklar',voice:'Ovozli tabriklar',warm:"Iliq so'zlar",flowers:'Gullar',wish:'Istaklar',tg:"Telegram sovg'alari",cake:'Tortlar',sweets:'Shirinliklar',boyoq:"Bo'yoq varaqlari",maket:'Mini maketlar'})[k] : ({letter:'Tilaklar',voice:'Ovozli tabriklar',warm:"Iliq so'zlar",flowers:'Gullar',wish:'Istaklar',tg:"Telegram sovg'alari",cake:'Tortlar',sweets:'Shirinliklar',boyoq:"Bo'yoq varaqlari",maket:'Mini maketlar'})[k];
   document.getElementById('kdTitle').textContent=title;
   document.getElementById('kdSub').textContent = gs ? GIVE_SUB[k](n) : ({
     letter:`${n} ta maktub · ${seenN} tasi o'qildi`, voucher:`Hamyoningizda ${n} ta chipta`, voice:`${n} ta kasseta`, warm:`${n} ta shishacha`,
-    flowers:`${n} ta guldasta`, wish:`${n} ta istagingiz amalga oshmoqda`, tg:`${n} ta · yulduzli qutidan`, cake:`${n} ta · qandolat vitrinasidan`, boyoq:`${n} ta varaq · rangli qalamlar qutisidan`, maket:`${n} ta maket · papkadan`})[k];
+    flowers:`${n} ta guldasta`, wish:`${n} ta istagingiz amalga oshmoqda`, tg:`${n} ta · yulduzli qutidan`, cake:`${n} ta · qandolat vitrinasidan`, sweets:`${n} ta · shirinliklar vitrinasidan`, boyoq:`${n} ta varaq · rangli qalamlar qutisidan`, maket:`${n} ta maket · papkadan`})[k];
   const scr=document.getElementById('scr-kind'); scr.style.background = gs ? GIVE_BG[k] : mixWhite(C.bg,.45);
   const pill=document.getElementById('kdPill'), hero=document.getElementById('kdHero');
   const heroOn = !gs && (k==='tg'||k==='cake');
@@ -3233,6 +3269,7 @@ renderKind=function(){
     else if(k==='flowers'){ icon=coneSVG(flowerCols(it.list)); name=gs?name:`<h5 class="hand-tag">${esc(g.from)}</h5>`; sub=`${(it.list||[]).length} ta gul${yr}`; }
     else if(k==='wish'){ icon=`<div class="bi-ic" style="background:${(WISH_ICONS[it.icon]||WISH_ICONS.sovga).bg}">${wishIcon(it.icon)}</div>`; name=`<h5>${esc(it.name)}</h5>`; sub=gs?`${esc(g.from)}dan`:`${esc(g.from)} olib keldi${yr}`; }
     else if(k==='tg'){ icon=tgWin; name=`<h5>${it.kind==='stars'?`⭐ ${money(it.n)} Stars`:`💎 Telegram Premium · ${it.n} oy`}</h5>`; sub=`${esc(g.from)}dan${yr}`; }
+    else if(k==='sweets'){ const L=swtList(it); icon=`<span class="bq-mini sw-mini">${L[0]?SWEETS.small(L[0]):''}</span>`; name=`<h5>${esc(g.from)}dan shirinliklar</h5>`; sub=`${esc(swtNames(it))}${yr}`; }
     else if(k==='boyoq'){ icon=`<span class="bq-mini">${bqSVG(it,bqFills(it,g.id))}</span>`; sub=`${esc(bqName(it))}${yr}`; }
     else if(k==='maket'){ icon=`<span class="bq-mini" style="${mkBg(it)};background-size:1000% 100%"></span>`; sub=`${esc(mkName(it))}${yr}`; }
     else if(k==='cake'){ icon=miniCake(it.cream&&it.cream[0]||'#F4C6CF'); name=`<h5>${esc(g.from)}dan tort</h5>`; sub=`${it.tiers||1} qavat${it.top&&it.top.text?` · "${esc(String(it.top.text))}"`:''}${yr}`; }
@@ -3265,7 +3302,7 @@ itemView=function(k,it,ctx){
   _itemView0(k,it,ctx);
   if(!(ctx.inbox && ctx.gid && !(ctx.gift&&ctx.gift.demo))) return;
   // 16, 19, 24: "Javob berish" va "Rahmat"
-  const h3=document.querySelector('#sheet h3'); if(h3 && (k==='letter'||k==='cake')) h3.textContent=`${ctx.from}dan ${k==='letter'?'maktub':'tort'}`;
+  const h3=document.querySelector('#sheet h3'); if(h3 && (k==='letter'||k==='cake'||k==='sweets')) h3.textContent=`${ctx.from}dan ${k==='letter'?'maktub':k==='sweets'?'shirinliklar':'tort'}`;
   const row=document.querySelector('#sheet .iv-actions'); if(!row) return;
   const th=document.getElementById('ivThanks'), cl=document.getElementById('ivClose');
   const rep=document.createElement('button'); rep.className='btn ghost'; rep.innerHTML='💬 Javob berish'; rep.onclick=()=>{ sClick(); replyTo(ctx.from); };
@@ -3588,7 +3625,7 @@ const COL_RANDOM=[
 {n:"Deraza tokchasi",s:()=>page(R(30,30,240,260,8)+R(46,46,208,228,4)+L('M150 46 V274 M46 160 H254',3)+cloud(110,110,.8)+C(210,90,18)+R(20,290,260,20,6)+R(60,250,40,40,6)+L('M80 250 V214',2)+flower(80,206,14)+leaf(80,236,16,-30)+R(180,250,50,40,6)+P('M180 250 Q205 200 230 250Z')+P('M20 30 Q60 120 30 290 H50 Q80 140 60 30Z')+P('M280 30 Q240 120 270 290 H250 Q220 140 240 30Z'))},
 {n:"Soyabon",s:()=>page(R(0,0,300,400)+P('M30 200 Q150 40 270 200 Q240 180 210 200 Q180 180 150 200 Q120 180 90 200 Q60 180 30 200Z')+L('M150 80 V200 M150 80 Q110 110 90 200 M150 80 Q190 110 210 200',1.8)+L('M150 200 V330 Q150 350 130 350 Q114 350 114 334',5)+rep(8,i=>P(`M${30+i*34} ${240+(i%3)*40} q4 10 0 14 q-4 -4 0 -14Z`))+cloud(80,40,.9))},
 {n:"Mayoq",s:()=>page(R(0,0,300,300)+P('M120 300 L130 110 H170 L180 300Z')+L('M126 170 H174 M124 230 H176',8)+R(124,80,52,30,4)+P('M118 80 L150 50 L182 80Z')+P('M176 90 L280 60 V120Z')+R(0,300,300,100)+P('M0 320 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V400 H0Z')+cloud(60,60,.9))},
-{n:"Plastinka",s:()=>page(C(150,190,110)+C(150,190,80)+C(150,190,50)+C(150,190,26)+C(150,190,5)+P('M150 300 Q160 340 200 350','fill="none"')+rep(3,i=>{const x=60+i*80;return E(x,360,12,9,`transform="rotate(-20 ${x} 360)"`)+R(x+9,300,5,60,2)+P(`M${x+14} 300 q20 6 16 26 q-6 -14 -16 -12z`);})+star(40,50,10)+star(260,50,10))},
+{n:"London",s:()=>page(R(0,350,300,50)+cloud(80,92,1)+cloud(262,74,.85)+P('M118 350 V170 H182 V350Z')+R(124,110,52,60)+P('M124 110 L150 52 L176 110Z')+R(147,38,6,16,2)+C(150,140,20)+C(150,140,3)+L('M150 140 V126 M150 140 L160 146',1.8)+rep(3,i=>R(130,186+i*48,14,28,7)+R(156,186+i*48,14,28,7))+P('M10 350 V252 L42 222 L74 252 V350Z')+R(24,268,16,20,2)+R(46,268,16,20,2)+R(32,312,20,38,9)+P('M74 350 V284 L96 264 L114 284 V350Z')+R(84,298,20,18,2)+R(84,326,20,24,2)+R(250,288,4,62)+C(252,282,8)+R(190,292,104,52,9)+R(190,328,104,7)+rep(4,i=>R(197+i*24,300,18,18,3))+C(212,346,9)+C(272,346,9)+C(212,346,3)+C(272,346,3))},
 {n:"Chamadon",s:()=>page(R(50,150,200,190,16)+P('M110 150 V110 Q110 96 124 96 H176 Q190 96 190 110 V150')+R(130,110,40,40,6,'fill="none"')+L('M100 150 V340 M200 150 V340',4)+C(80,350,12)+C(220,350,12)+R(130,220,40,40,8)+rep(3,i=>star(60+i*90,70,9)))},
 {n:"Kamera va rasmlar",s:()=>page(R(60,160,180,120,16)+R(100,136,60,30,6)+C(150,220,44)+C(150,220,28)+R(196,176,26,16,4)+G('rotate(-12 70 340)',R(30,300,80,90,4)+R(38,308,64,60))+G('rotate(10 230 340)',R(190,300,80,90,4)+R(198,308,64,60))+star(150,70,12))},
 {n:"Quyosh va bulutlar",s:()=>page(R(0,0,300,400)+C(150,160,60)+rep(12,i=>P('M150 80 L160 60 L140 60Z',`transform="rotate(${i*30} 150 160)"`))+cloud(110,280,1.6)+cloud(270,240,1)+cloud(70,80,.9)+rep(5,i=>R(20+i*60,350,30,30,15)))}
@@ -3732,7 +3769,7 @@ const COL_ALL={birthday:COL_BIRTHDAY.concat(NEW.birthday),ramazon:COL_RAMAZON.co
 const COL_FOR=(day,mode)=>mode==='give'?COL_ALL[day].slice(10,20):COL_ALL[day].slice(0,10);
 return {COL_ALL,PALETTE,COL_FOR};})();
 
-const MAKET_NAMES={"birthday": {"give": ["Havo shari", "Mitti kutubxona", "Ochiladigan xat", "Mitti choy qutichasi", "Atir idishi", "Yomg'irli ko'cha", "Mitti sumka", "Kichik qahvaxona", "Cho'ntak soati", "London soati"], "collect": ["Fotoaparat", "Radio", "Choynak piyola dasturxon", "Gul do'koni", "Dengiz bo'yidagi uy", "Temiryo'l bekati", "Tikuv mashinasi", "Grammofon", "Kalit va qulfli eshik", "Muzey"]}, "random": {"give": ["London shahri", "Mini pianino", "Xazina sandiq", "Shamdon", "Globus", "Durbin", "Qorli qishloq", "Paris", "Fonus", "Gulli buket"], "collect": ["Durbin", "Tort bo'lagi", "Kofe stakani", "Mini non savat", "Muzqaymoq", "Bulutlardagi shahar", "Suv osti shahri", "Dorixona", "Qasr", "Yulduzli osmon"]}, "ramazon": {"give": ["Choyxona", "Shirinlik do'koni", "Fonus", "Shamdon", "Choynak va piyola", "Xurmo savati", "Pochta qutisi", "Paypoqlar", "Gumbazli uy", "Samarqand kechasi"], "collect": ["Nonvoyxona", "Soat do'koni", "Grammofon", "Radio", "Xazina sandiq", "Ochiq chamadon", "Mayoq", "Tegirmon", "Sovg'a qutisi", "Kechki bog'"]}, "qurbon": {"give": ["Ziravor do'koni", "Meva do'koni", "Qishloq hovlisi", "Velosiped", "Ko'za", "Tikuv mashinasi", "Mini pianino", "Tort bo'lagi", "Fotoaparat", "Globus"], "collect": ["O'yinchoq do'koni", "Gul do'koni", "Tog' qishlog'i", "Yelkanli kema", "Durbin", "Muzey", "Temiryo'l bekati", "Kalit va qulfli eshik", "Dengiz bo'yidagi uy", "Qasr"]}, "graduation": {"give": ["Kitob do'koni", "Kanselyariya do'koni", "Bitiruv qalpog'i", "Kubok", "Ryukzak", "Stol chirog'i", "Qalamdon", "Pochta qutisi", "Bitiruv kechasi", "Teleskop"], "collect": ["Muzqaymoq do'koni", "Musiqa do'koni", "Yozuv stoli", "Kofe stakani", "Ochiq chamadon", "Mayoq", "Tegirmon", "Sovg'a qutisi", "Yulduzli osmon", "Bulutlardagi shahar"]}, "wedding": {"give": ["To'y torti", "Uzuk qutichasi", "Gulli arka", "To'y mashinasi", "Taklifnoma konverti", "Libos do'koni", "Qo'ng'iroqlar", "Sep sandig'i", "Gulli buket", "To'y bog'i"], "collect": ["Atir do'koni", "Qahvaxona", "Oyna stoli", "Fotoramkalar", "Musiqa qutisi", "Parij", "Velosiped", "Paypoqlar", "Yelkanli kema", "Gulli bog'"]}};
+const MAKET_NAMES={"birthday": {"give": ["Havo shari", "Mitti kutubxona", "Ochiladigan xat", "Mitti choy qutichasi", "Atir idishi", "Yomg'irli ko'cha", "Mitti sumka", "Kichik qahvaxona", "Cho'ntak soati", "London soati"], "collect": ["Fotoaparat", "Radio", "Choynak piyola dasturxon", "Gul do'koni", "Dengiz bo'yidagi uy", "Temiryo'l bekati", "Tikuv mashinasi", "Grammofon", "Kalit va qulfli eshik", "Muzey"]}, "random": {"give": ["London shahri", "Mini pianino", "Xazina sandiq", "Shamdon", "Musiqa qutisi", "Durbin", "Qorli qishloq", "Paris", "Fonus", "Gulli buket"], "collect": ["Durbin", "Tort bo'lagi", "Kofe stakani", "Mini non savat", "Muzqaymoq", "Bulutlardagi shahar", "Suv osti shahri", "Dorixona", "Qasr", "Yulduzli osmon"]}, "ramazon": {"give": ["Choyxona", "Shirinlik do'koni", "Fonus", "Shamdon", "Choynak va piyola", "Xurmo savati", "Pochta qutisi", "Paypoqlar", "Gumbazli uy", "Samarqand kechasi"], "collect": ["Nonvoyxona", "Soat do'koni", "Grammofon", "Radio", "Xazina sandiq", "Ochiq chamadon", "Mayoq", "Tegirmon", "Sovg'a qutisi", "Kechki bog'"]}, "qurbon": {"give": ["Ziravor do'koni", "Meva do'koni", "Qishloq hovlisi", "Velosiped", "Ko'za", "Tikuv mashinasi", "Mini pianino", "Tort bo'lagi", "Fotoaparat", "Globus"], "collect": ["O'yinchoq do'koni", "Gul do'koni", "Tog' qishlog'i", "Yelkanli kema", "Durbin", "Muzey", "Temiryo'l bekati", "Kalit va qulfli eshik", "Dengiz bo'yidagi uy", "Qasr"]}, "graduation": {"give": ["Kitob do'koni", "Kanselyariya do'koni", "Bitiruv qalpog'i", "Kubok", "Ryukzak", "Stol chirog'i", "Qalamdon", "Pochta qutisi", "Bitiruv kechasi", "Teleskop"], "collect": ["Muzqaymoq do'koni", "Musiqa do'koni", "Yozuv stoli", "Kofe stakani", "Ochiq chamadon", "Mayoq", "Tegirmon", "Sovg'a qutisi", "Yulduzli osmon", "Bulutlardagi shahar"]}, "wedding": {"give": ["To'y torti", "Uzuk qutichasi", "Gulli arka", "To'y mashinasi", "Taklifnoma konverti", "Libos do'koni", "Qo'ng'iroqlar", "Sep sandig'i", "Gulli buket", "To'y bog'i"], "collect": ["Atir do'koni", "Qahvaxona", "Oyna stoli", "Fotoramkalar", "Musiqa qutisi", "Parij", "Velosiped", "Paypoqlar", "Yelkanli kema", "Gulli bog'"]}};
 
 /* =========================================================
    BO'YOQ VARAG'I va MINI MAKET (sovg'a turlari)
@@ -3744,7 +3781,7 @@ function bqSafe(it){ if(!it) return null; const d=String(it.d||''), m=String(it.
   if(!BOYOQ.COL_ALL[d] || !MAKET_NAMES[d] || !BQ_MODES.includes(m) || !Number.isInteger(i) || i<0 || i>9) return null; return {d,m,i}; }
 function bqPage(it){ const s=bqSafe(it); return s ? BOYOQ.COL_FOR(s.d,s.m)[s.i] : null; }
 function bqName(it){ const p=bqPage(it); return p ? p.n : "Bo'yoq varag'i"; }
-function bqFills(it,gid){ const f={}, src=[it&&it.f, gid&&store.bqf&&store.bqf[gid]];
+function bqFills(it,gid){ const f={}, src=[gid&&store.bqf&&store.bqf[gid]];
   src.forEach(o=>{ if(o&&typeof o==='object') Object.keys(o).forEach(k=>{ const v=o[k]; if(Number.isInteger(v)&&v>=0&&v<BQ_PAL.length&&/^\d+$/.test(k)) f[k]=v; }); }); return f; }
 function bqSVG(it,fills){ const p=bqPage(it); if(!p) return ''; const s=p.s(); if(!fills) return s; let n=-1;
   return s.replace(/<(rect|circle|ellipse|path|polygon) class="r"/g,(m,t)=>{ n++; const c=fills[n]; return c!=null&&BQ_PAL[c]?`<${t} style="fill:${BQ_PAL[c]}" class="r"`:m; }); }
@@ -3826,19 +3863,18 @@ async function bqSaveImage(it,fills,backFn){
 /* --- Berish: bo'yoq varag'ini tanlash (xohlasa o'zi bo'yaydi) --- */
 function openBoyoq(){
   const mode=bqMode(), L=BOYOQ.COL_FOR(state.day,mode), ex=state.draft.items.boyoq;
-  let sel=ex&&bqSafe(ex)?ex.i:null, fills=ex?bqFills(ex):{};
+  const sel=ex&&bqSafe(ex)?ex.i:null;
   const pick=()=>{
-    openSheet(`<h3>Bo'yoq varag'i</h3><p class="gx-hint" style="margin-top:2px">Bittasini tanlang. Xohlasangiz, o'zingiz bo'yab yuborasiz</p>
-      <div class="bq-grid">${L.map((p,i)=>`<button class="bq-th${i===sel?' sel':''}" data-i="${i}">${bqSVG({d:state.day,m:mode,i},i===sel?fills:null)}<span>${esc(p.n)}</span></button>`).join('')}</div>${gxDelBtn('boyoq')}`);
-    document.querySelectorAll('#sheet .bq-th').forEach(b=>b.onclick=()=>{ sClick(); const i=+b.dataset.i; if(i!==sel){ sel=i; fills={}; } edit(); });
+    openSheet(`<h3>Bo'yoq varag'i</h3><p class="gx-hint" style="margin-top:2px">Bittasini tanlang. Do'stingiz uni o'zi bo'yaydi</p>
+      <div class="bq-grid">${L.map((p,i)=>`<button class="bq-th${i===sel?' sel':''}" data-i="${i}">${bqSVG({d:state.day,m:mode,i})}<span>${esc(p.n)}</span></button>`).join('')}</div>${gxDelBtn('boyoq')}`);
+    document.querySelectorAll('#sheet .bq-th').forEach(b=>b.onclick=()=>{ sClick(); show1(+b.dataset.i); });
     gxBindDel('boyoq'); };
-  const edit=()=>{ const it={d:state.day,m:mode,i:sel};
-    openSheet(`<h3>${esc(L[sel].n)}</h3><p class="gx-hint" style="margin-top:2px">Oq holida yuborsangiz ham bo'ladi, do'stingiz o'zi bo'yaydi</p><div id="bqEd"></div>
-      <button class="btn" id="bqSave" style="margin-top:12px">Saqlash</button><button class="btn ghost" id="bqBack" style="margin-top:10px">‹ Boshqa rasm</button>`);
-    bqEditor(document.getElementById('bqEd'),it,fills,f=>{ fills=f; });
-    document.getElementById('bqSave').onclick=()=>gxSaved('boyoq',{d:state.day,m:mode,i:sel,n:L[sel].n,f:fills});
+  const show1=i=>{
+    openSheet(`<h3>${esc(L[i].n)}</h3><p class="gx-hint" style="margin-top:2px">Oq-qora holida boradi, do'stingiz o'zi bo'yaydi</p><div class="bq-wrap bq-view">${bqSVG({d:state.day,m:mode,i})}</div>
+      <button class="btn" id="bqSave" style="margin-top:14px">Shuni tanlayman</button><button class="btn ghost" id="bqBack" style="margin-top:10px">‹ Boshqa rasm</button>`);
+    document.getElementById('bqSave').onclick=()=>gxSaved('boyoq',{d:state.day,m:mode,i,n:L[i].n});
     document.getElementById('bqBack').onclick=()=>{ sClick(); pick(); }; };
-  sel!=null ? edit() : pick();
+  pick();
 }
 /* --- Berish: mini maketni tanlash --- */
 function openMaket(){
@@ -3864,6 +3900,328 @@ Object.assign(COLLECT,{
 });
 const _kindLabelBQ=kindLabel; kindLabel=function(k){ return k==='boyoq'?"Bo'yoq varag'i":k==='maket'?'Mini maket':_kindLabelBQ(k); };
 const _itemLineBQ=itemLine; itemLine=function(k,it){ if(k==='boyoq') return `${esc(bqName(it))} · bo'yash uchun`; if(k==='maket') return `${esc(mkName(it))} · qog'oz maket`; return _itemLineBQ(k,it); };
+
+const SWEETS=(()=>{
+const OL='#5B3A2E';
+const TASTE={vanil:{b:'#F6D58E',d:'#E3B25E',n:'Vanil'},shokolad:{b:'#9A6444',d:'#74472F',n:'Shokolad'},limon:{b:'#F8D74F',d:'#E8B42E',n:'Limon'},qulupnay:{b:'#F6B3BE',d:'#E58A9B',n:'Qulupnay'},kokmeva:{b:'#BBA6DE',d:'#9179C2',n:"Ko'k meva"},karamel:{b:'#E6AE6A',d:'#C4823F',n:'Karamel'}};
+const CREAM={oq:{c:'#FFF8EE',d:'#EBDCC8',n:'Oq'},pushti:{c:'#F9CBD5',d:'#EBA3B3',n:'Pushti'},binafsha:{c:'#DCC9F0',d:'#B9A0DC',n:'Binafsha'},shokolad:{c:'#B9825C',d:'#8E5D3E',n:'Shokolad'},limon:{c:'#FCEBA8',d:'#EFCF6A',n:'Limon'},moviy:{c:'#CFE4F6',d:'#93BDE0',n:'Moviy'}};
+const PLATE={pushti:{c:'#FBDDE4',d:'#F2A9BA',n:'Pushti'},havo:{c:'#DCEBF6',d:'#9EC3E0',n:'Havorang'},oq:{c:'#FFFFFF',d:'#D9D2C8',n:'Oq'},yashil:{c:'#E1EFD9',d:'#A9CC98',n:'Yashil'}};
+const st=`stroke="${OL}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const st2=`stroke="${OL}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+function plate(p,cx=100,cy=150,rx=86,ry=20){ const P=PLATE[p]; return `<ellipse cx="${cx}" cy="${cy+3}" rx="${rx}" ry="${ry}" fill="${P.d}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${P.c}" stroke="${P.d}" stroke-width="3"/><ellipse cx="${cx}" cy="${cy-1}" rx="${rx*.72}" ry="${ry*.6}" fill="none" stroke="${P.d}" stroke-width="1.6" opacity=".6"/>`; }
+// --- ustidagi bezaklar ---
+const TOP={
+ gilos:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M2 -9 Q6 -22 14 -26" fill="none" ${st2}/><circle cx="0" cy="0" r="10" fill="#E2445C" ${st2}/><ellipse cx="-3.5" cy="-3.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85"/><circle cx="4" cy="-1" r="1.2" fill="#fff" opacity=".7"/></g>`,
+ qulupnay:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-11 -6 Q-12 4 -4 11 Q0 15 4 11 Q12 4 11 -6 Q0 -11 -11 -6Z" fill="#E8505E" ${st2}/>${[[-5,-1],[2,-3],[6,2],[-2,5],[2,8],[-6,4]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx=".9" ry="1.4" fill="#FCE3A0"/>`).join('')}<path d="M-9 -7 L-4 -12 L0 -8 L4 -12 L9 -7 Q0 -4 -9 -7Z" fill="#7DB35C" ${st2}/><ellipse cx="-5" cy="-2" rx="2.4" ry="1.6" fill="#fff" opacity=".55"/></g>`,
+ kokmeva:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[[-8,2],[8,3],[0,-5]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="#4F4F96" ${st2}/><ellipse cx="${a-2.6}" cy="${b-2.8}" rx="2.2" ry="1.5" fill="#fff" opacity=".6"/><path d="M${a+1} ${b-1} l1.8 -1.8 M${a+1} ${b-1} l2.4 .6" stroke="#2E2D66" stroke-width="1.4" stroke-linecap="round"/>`).join('')}</g>`,
+ limon:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-13 3 A13 13 0 0 1 13 3 Z" fill="#F8D74F" ${st2}/><path d="M-9.5 2 A9.5 9.5 0 0 1 9.5 2Z" fill="#FCEFA8"/>${[0,1,2,3,4].map(i=>{const a=Math.PI*(i+.5)/5;return `<path d="M0 2 L${(-Math.cos(a)*9).toFixed(1)} ${(2-Math.sin(a)*9).toFixed(1)}" stroke="#F4C22E" stroke-width="1.6"/>`}).join('')}</g>`,
+ gul:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,1,2,3,4].map(i=>{const a=i*72*Math.PI/180;return `<circle cx="${(Math.sin(a)*6.5).toFixed(1)}" cy="${(-Math.cos(a)*6.5).toFixed(1)}" r="5.6" fill="#FFFFFF" ${st2}/>`}).join('')}<circle r="4.2" fill="#F3C24E" stroke="${OL}" stroke-width="1.6"/></g>`,
+ barg:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-14 -6 -20 -18 Q-6 -18 0 0Z" fill="#8BBF6A" ${st2}/><path d="M0 0 Q-9 -8 -16 -15" fill="none" stroke="#5E9346" stroke-width="1.4"/><path d="M0 0 Q14 -6 20 -18 Q6 -18 0 0Z" fill="#9DCB7C" ${st2}/><path d="M0 0 Q9 -8 16 -15" fill="none" stroke="#5E9346" stroke-width="1.4"/></g>`
+};
+const TOPS={gilos:'Gilos',qulupnay:'Qulupnay',kokmeva:"Ko'k meva",limon:'Limon bo\u02bbagi',gul:'Gul',barg:'Barg'};
+let SPR_T='rangli';
+const SPR={rangli:'Rangli tayoqcha',nuqta:'Rangli nuqtacha',qirindi:'Shokolad qirindisi'};
+function sprinkles(pts,t){ t=t||SPR_T; const C=['#F28FA6','#7FB6E0','#F6D35B','#9ED08A','#C9A7EA','#fff'];
+  if(t==='nuqta') return pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2" fill="${C[i%C.length]}"/><circle cx="${x+5}" cy="${y-3}" r="1.5" fill="${C[(i+2)%C.length]}"/>`).join('');
+  if(t==='qirindi') return pts.map(([x,y,r],i)=>`<path d="M${x-4} ${y} q2 -2.4 4 0 t4 0" fill="none" stroke="${i%3?'#6B3F26':'#8E5A3A'}" stroke-width="2" stroke-linecap="round" transform="rotate(${r} ${x} ${y})"/>`).join('');
+  return pts.map(([x,y,r],i)=>`<rect x="${x-3}" y="${y-1.1}" width="6" height="2.2" rx="1.1" fill="${C[i%C.length]}" transform="rotate(${r} ${x} ${y})"/>`).join(''); }
+let LASTP=null;
+function tops(o,pts){ LASTP=pts; if(o.num&&pts.length>=3) pts=[pts[1],pts[2],pts[0]]; // pts: positions for main topping(s), leaves optional
+  let s=''; (o.tops||[]).forEach((t,i)=>{ const p=pts[i%pts.length]; if(TOP[t]) s+=TOP[t](p[0],p[1],p[2]||1); }); return s; }
+// --- shirinliklar ---
+const SW={
+ kapkeyk:{n:'Kapkeyk',draw:o=>{ const T=TASTE[o.taste], C=CREAM[o.cream];
+   let s=plate(o.plate,100,152,64,15);
+   s+=`<path d="M52 92 L64 150 Q100 158 136 150 L148 92Z" fill="${T.b}" ${st}/>`+[64,76,88,100,112,124,136].map(x=>`<path d="M${x} 94 L${x+(x-100)*.12} 150" stroke="${T.d}" stroke-width="2.4"/>`).join('');
+   s+=`<path d="M48 92 Q52 82 62 84 Q70 76 80 82 Q90 74 100 81 Q110 74 120 82 Q130 76 138 84 Q148 82 152 92 Q100 102 48 92Z" fill="${T.d}" ${st}/>`;
+   s+=`<path d="M46 90 Q40 72 58 68 Q56 52 78 52 Q80 34 100 36 Q120 34 122 52 Q144 52 142 68 Q160 72 154 90 Q100 100 46 90Z" fill="${C.c}" ${st}/>`;
+   s+=`<path d="M60 72 Q100 82 140 70 M76 54 Q100 62 124 54" fill="none" stroke="${C.d}" stroke-width="2.6"/><path d="M62 64 Q66 60 72 60" stroke="#fff" stroke-width="3" opacity=".8"/><circle cx="88" cy="44" r="2.4" fill="#fff" opacity=".8"/>`;
+   if(o.spr) s+=sprinkles([[70,80,20],[88,86,-30],[112,84,40],[130,78,-15],[84,66,60],[116,66,-50],[96,52,10],[108,46,70]]);
+   s+=tops(o,[[100,32,1.15],[128,56,.9],[72,58,.9]]); return s; }},
+ rulet:{n:'Rulet',draw:o=>{ const T=TASTE[o.taste], C=CREAM[o.cream];
+   let s=plate(o.plate,100,150,84,19);
+   s+=`<path d="M40 146 Q26 96 62 70 Q98 48 134 66 Q170 88 160 146Z" fill="${T.d}" ${st}/>`;
+   s+=`<ellipse cx="98" cy="112" rx="50" ry="40" fill="${T.b}" ${st}/>`;
+   s+=`<path d="M98 112 m-6 0 a6 6 0 1 1 12 0 a14 13 0 1 1 -28 0 a22 20 0 1 1 44 0 a30 27 0 1 1 -60 0 a37 33 0 1 1 74 0" fill="none" stroke="${C.c}" stroke-width="7" stroke-linecap="round"/>`;
+   s+=`<path d="M98 112 m-6 0 a6 6 0 1 1 12 0 a14 13 0 1 1 -28 0 a22 20 0 1 1 44 0 a30 27 0 1 1 -60 0 a37 33 0 1 1 74 0" fill="none" stroke="${OL}" stroke-width="1.6" opacity=".35" transform="translate(0 3)"/>`;
+   s+=`<path d="M64 74 Q60 56 78 56 Q80 42 98 44 Q114 40 118 54 Q136 54 132 72 Q98 82 64 74Z" fill="${C.c}" ${st}/><path d="M74 64 Q98 70 122 62" fill="none" stroke="${C.d}" stroke-width="2.4"/>`;
+   s+=`<path d="M142 84 Q150 98 152 116" stroke="#fff" stroke-width="3.4" opacity=".5" fill="none"/>`;
+   if(o.spr) s+=sprinkles([[80,64,30],[96,58,-20],[114,64,50],[104,70,-60],[86,72,10]]);
+   s+=tops(o,[[98,42,1.1],[120,52,.85],[76,54,.85]]); return s; }},
+ bolak:{n:"Tort bo'lagi",draw:o=>{ const T=TASTE[o.taste], C=CREAM[o.cream];
+   let s=plate(o.plate,100,148,86,22);
+   s+=`<path d="M32 108 L150 72 L170 92 L170 132 L52 156 L32 140Z" fill="${T.b}" ${st}/>`;
+   s+=`<path d="M52 156 L52 118 L170 92" fill="none" ${st}/>`;
+   s+=`<path d="M52 130 L170 106 M52 142 L170 118" stroke="${C.c}" stroke-width="6"/><path d="M52 133 L170 109 M52 145 L170 121" stroke="${C.d}" stroke-width="1.4" opacity=".7"/>`;
+   s+=`<path d="M32 108 L150 72 L170 92 L52 118Z" fill="${C.c}" ${st}/><path d="M32 108 L32 116 Q38 124 42 116 L44 112 L52 118 L52 126 Q58 132 62 124 L62 116Z" fill="${C.c}" ${st2}/><path d="M118 98 L118 108 Q124 114 128 106 L128 96" fill="${C.c}" ${st2}/>`;
+   s+=`<path d="M60 102 L132 82" stroke="#fff" stroke-width="3.4" opacity=".6"/>`;
+   if(o.spr) s+=sprinkles([[70,104,20],[94,96,-30],[118,90,40],[140,86,-10],[104,104,70],[80,110,-40]]);
+   s+=`<path d="M96 96 Q90 84 100 82 Q102 72 112 76 Q122 76 120 86 Q124 96 112 98Z" fill="${C.c}" ${st2}/>`;
+   s+=tops(o,[[108,72,1],[136,80,.8],[76,92,.8]]); return s; }},
+ ekler:{n:'Ekler',draw:o=>{ const T=TASTE[o.taste], C=CREAM[o.cream];
+   let s=plate(o.plate,100,140,88,22);
+   s+=`<path d="M30 116 Q24 96 44 90 L156 84 Q178 86 172 108 Q166 128 150 128 L46 132 Q32 132 30 116Z" fill="#E3A866" ${st}/>`;
+   s+=`<path d="M40 118 Q100 112 166 108" stroke="#FFF8EE" stroke-width="8" stroke-linecap="round"/><path d="M40 122 Q100 116 166 112" stroke="#EBDCC8" stroke-width="1.6"/>`;
+   s+=`<path d="M30 104 Q28 86 48 82 L154 76 Q176 76 174 96 Q174 104 166 104 L162 116 Q156 120 152 112 L150 106 L120 108 L118 120 Q112 126 108 116 L106 108 L76 110 L74 118 Q68 124 64 114 L62 110 L40 112 Q30 112 30 104Z" fill="${T.b==='#F6D58E'?C.c:T.d}" ${st}/>`;
+   s+=`<path d="M52 90 Q100 84 150 82" stroke="#fff" stroke-width="3.4" opacity=".55"/>`;
+   if(o.spr) s+=sprinkles([[56,96,20],[74,92,-30],[92,98,40],[130,90,-20],[146,94,60],[112,90,-50],[66,104,10],[140,100,30]]);
+   s+=`<path d="M88 84 Q82 72 94 70 Q96 60 106 64 Q116 62 114 72 Q120 82 108 86Z" fill="${C.c}" ${st2}/>`;
+   s+=tops(o,[[102,60,1],[126,74,.8],[76,76,.8]]); return s; }},
+ vafli:{n:'Vafli',draw:o=>{ const T=TASTE[o.taste], C=CREAM[o.cream];
+   let s=plate(o.plate,100,140,88,24);
+   s+=`<ellipse cx="100" cy="122" rx="74" ry="26" fill="${T.d}" ${st}/><ellipse cx="100" cy="110" rx="74" ry="26" fill="${T.b}" ${st}/>`;
+   s+=`<clipPath id="vfc"><ellipse cx="100" cy="110" rx="66" ry="21"/></clipPath><g clip-path="url(#vfc)">`+[...Array(9)].map((_,i)=>`<path d="M${30+i*18} 80 L${10+i*18} 140" stroke="${T.d}" stroke-width="4"/>`).join('')+[...Array(5)].map((_,i)=>`<path d="M20 ${92+i*9} L180 ${92+i*9}" stroke="${T.d}" stroke-width="4"/>`).join('')+`</g><ellipse cx="100" cy="110" rx="66" ry="21" fill="none" stroke="${T.d}" stroke-width="3"/>`;
+   s+=`<path d="M70 108 Q62 96 76 92 Q78 82 92 86 Q98 76 110 84 Q124 80 126 92 Q140 94 132 106 Q100 116 70 108Z" fill="${C.c}" ${st}/><path d="M80 98 Q100 104 122 96" fill="none" stroke="${C.d}" stroke-width="2.2"/>`;
+   if(o.spr) s+=sprinkles([[84,100,20],[100,96,-30],[116,100,40],[92,90,60],[110,88,-10]]);
+   s+=tops(o,[[100,82,1.05],[124,90,.85],[76,92,.85]]); return s; }},
+ biskvit:{n:'Biskvit',draw:o=>{ const T=TASTE[o.taste], C=CREAM[o.cream];
+   let s=plate(o.plate,100,148,88,22);
+   s+=`<path d="M38 108 L38 138 Q100 156 162 138 L162 108Z" fill="${T.b}" ${st}/><ellipse cx="100" cy="108" rx="62" ry="15" fill="${T.d}"/>`;
+   s+=`<path d="M34 102 Q32 112 42 112 Q46 120 54 112 Q64 122 72 112 Q84 124 92 112 Q104 124 112 112 Q124 122 132 112 Q140 120 148 112 Q160 114 166 102 Q100 92 34 102Z" fill="${C.c}" ${st}/>`;
+   s+=`<path d="M40 70 L40 100 Q100 116 160 100 L160 70Z" fill="${T.b}" ${st}/><ellipse cx="100" cy="70" rx="60" ry="15" fill="${T.b}" ${st}/>`;
+   s+=`<ellipse cx="100" cy="70" rx="56" ry="12" fill="#FFFDF8" opacity=".75"/>`+[...Array(26)].map((_,i)=>`<circle cx="${(52+((i*37)%96)).toFixed(1)}" cy="${(64+((i*13)%12)).toFixed(1)}" r="1" fill="#fff"/>`).join('');
+   s+=`<path d="M48 84 Q50 94 58 98" stroke="#fff" stroke-width="3.4" opacity=".55" fill="none"/>`;
+   if(o.spr) s+=sprinkles([[64,70,20],[84,64,-30],[118,66,40],[136,72,-20],[100,76,60]]);
+   s+=tops(o,[[82,62,1.05],[112,64,1],[134,68,.8]]); return s; }}
+};
+function swSVG(k,o){ SPR_T=(typeof o.spr==='string'&&SPR[o.spr])?o.spr:'rangli'; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180">${SW[k].draw(o)}</svg>`; }
+
+// --- qo'shimcha 24 ta shirinlik ---
+const DOUGH='#E9B872', DOUGHD='#C98D45';
+function dollop(x,y,w,C){ const h=w*.8; return `<path d="M${x-w/2} ${y} Q${x-w/2-2} ${y-h*.45} ${x-w*.22} ${y-h*.5} Q${x-w*.25} ${y-h*.95} ${x} ${y-h} Q${x+w*.25} ${y-h*.95} ${x+w*.22} ${y-h*.5} Q${x+w/2+2} ${y-h*.45} ${x+w/2} ${y} Q${x} ${y+h*.18} ${x-w/2} ${y}Z" fill="${C.c}" ${st2}/><path d="M${x-w*.3} ${y-h*.3} Q${x} ${y-h*.18} ${x+w*.3} ${y-h*.32}" fill="none" stroke="${C.d}" stroke-width="1.8"/>`; }
+function shine(d){ return `<path d="${d}" stroke="#fff" stroke-width="3.2" opacity=".6" fill="none" stroke-linecap="round"/>`; }
+Object.assign(SW,{
+ makaron:{n:'Makaron',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,150,76,18);
+   const mac=(x,y,w,col,cd,fill)=>`<path d="M${x-w} ${y+4} Q${x-w} ${y+16} ${x} ${y+17} Q${x+w} ${y+16} ${x+w} ${y+4}Z" fill="${col}" ${st}/>`+`<path d="M${x-w+1} ${y+6} ${[...Array(12)].map((_,j)=>`L${(x-w+1+(j+1)*(2*w-2)/12).toFixed(1)} ${y+6+(j%2?0:3)}`).join(' ')}" stroke="${cd}" stroke-width="2" fill="none"/>`+`<rect x="${x-w+2}" y="${y-5}" width="${2*w-4}" height="10" rx="5" fill="${fill}" ${st2}/>`+`<path d="M${x-w} ${y-4} Q${x-w} ${y-22} ${x} ${y-23} Q${x+w} ${y-22} ${x+w} ${y-4} Q${x} ${y+1} ${x-w} ${y-4}Z" fill="${col}" ${st}/>`+`<path d="M${x-w+2} ${y-5} ${[...Array(12)].map((_,j)=>`L${(x-w+2+(j+1)*(2*w-4)/12).toFixed(1)} ${y-5-(j%2?0:3)}`).join(' ')}" stroke="${cd}" stroke-width="2" fill="none"/>`+shine(`M${x-w*.55} ${y-15} Q${x-w*.2} ${y-21} ${x+w*.1} ${y-20}`);
+   s+=mac(68,128,30,T.b,T.d,C.c)+mac(132,128,30,C.c,C.d,T.b)+mac(100,96,32,T.b,T.d,C.c);
+   if(o.spr) s+=sprinkles([[88,76,20],[104,72,-30],[116,80,40],[96,82,70]]);
+   return s+tops(o,[[100,70,.95],[132,102,.75],[68,102,.75]]); }},
+ donut:{n:'Donut',draw:o=>{ const C=CREAM[o.cream]; let s=plate(o.plate,100,146,84,22);
+   s+=`<ellipse cx="100" cy="118" rx="70" ry="30" fill="${DOUGHD}" ${st}/><ellipse cx="100" cy="110" rx="70" ry="30" fill="${DOUGH}" ${st}/>`;
+   s+=`<path d="M34 108 Q30 86 64 82 Q100 74 136 82 Q170 86 166 108 Q164 122 156 118 Q152 128 146 120 Q130 132 120 124 Q112 134 104 126 Q90 134 82 124 Q70 132 62 122 Q52 128 48 118 Q36 122 34 108Z" fill="${C.c}" ${st}/>`;
+   s+=`<ellipse cx="100" cy="104" rx="20" ry="8" fill="${DOUGHD}" ${st2}/><ellipse cx="100" cy="106" rx="14" ry="5" fill="${PLATE[o.plate].c}"/>`+shine('M54 98 Q70 86 92 86');
+   if(o.spr) s+=sprinkles([[56,104,20],[70,94,-30],[88,90,40],[120,90,-20],[140,96,60],[150,106,-50],[70,114,10],[130,114,30],[110,120,-60],[86,120,50]]);
+   return s+tops(o,[[132,86,.9],[66,88,.85],[100,82,.8]]); }},
+ muzqaymoq:{n:'Muzqaymoq',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,152,66,15);
+   s+=`<path d="M70 150 L78 138 L122 138 L130 150Z" fill="#DCEBF6" ${st2}/><path d="M92 138 L92 124 L108 124 L108 138Z" fill="#DCEBF6" ${st2}/><path d="M50 98 Q50 128 100 128 Q150 128 150 98Z" fill="#EAF3FA" ${st}/>`;
+   s+=`<circle cx="76" cy="90" r="22" fill="${T.b}" ${st}/><circle cx="124" cy="90" r="22" fill="${C.c}" ${st}/><circle cx="100" cy="68" r="24" fill="${T.b}" ${st}/>`;
+   s+=`<path d="M56 96 Q66 104 76 98 Q86 106 96 98" fill="none" stroke="${T.d}" stroke-width="2"/><path d="M104 98 Q114 106 124 98 Q134 104 144 96" fill="none" stroke="${C.d}" stroke-width="2"/>`+shine('M86 58 Q92 50 100 50')+shine('M62 80 Q66 74 72 74');
+   s+=`<path d="M50 98 L150 98" ${st}/>`; if(o.spr) s+=sprinkles([[88,62,20],[104,56,-30],[112,70,40],[70,86,60],[130,84,-10]]);
+   return s+tops(o,[[100,46,1],[126,70,.8],[74,70,.8]]); }},
+ puding:{n:'Puding',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,148,80,20);
+   s+=`<path d="M52 140 L64 82 Q100 74 136 82 L148 140 Q100 152 52 140Z" fill="${T.b}" ${st}/><ellipse cx="100" cy="82" rx="36" ry="9" fill="${C.d}" ${st}/>`;
+   s+=`<path d="M64 84 Q62 98 68 100 Q72 96 72 88 Q78 104 84 92 L86 88 Q100 92 114 88 Q118 102 124 96 L128 88 Q132 100 136 84" fill="${C.d}" ${st2}/>`+shine('M70 100 Q66 118 64 132');
+   if(o.spr) s+=sprinkles([[90,80,20],[108,80,-30],[100,84,60]]);
+   return s+tops(o,[[100,72,1],[120,76,.8],[80,76,.8]]); }},
+ chizkeyk:{n:'Chizkeyk',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,148,86,22);
+   s+=`<path d="M34 136 L150 104 L168 118 L168 134 L52 158 L34 150Z" fill="${DOUGH}" ${st}/>`;
+   s+=`<path d="M34 100 L150 72 L168 86 L168 120 L52 146 L34 136Z" fill="#FFF4DC" ${st}/><path d="M52 146 L52 112 L168 86" fill="none" ${st}/>`;
+   s+=`<path d="M34 100 L150 72 L168 86 L52 112Z" fill="${T.b}" ${st}/><path d="M52 112 L52 122 Q58 128 62 120 L64 110 M120 94 L120 104 Q126 110 130 102 L130 92" fill="${T.b}" ${st2}/>`+shine('M62 96 L132 80');
+   if(o.spr) s+=sprinkles([[76,96,20],[100,90,-30],[124,86,40],[146,82,-20]]);
+   s+=dollop(108,90,22,C); return s+tops(o,[[108,70,.95],[138,78,.8],[76,88,.8]]); }},
+ tart:{n:'Tart',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,146,86,22);
+   s+=`<path d="M28 108 L36 132 Q100 150 164 132 L172 108Z" fill="${DOUGH}" ${st}/>`+[...Array(12)].map((_,i)=>`<path d="M${36+i*11.5} ${116+Math.sin(i/11*Math.PI)*12} l0 ${12}" stroke="${DOUGHD}" stroke-width="2"/>`).join('');
+   s+=`<ellipse cx="100" cy="108" rx="72" ry="22" fill="${DOUGH}" ${st}/><ellipse cx="100" cy="106" rx="62" ry="17" fill="${C.c}" ${st2}/><ellipse cx="100" cy="106" rx="62" ry="17" fill="none" stroke="${T.d}" stroke-width="0"/>`;
+   if(o.spr) s+=sprinkles([[66,104,20],[84,100,-30],[118,100,40],[136,106,-20],[100,112,60]]);
+   const t=o.tops&&o.tops.length?o.tops:[]; const P=[[100,100,.9],[72,104,.8],[128,104,.8],[86,112,.75],[114,112,.75]];
+   t.forEach((k,i)=>{ if(TOP[k]){ s+=TOP[k](P[i][0],P[i][1],P[i][2]); if(i===0&&k!=='barg'&&k!=='gul'){ s+=TOP[k](P[3][0],P[3][1],P[3][2])+TOP[k](P[4][0],P[4][1],P[4][2]); } } }); return s; }},
+ quymoq:{n:'Quymoq',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,148,84,22);
+   [134,118,102,86].forEach(y=>{ s+=`<ellipse cx="100" cy="${y+6}" rx="62" ry="17" fill="${T.d}" ${st}/><ellipse cx="100" cy="${y}" rx="62" ry="17" fill="${T.b}" ${st}/>`; });
+   s+=`<path d="M50 88 Q52 100 58 98 Q60 112 66 106 Q70 96 76 100 Q100 104 124 98 Q130 110 136 102 Q140 96 146 100 Q152 92 150 86 Q100 70 50 88Z" fill="${C.d}" ${st2}/><rect x="88" y="72" width="22" height="14" rx="3" fill="#FCE9A8" ${st2}/><path d="M88 76 L98 70 L120 70 L110 76" fill="#FFF3C4" ${st2}/>`;
+   if(o.spr) s+=sprinkles([[70,86,20],[130,86,-30],[80,92,40],[120,92,-50]]);
+   return s+tops(o,[[132,80,.85],[68,82,.85],[100,64,.8]]); }},
+ parfe:{n:'Parfe',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,154,58,13);
+   s+=`<path d="M66 58 L72 140 Q100 150 128 140 L134 58Z" fill="#EEF5FA" ${st}/>`;
+   [[124,140,T.b],[108,124,C.c],[92,108,T.b],[76,92,C.c]].forEach(([a,b,c],i)=>{ s+=`<path d="M${68+ (140-a)*.0} ${b} L${71+(140-a)*.05} ${a} Q100 ${a+8} ${129-(140-a)*.05} ${a} L${132} ${b} Q100 ${b+8} ${68} ${b}Z" fill="${c}"/>`; });
+   s+=`<path d="M66 58 L72 140 Q100 150 128 140 L134 58" fill="none" ${st}/>`+shine('M74 70 L78 132');
+   s+=`<ellipse cx="100" cy="58" rx="34" ry="8" fill="${C.c}" ${st}/>`+dollop(100,58,40,C);
+   if(o.spr) s+=sprinkles([[88,44,20],[104,40,-30],[114,48,40]]);
+   return s+tops(o,[[100,30,1],[120,42,.8],[80,42,.8]]); }},
+ mochi:{n:'Mochi',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,146,84,22);
+   [[66,124,T.b,T.d],[134,124,C.c,C.d],[100,104,T.b,T.d]].forEach(([x,y,c,d])=>{ s+=`<path d="M${x-30} ${y+10} Q${x-32} ${y-28} ${x} ${y-28} Q${x+32} ${y-28} ${x+30} ${y+10} Q${x} ${y+20} ${x-30} ${y+10}Z" fill="${c}" ${st}/>`+shine(`M${x-18} ${y-12} Q${x-14} ${y-22} ${x-4} ${y-22}`)+[...Array(6)].map((_,i)=>`<circle cx="${x-14+i*6}" cy="${y-4+(i%2)*6}" r=".9" fill="#fff" opacity=".9"/>`).join(''); });
+   if(o.spr) s+=sprinkles([[92,86,20],[108,82,-30],[100,94,60]]);
+   return s+tops(o,[[100,74,.9],[134,94,.75],[66,94,.75]]); }},
+ brauni:{n:'Brauni',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,148,86,22);
+   const blk=(x,y)=>`<path d="M${x} ${y} L${x+40} ${y-10} L${x+62} ${y} L${x+22} ${y+12}Z" fill="${T.d}" ${st}/><path d="M${x} ${y} L${x} ${y+28} L${x+22} ${y+40} L${x+22} ${y+12}Z" fill="${T.b}" ${st}/><path d="M${x+22} ${y+12} L${x+22} ${y+40} L${x+62} ${y+28} L${x+62} ${y}Z" fill="${T.b}" ${st}/><path d="M${x+10} ${y-1} l8 -2 l6 3 M${x+30} ${y-4} l7 2 l5 -3" stroke="${OL}" stroke-width="1.4" fill="none" opacity=".5"/>`+[...Array(5)].map((_,i)=>`<circle cx="${x+26+i*7}" cy="${y+18+(i%2)*8}" r="1.8" fill="${T.d}"/>`).join('');
+   s+=blk(36,102)+blk(96,96); s+=dollop(127,96,22,C);
+   if(o.spr) s+=sprinkles([[56,100,20],[70,98,-30],[110,96,40],[146,96,-20]]);
+   return s+tops(o,[[127,78,.9],[66,92,.8],[150,92,.7]]); }},
+ pechene:{n:'Pechene',draw:o=>{ const T=TASTE[o.taste]; let s=plate(o.plate,100,148,84,22);
+   [[100,132],[100,114],[100,96]].forEach(([x,y],i)=>{ s+=`<ellipse cx="${x+(i-1)*6}" cy="${y+6}" rx="54" ry="15" fill="${DOUGHD}" ${st}/><ellipse cx="${x+(i-1)*6}" cy="${y}" rx="54" ry="15" fill="${DOUGH}" ${st}/>`+[[-30,-2],[-12,-6],[8,2],[26,-5],[-20,6],[36,4],[0,-8]].map(([a,b])=>`<ellipse cx="${x+(i-1)*6+a}" cy="${y+b}" rx="3.4" ry="2.4" fill="${T.d}"/>`).join(''); });
+   if(o.spr) s+=sprinkles([[80,92,20],[96,88,-30],[116,94,40]]);
+   return s+tops(o,[[106,86,.95],[130,92,.75],[80,90,.75]]); }},
+ beze:{n:'Beze',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,146,84,22);
+   const kiss=(x,y,w,c,d)=>`<path d="M${x-w} ${y} Q${x-w-2} ${y-w*.7} ${x-w*.4} ${y-w*.9} Q${x-w*.4} ${y-w*1.5} ${x} ${y-w*2} Q${x+w*.4} ${y-w*1.5} ${x+w*.4} ${y-w*.9} Q${x+w+2} ${y-w*.7} ${x+w} ${y} Q${x} ${y+w*.3} ${x-w} ${y}Z" fill="${c}" ${st2}/><path d="M${x-w*.6} ${y-w*.4} Q${x} ${y-w*.2} ${x+w*.6} ${y-w*.45} M${x-w*.3} ${y-w*1.1} Q${x} ${y-w} ${x+w*.3} ${y-w*1.15}" fill="none" stroke="${d}" stroke-width="1.6"/>`;
+   s+=kiss(62,138,18,C.c,C.d)+kiss(138,138,18,T.b,T.d)+kiss(84,120,20,T.b,T.d)+kiss(118,120,20,C.c,C.d)+kiss(100,104,22,C.c,C.d);
+   if(o.spr) s+=sprinkles([[92,92,20],[108,88,-30],[76,108,40],[124,108,-20]]);
+   return s+tops(o,[[100,58,.85],[130,82,.7],[70,82,.7]]); }},
+ jele:{n:'Jele',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,146,82,21);
+   s+=`<path d="M42 138 Q40 120 50 114 Q46 92 62 88 Q62 64 100 62 Q138 64 138 88 Q154 92 150 114 Q160 120 158 138 Q100 152 42 138Z" fill="${T.b}" opacity=".88" ${st}/><path d="M50 114 Q100 124 150 114 M62 88 Q100 96 138 88" fill="none" stroke="${T.d}" stroke-width="2"/>`;
+   s+=shine('M70 76 Q78 68 90 68')+shine('M56 102 Q58 96 62 94')+`<ellipse cx="128" cy="110" rx="5" ry="3" fill="#fff" opacity=".5"/>`;
+   s+=dollop(100,64,30,C); if(o.spr) s+=sprinkles([[88,56,20],[106,52,-30],[112,60,40]]);
+   return s+tops(o,[[100,42,.95],[122,54,.75],[78,54,.75]]); }},
+ profiterol:{n:'Profiterol',draw:o=>{ const C=CREAM[o.cream]; let s=plate(o.plate,100,146,84,22);
+   const b=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${DOUGH}" ${st}/><path d="M${x-r*.7} ${y-r*.3} Q${x} ${y-r*.8} ${x+r*.7} ${y-r*.3}" fill="none" stroke="${DOUGHD}" stroke-width="2"/>`+shine(`M${x-r*.55} ${y-r*.15} Q${x-r*.45} ${y-r*.55} ${x-r*.1} ${y-r*.62}`);
+   const g=(x,y,r)=>`<path d="M${x-r*.85} ${y-r*.35} Q${x} ${y-r*1.15} ${x+r*.85} ${y-r*.35} Q${x+r*.8} ${y+r*.2} ${x+r*.55} ${y} Q${x+r*.4} ${y+r*.45} ${x+r*.2} ${y-r*.05} Q${x} ${y+r*.35} ${x-r*.2} ${y-r*.05} Q${x-r*.45} ${y+r*.5} ${x-r*.55} ${y} Q${x-r*.85} ${y+r*.15} ${x-r*.85} ${y-r*.35}Z" fill="${C.c}" ${st2}/>`;
+   [[60,126,20],[100,130,21],[140,126,20],[80,100,20],[120,100,20],[100,74,20]].forEach(([x,y,r])=>{ s+=b(x,y,r)+g(x,y,r); });
+   if(o.spr) s+=sprinkles([[94,64,20],[106,62,-30],[76,90,40],[124,90,-20],[60,116,30],[140,116,-40]]);
+   return s+tops(o,[[100,54,.95],[120,82,.7],[80,82,.7]]); }},
+ napoleon:{n:'Napoleon',draw:o=>{ const C=CREAM[o.cream]; let s=plate(o.plate,100,148,86,22);
+   s+=`<path d="M40 82 L130 70 L164 84 L164 130 L74 146 L40 128Z" fill="${DOUGH}" ${st}/><path d="M74 146 L74 98 L164 84" fill="none" ${st}/>`;
+   [0,1,2,3].forEach(i=>{ const y=108+i*10; s+=`<path d="M40 ${y-18} L74 ${y} L164 ${y-14}" fill="none" stroke="${C.c}" stroke-width="5"/>`; });
+   s+=`<path d="M40 82 L130 70 L164 84 L74 98Z" fill="#FFFDF8" ${st}/>`+[...Array(30)].map((_,i)=>`<circle cx="${(56+((i*29)%96)).toFixed(1)}" cy="${(80+((i*7)%14)).toFixed(1)}" r="1.1" fill="${DOUGHD}" opacity=".5"/>`).join('');
+   if(o.spr) s+=sprinkles([[70,86,20],[96,82,-30],[124,80,40],[140,86,-20]]);
+   return s+tops(o,[[104,78,.95],[134,80,.75],[74,84,.75]]); }},
+ keks:{n:'Keks',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,152,64,15);
+   s+=`<path d="M56 96 L66 150 Q100 158 134 150 L144 96Z" fill="#D9B48A" ${st}/>`+[68,80,92,104,116,128].map(x=>`<path d="M${x} 98 L${x+(x-100)*.12+2} 150" stroke="#B78F64" stroke-width="2.2"/>`).join('');
+   s+=`<path d="M48 100 Q40 62 100 54 Q160 62 152 100 Q100 110 48 100Z" fill="${T.b}" ${st}/>`+[...Array(8)].map((_,i)=>`<ellipse cx="${66+i*9}" cy="${78+(i%3)*7}" rx="3" ry="2" fill="${T.d}"/>`).join('')+shine('M64 76 Q72 64 88 62');
+   s+=`<path d="M70 66 Q80 72 86 64 Q96 72 104 62 Q114 70 122 62 Q128 70 132 66" fill="none" stroke="${C.c}" stroke-width="5"/>`;
+   if(o.spr) s+=sprinkles([[76,72,20],[96,66,-30],[118,70,40],[110,82,-20],[86,84,60]]);
+   return s+tops(o,[[100,52,1],[126,62,.8],[74,62,.8]]); }},
+ tiramisu:{n:'Tiramisu',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,148,86,22);
+   s+=`<path d="M44 80 L124 68 L160 80 L160 130 L80 146 L44 130Z" fill="${C.c}" ${st}/><path d="M80 146 L80 94 L160 80" fill="none" ${st}/>`;
+   s+=`<path d="M44 96 L80 110 L160 96 L160 108 L80 122 L44 108Z" fill="${T.b}"/><path d="M44 122 L80 136 L160 120 L160 128 L80 144 L44 128Z" fill="${T.b}" opacity=".9"/>`;
+   s+=`<path d="M44 80 L124 68 L160 80 L80 94Z" fill="#8B5E3C" ${st}/>`+[...Array(30)].map((_,i)=>`<circle cx="${(60+((i*31)%90)).toFixed(1)}" cy="${(76+((i*5)%13)).toFixed(1)}" r="1.2" fill="#5E3B24"/>`).join('');
+   s+=`<path d="M44 80 L44 130 L80 146 L80 94Z M80 94 L160 80 L160 130 L80 146" fill="none" ${st}/>`;
+   if(o.spr) s+=sprinkles([[70,82,20],[96,78,-30],[126,76,40]]);
+   return s+tops(o,[[102,74,.95],[132,76,.75],[72,80,.75]]); }},
+ sinnabon:{n:'Sinnabon',draw:o=>{ const C=CREAM[o.cream]; let s=plate(o.plate,100,146,84,22);
+   s+=`<ellipse cx="100" cy="122" rx="64" ry="26" fill="${DOUGHD}" ${st}/><path d="M36 122 L36 106 Q100 70 164 106 L164 122" fill="${DOUGHD}"/><ellipse cx="100" cy="104" rx="64" ry="34" fill="${DOUGH}" ${st}/>`;
+   s+=`<path d="M100 104 m-4 0 a5 4 0 1 1 9 0 a11 9 0 1 1 -21 0 a19 15 0 1 1 37 0 a27 21 0 1 1 -53 0 a35 27 0 1 1 69 0 a43 31 0 1 1 -85 0" fill="none" stroke="#B2722F" stroke-width="4" stroke-linecap="round"/>`;
+   s+=`<path d="M48 92 L62 112 L72 84 L86 118 L96 78 L108 120 L118 80 L130 116 L140 86 L152 106" fill="none" stroke="${C.c}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+   if(o.spr) s+=sprinkles([[72,100,20],[94,96,-30],[116,100,40],[136,104,-20]]);
+   return s+tops(o,[[100,96,.95],[130,96,.75],[70,96,.75]]); }},
+ minitort:{n:'Mini tort',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,148,80,20);
+   s+=`<path d="M46 92 L46 136 Q100 154 154 136 L154 92Z" fill="${T.b}" ${st}/><ellipse cx="100" cy="92" rx="54" ry="14" fill="${C.c}" ${st}/>`;
+   s+=`<path d="M46 92 Q46 108 52 108 Q58 104 58 98 Q64 116 70 104 Q76 100 80 104 Q88 116 94 104 Q100 102 106 104 Q112 118 118 104 Q124 100 128 104 Q136 114 142 100 Q146 108 150 106 Q154 104 154 92" fill="${C.c}" ${st2}/>`;
+   s+=[...Array(9)].map((_,i)=>`<circle cx="${52+i*12}" cy="${138+Math.sin(i/8*Math.PI)*6}" r="5" fill="${C.c}" ${st2}/>`).join('')+shine('M54 116 Q54 126 58 132');
+   if(o.spr) s+=sprinkles([[70,90,20],[90,86,-30],[112,88,40],[132,92,-20]]);
+   return s+tops(o,[[100,84,1],[128,88,.8],[72,88,.8]]); }},
+ pannakotta:{n:'Panna kotta',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,146,84,22);
+   s+=`<path d="M54 140 Q50 96 70 76 Q100 60 130 76 Q150 96 146 140 Q100 152 54 140Z" fill="${C.c}" ${st}/>`;
+   s+=`<path d="M72 74 Q100 60 128 74 Q132 84 128 92 Q126 104 120 98 Q118 88 112 92 Q110 108 104 100 Q100 90 94 94 Q90 112 84 102 Q82 90 76 92 Q70 98 70 88 Q68 80 72 74Z" fill="${T.d}" ${st2}/><path d="M146 140 Q150 146 160 144" stroke="${T.d}" stroke-width="5" stroke-linecap="round"/>`+shine('M62 108 Q62 96 68 88');
+   if(o.spr) s+=sprinkles([[88,74,20],[104,70,-30],[116,78,40]]);
+   return s+tops(o,[[100,66,.95],[124,74,.75],[76,74,.75]]); }},
+ medovik:{n:'Medovik',draw:o=>{ const C=CREAM[o.cream]; let s=plate(o.plate,100,148,86,22);
+   s+=`<path d="M32 106 L150 72 L170 90 L170 132 L52 156 L32 140Z" fill="#E1A25A" ${st}/><path d="M52 156 L52 118 L170 90" fill="none" ${st}/>`;
+   [0,1,2,3,4].forEach(i=>{ const y=124+i*7; s+=`<path d="M52 ${y} L170 ${y-26}" stroke="${C.c}" stroke-width="3.2"/>`; });
+   s+=`<path d="M32 106 L150 72 L170 90 L52 118Z" fill="#E7B474" ${st}/>`+[...Array(40)].map((_,i)=>`<circle cx="${(50+((i*37)%110)).toFixed(1)}" cy="${(100-((i*37)%110)*.27+((i*11)%10)).toFixed(1)}" r="1.4" fill="#C07F3C"/>`).join('');
+   if(o.spr) s+=sprinkles([[70,104,20],[96,96,-30],[122,90,40],[144,86,-20]]);
+   s+=dollop(108,96,20,C); return s+tops(o,[[108,78,.9],[138,84,.75],[74,96,.75]]); }},
+ kruassan:{n:'Kruassan',draw:o=>{ const C=CREAM[o.cream]; let s=plate(o.plate,100,146,86,22);
+   s+=`<path d="M30 124 Q26 108 42 104 Q52 84 74 82 Q86 70 100 70 Q114 70 126 82 Q148 84 158 104 Q174 108 170 124 Q160 132 148 122 Q130 130 116 120 Q100 128 84 120 Q70 130 52 122 Q40 132 30 124Z" fill="${DOUGH}" ${st}/>`;
+   s+=`<path d="M52 122 Q54 102 74 82 M84 120 Q86 92 100 70 M116 120 Q114 92 100 70 M148 122 Q146 102 126 82" fill="none" stroke="${DOUGHD}" stroke-width="2.4"/>`+shine('M76 88 Q86 80 96 78');
+   s+=`<path d="M50 104 Q60 96 70 104 Q80 94 92 102 Q102 92 112 102 Q124 94 132 104 Q142 96 150 104" fill="none" stroke="${C.c}" stroke-width="4.4" stroke-linecap="round"/>`;
+   if(o.spr) s+=sprinkles([[70,96,20],[96,88,-30],[122,92,40],[140,100,-20]]);
+   return s+tops(o,[[100,64,.9],[130,78,.75],[70,78,.75]]); }},
+ kartoshka:{n:'Kartoshka',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,146,80,20);
+   s+=`<path d="M38 116 Q30 76 70 72 Q100 66 130 72 Q170 76 162 116 Q156 142 100 142 Q44 142 38 116Z" fill="${T.d}" ${st}/>`+[...Array(34)].map((_,i)=>`<circle cx="${(50+((i*31)%100)).toFixed(1)}" cy="${(84+((i*13)%50)).toFixed(1)}" r="1.5" fill="${OL}" opacity=".35"/>`).join('')+shine('M50 98 Q56 82 72 80');
+   s+=dollop(76,84,30,C)+dollop(124,84,30,C);
+   if(o.spr) s+=sprinkles([[66,104,20],[100,96,-30],[134,104,40],[100,122,60]]);
+   return s+tops(o,[[76,58,.85],[124,58,.85],[100,108,.7]]); }},
+ kanele:{n:'Kanele',draw:o=>{ const T=TASTE[o.taste],C=CREAM[o.cream]; let s=plate(o.plate,100,148,80,20);
+   const k=(x,y)=>`<path d="M${x-26} ${y} L${x-22} ${y-44} Q${x} ${y-52} ${x+22} ${y-44} L${x+26} ${y} Q${x} ${y+8} ${x-26} ${y}Z" fill="${T.d}" ${st}/>`+[-16,-8,0,8,16].map(d=>`<path d="M${x+d} ${y-46} L${x+d*1.15} ${y+3}" stroke="${OL}" stroke-width="1.4" opacity=".4"/>`).join('')+`<ellipse cx="${x}" cy="${y-45}" rx="22" ry="6" fill="${T.b}" ${st2}/>`+shine(`M${x-16} ${y-36} L${x-18} ${y-10}`);
+   s+=k(70,138)+k(130,138); s+=dollop(70,94,28,C)+dollop(130,94,28,C);
+   if(o.spr) s+=sprinkles([[64,86,20],[76,84,-30],[124,86,40],[136,84,-20]]);
+   return s+tops(o,[[70,72,.85],[130,72,.85],[100,130,.7]]); }}
+});
+Object.assign(TOP,{
+ malina:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[[-4,-4],[4,-4],[-6,3],[0,2],[6,3],[-2,9],[4,9],[0,-9]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4.2" fill="#E0506C" ${st2}/><circle cx="${a-1.2}" cy="${b-1.4}" r="1.1" fill="#fff" opacity=".6"/>`).join('')}<path d="M-5 -12 L0 -15 L5 -12" fill="none" stroke="#6FA34F" stroke-width="2.4" stroke-linecap="round"/></g>`,
+ kivi:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="12" fill="#9C7A4E" ${st2}/><circle r="10" fill="#9ACD5A"/><circle r="4" fill="#F2F7DA"/>${[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return `<ellipse cx="${(Math.cos(a)*6.4).toFixed(1)}" cy="${(Math.sin(a)*6.4).toFixed(1)}" rx="1.1" ry=".7" fill="#2E2B26" transform="rotate(${i*36} ${(Math.cos(a)*6.4).toFixed(1)} ${(Math.sin(a)*6.4).toFixed(1)})"/>`}).join('')}</g>`,
+ shokolad:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(-14)"><rect x="-12" y="-9" width="24" height="18" rx="2" fill="#7A4A2E" ${st2}/><path d="M-4 -9 V9 M4 -9 V9 M-12 0 H12" stroke="#5A3420" stroke-width="1.6"/><path d="M-9 -6 h3" stroke="#fff" stroke-width="1.6" opacity=".5"/></g>`,
+ yongoq:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 0 Q-12 -10 0 -10 Q12 -10 12 0 Q12 10 0 10 Q-12 10 -12 0Z" fill="#C98D45" ${st2}/><path d="M0 -10 V10 M-7 -6 Q-3 0 -7 6 M7 -6 Q3 0 7 6" fill="none" stroke="#8E5D2A" stroke-width="1.6"/></g>`,
+ yulduz:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="${[...Array(10)].map((_,i)=>{const r=i%2?5:12,a=-Math.PI/2+i*Math.PI/5;return (i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}).join(' ')}Z" fill="#F6CF56" ${st2}/><circle cx="-3" cy="-3" r="1.6" fill="#fff" opacity=".7"/></g>`,
+ sham:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-16" width="8" height="22" rx="2" fill="#A9CFEA" ${st2}/><path d="M-4 -10 L4 -14 M-4 -3 L4 -7 M-4 4 L4 0" stroke="#fff" stroke-width="2"/><path d="M0 -18 Q-6 -24 0 -32 Q6 -24 0 -18Z" fill="#F7B544" ${st2}/><path d="M0 -20 Q-2 -23 0 -26 Q2 -23 0 -20Z" fill="#FFF3B0"/></g>`
+});
+Object.assign(TOPS,{malina:'Malina',kivi:'Kivi',shokolad:'Shokolad',yongoq:"Yong'oq",yulduz:'Yulduzcha',sham:'Shamcha'});
+TOPS.limon="Limon bo'lagi";
+const NUMC={moviy:{c:'#8EC1E8',n:'Moviy'},pushti:{c:'#F49AB2',n:'Pushti'},oltin:{c:'#F2C443',n:'Oltin'},yashil:{c:'#9ED17E',n:'Yashil'},binafsha:{c:'#B99BE8',n:'Binafsha'},qizil:{c:'#EE6F6F',n:'Qizil'},feruza:{c:'#6FCFC3',n:'Feruza'}};
+function numCandle(num,x,y,col='pushti',h=20){ const C=NUMC[col]; const t=String(num).replace(/\D/g,'').slice(0,2); const fs_=h*1.32, L=20;
+  const ty=y-L, txt=(a)=>`<text x="${x}" y="${ty}" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="${fs_}" ${a}>${t}</text>`;
+  return `<path d="M${x} ${y+4} L${x} ${ty-fs_*.3}" stroke="#C9A474" stroke-width="2.6" stroke-linecap="round"/>`+txt(`fill="${OL}" stroke="${OL}" stroke-width="${h*.2}" stroke-linejoin="round"`)+txt(`fill="${C.c}"`); }
+
+// ism yorlig'i shirinlikka qistiriladi, qiya turadi: x,y = cho'p kirgan joy
+function nameTag(name,x,y,ang=16){ const n=String(name).slice(0,12).replace(/[<&>"]/g,''); const w=Math.max(42,n.length*8.6+20), L=62;
+  return `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M0 4 L0 ${-L}" stroke="#C9A474" stroke-width="3" stroke-linecap="round"/><path d="M0 ${-L+1} L${w} ${-L+1} L${w-7} ${-L+12} L${w} ${-L+23} L0 ${-L+23}Z" fill="#FFF8EC" ${st2}/><circle cx="5" cy="${-L+12}" r="1.8" fill="${OL}"/><text x="${(w-7)/2+5}" y="${-L+18}" text-anchor="middle" font-family="Patrick Hand" font-size="16" fill="${OL}">${n}</text></g>`; }
+
+function clean(o){ o=o||{}; const k=SW[o.k]?o.k:'kapkeyk';
+  return {k, taste:TASTE[o.taste]?o.taste:'vanil', cream:CREAM[o.cream]?o.cream:'oq', plate:PLATE[o.plate]?o.plate:'pushti',
+    tops:(Array.isArray(o.tops)?o.tops:[]).filter(t=>TOP[t]).slice(0,3), spr:SPR[o.spr]?o.spr:'',
+    num:String(o.num||'').replace(/\D/g,'').slice(0,2), nc:NUMC[o.nc]?o.nc:'pushti', name:String(o.name||'').slice(0,12)}; }
+function render(o0){ const o=clean(o0); LASTP=null; SPR_T=o.spr||'rangli'; const oo={...o, spr:!!o.spr};
+  let s=SW[o.k].draw(oo); const P=LASTP||[[100,90,1],[124,96,1],[76,96,1]];
+  const Q=[P[1],P[2]].filter(Boolean).sort((a,b)=>b[0]-a[0])[0]||P[0]; const tx=Math.max(Q[0],P[0][0]+18);
+  if(o.name) s+=nameTag(o.name, tx+6, Q[1]+10, 18);
+  if(o.num) s+=numCandle(o.num, P[0][0], P[0][1]+10, o.nc);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -24 240 204">${s}</svg>`; }
+function thumb(k){ const D={kapkeyk:['vanil','binafsha','oq',['kokmeva','barg','gul']],rulet:['limon','oq','havo',['limon','barg']],bolak:['shokolad','shokolad','pushti',['gilos'],1],ekler:['shokolad','oq','pushti',['gilos'],1],vafli:['vanil','oq','pushti',['qulupnay','qulupnay','qulupnay']],biskvit:['vanil','pushti','pushti',['qulupnay']],makaron:['qulupnay','oq','havo',['gul']],donut:['vanil','pushti','oq',[],1],muzqaymoq:['shokolad','oq','havo',['gilos']],puding:['vanil','shokolad','yashil',['qulupnay','barg']],chizkeyk:['kokmeva','oq','oq',['kokmeva','barg']],tart:['vanil','limon','pushti',['qulupnay','kokmeva','barg']],quymoq:['vanil','shokolad','havo',['kokmeva','qulupnay']],parfe:['qulupnay','oq','yashil',['qulupnay','barg']],mochi:['qulupnay','oq','yashil',['gul']],brauni:['shokolad','oq','pushti',['gilos'],1],pechene:['shokolad','oq','havo',[]],beze:['qulupnay','oq','havo',['kokmeva']],jele:['qulupnay','oq','oq',['gilos']],profiterol:['vanil','shokolad','pushti',['gilos'],1],napoleon:['vanil','oq','yashil',['qulupnay']],keks:['kokmeva','oq','pushti',['kokmeva']],tiramisu:['vanil','oq','oq',['barg']],sinnabon:['vanil','oq','havo',[]],minitort:['qulupnay','oq','pushti',['qulupnay','gul']],pannakotta:['qulupnay','oq','havo',['kokmeva','barg']],medovik:['vanil','oq','yashil',['gul']],kruassan:['vanil','shokolad','pushti',[]],kartoshka:['shokolad','oq','havo',['gilos']],kanele:['vanil','oq','pushti',['barg']]}[k]||['vanil','oq','pushti',[]];
+  return {k,taste:D[0],cream:D[1],plate:D[2],tops:D[3],spr:D[4]?'rangli':''}; }
+function small(o){ const c=clean(o); LASTP=null; SPR_T=c.spr||'rangli'; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 30 160 140">${SW[c.k].draw({...c,spr:!!c.spr,num:''})}</svg>`; }
+return {SW,TASTE,CREAM,PLATE,TOP,TOPS,SPR,NUMC,clean,render,thumb,small,ORDER:Object.keys(SW)};
+})();
+
+/* =========================================================
+   SHIRINLIKLAR VITRINASI (tort o'rniga) — 30 xil shirinlik, qutichaga 3 tagacha
+   ========================================================= */
+const SWT_MAX=3;
+function swtList(it){ return it&&Array.isArray(it.list) ? it.list.slice(0,SWT_MAX).map(SWEETS.clean) : []; }
+function swtNames(it){ return swtList(it).map(o=>SWEETS.SW[o.k].n).join(', '); }
+const SWT_TABS=[['taste',"Ta'mi"],['cream','Krem'],['tops','Bezak'],['spr','Sepma'],['plate','Likopcha'],['num','Raqam'],['name','Ism']];
+function openSweets(){
+  let box=swtList(state.draft.items.sweets);
+  const draw=()=>{
+    openSheet(`<h3>Shirinliklar vitrinasi</h3><p class="gx-hint" style="margin-top:2px">Shirinlikni tanlab bezating. Qutichaga ${SWT_MAX} tagacha sig'adi</p>
+      <div class="sw-box">${[0,1,2].map(i=>box[i]?`<button class="sw-slot full" data-b="${i}">${SWEETS.small(box[i])}</button>`:`<div class="sw-slot"><span>${i+1}</span></div>`).join('')}</div>
+      <div class="sw-grid">${SWEETS.ORDER.map(k=>`<button class="sw-it" data-k="${k}">${SWEETS.small(SWEETS.thumb(k))}<span>${SWEETS.SW[k].n}</span></button>`).join('')}</div>
+      <button class="btn" id="swSave" style="margin-top:14px;${box.length?'':'opacity:.45'}">Saqlash</button>${gxDelBtn('sweets')}`);
+    document.querySelectorAll('#sheet .sw-it').forEach(b=>b.onclick=()=>{ sClick(); if(box.length>=SWT_MAX){ toast("Quticha to'ldi 🙂"); return; } edit(SWEETS.thumb(b.dataset.k),-1); });
+    document.querySelectorAll('#sheet .sw-slot.full').forEach(b=>b.onclick=()=>{ sClick(); const i=+b.dataset.b; edit(box[i],i); });
+    document.getElementById('swSave').onclick=()=>{ if(!box.length){ toast('Avval shirinlik tanlang 🙂'); return; } gxSaved('sweets',{list:box}); };
+    gxBindDel('sweets'); };
+  const edit=(o,idx)=>{ const c=SWEETS.clean(o); let tab='taste';
+    openSheet(`<h3>${SWEETS.SW[c.k].n}</h3><div class="sw-prev" id="swPrev"></div>
+      <div class="ctabs sw-tabs">${SWT_TABS.map(([t,n])=>`<button class="ctab" data-t="${t}">${n}</button>`).join('')}</div><div id="swPanel"></div>
+      <button class="btn" id="swOk" style="margin-top:14px">${idx<0?'Qutichaga solish':'Saqlash'}</button>
+      ${idx>=0?`<button class="btn ghost" id="swRm" style="margin-top:10px">Qutichadan olish</button>`:''}<button class="btn ghost" id="swBack" style="margin-top:10px">‹ Vitrinaga</button>`);
+    const prev=()=>{ document.getElementById('swPrev').innerHTML=SWEETS.render(c); };
+    const sws=(obj,key,cur)=>Object.keys(obj).map(id=>{ const v=obj[id]; const col=v.b||v.c; return `<button class="sw-sw${cur===id?' sel':''}" data-${key}="${id}"><i style="background:${col}"></i><small>${v.n}</small></button>`; }).join('');
+    const panel=()=>{ document.querySelectorAll('#sheet .sw-tabs .ctab').forEach(b=>b.classList.toggle('sel',b.dataset.t===tab));
+      const P=document.getElementById('swPanel'); let h='';
+      if(tab==='taste') h=`<div class="sw-row6">${sws(SWEETS.TASTE,'v',c.taste)}</div>`;
+      if(tab==='cream') h=`<div class="sw-row6">${sws(SWEETS.CREAM,'v',c.cream)}</div>`;
+      if(tab==='plate') h=`<div class="sw-row4">${sws(SWEETS.PLATE,'v',c.plate)}</div>`;
+      if(tab==='tops') h=`<p class="gx-hint" style="margin:0 0 8px">3 tagacha tanlang</p><div class="sw-tops">${Object.keys(SWEETS.TOP).map(t=>{ const n=c.tops.indexOf(t); return `<button class="sw-top${n>=0?' sel':''}" data-t2="${t}"><svg viewBox="-24 -36 48 50">${SWEETS.TOP[t](0,0,1)}</svg><small>${SWEETS.TOPS[t]}</small></button>`; }).join('')}</div>`;
+      if(tab==='spr') h=`<div class="sw-row4">${[['',"Yo'q"],...Object.entries(SWEETS.SPR)].map(([t,n])=>`<button class="sw-opt${c.spr===t?' sel':''}" data-s="${t}">${n}</button>`).join('')}</div>`;
+      if(tab==='num') h=`<input class="sw-in" id="swNum" inputmode="numeric" maxlength="2" placeholder="Masalan: 21" value="${esc(c.num)}"><div class="sw-row7" style="margin-top:12px">${Object.keys(SWEETS.NUMC).map(id=>`<button class="sw-sw${c.nc===id?' sel':''}" data-nc="${id}"><i style="background:${SWEETS.NUMC[id].c}"></i><small>${SWEETS.NUMC[id].n}</small></button>`).join('')}</div>`;
+      if(tab==='name') h=`<input class="sw-in" id="swName" maxlength="12" placeholder="Ism (yorliqqa yoziladi)" value="${esc(c.name)}"><p class="gx-hint" style="margin-top:8px">Ism shirinlikka qistirilgan yorliqda turadi</p>`;
+      P.innerHTML=h;
+      P.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ sClick(); c[tab]=b.dataset.v; prev(); panel(); });
+      P.querySelectorAll('[data-t2]').forEach(b=>b.onclick=()=>{ sClick(); const t=b.dataset.t2, i=c.tops.indexOf(t);
+        if(i>=0) c.tops.splice(i,1); else { if(c.tops.length>=3){ toast('3 tagacha bezak 🙂'); return; } c.tops.push(t); } prev(); panel(); });
+      P.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ sClick(); c.spr=b.dataset.s; prev(); panel(); });
+      P.querySelectorAll('[data-nc]').forEach(b=>b.onclick=()=>{ sClick(); c.nc=b.dataset.nc; prev(); panel(); });
+      const ni=document.getElementById('swNum'); if(ni) ni.oninput=()=>{ ni.value=ni.value.replace(/\D/g,'').slice(0,2); c.num=ni.value; prev(); };
+      const nm=document.getElementById('swName'); if(nm) nm.oninput=()=>{ c.name=nm.value.slice(0,12); prev(); };
+    };
+    document.querySelectorAll('#sheet .sw-tabs .ctab').forEach(b=>b.onclick=()=>{ sClick(); tab=b.dataset.t; panel(); });
+    document.getElementById('swOk').onclick=()=>{ sClick(); const v=SWEETS.clean(c); if(idx<0) box.push(v); else box[idx]=v; draw(); };
+    const rm=document.getElementById('swRm'); if(rm) rm.onclick=()=>{ sClick(); box.splice(idx,1); draw(); };
+    document.getElementById('swBack').onclick=()=>{ sClick(); draw(); };
+    prev(); panel(); };
+  loadFonts(); draw();
+}
+GIFT_OPEN.sweets=()=>openSweets();
+let _swIcon=null;
+function swIcon(){ if(_swIcon) return _swIcon; const S=SWEETS, d=(k,o)=>S.SW[k].draw(S.clean({k,...o}));
+  _swIcon=`<svg viewBox="0 0 120 92"><g transform="translate(-6 -4) scale(.5)">${d('kapkeyk',{taste:'vanil',cream:'binafsha',plate:'pushti',tops:['gilos']})}</g><g transform="translate(50 26) scale(.36)">${d('makaron',{taste:'qulupnay',cream:'oq',plate:'havo',tops:[]})}</g><g transform="translate(40 44) scale(.3)">${d('donut',{cream:'pushti',plate:'oq'})}</g></svg>`; return _swIcon; }
+if(!ITEM_ORDER.includes('sweets')) ITEM_ORDER.splice(Math.max(0,ITEM_ORDER.indexOf('cake')),0,'sweets');
+{ const i=GUEST_ORDER.indexOf('cake'); if(i>=0) GUEST_ORDER.splice(i,1,'sweets'); else if(!GUEST_ORDER.includes('sweets')) GUEST_ORDER.push('sweets'); }
+Object.assign(GUEST_NAMES,{sweets:'Shirinliklar'});
+Object.assign(GIVE_SUB,{sweets:n=>`${n} ta quticha`});
+Object.assign(GIVE_BG,{sweets:'#F5E1E5'});
+COLLECT.sweets={n:'Shirinliklar', bg:COLLECT.cake.bg, ink:COLLECT.cake.ink, svg:COLLECT.cake.svg};
+const _kindLabelSW=kindLabel; kindLabel=function(k){ return k==='sweets'?'Shirinliklar':_kindLabelSW(k); };
+const _itemLineSW=itemLine; itemLine=function(k,it){ if(k==='sweets'){ const L=swtList(it); return `${L.length} ta shirinlik · ${esc(swtNames(it))}`; } return _itemLineSW(k,it); };
 
 (async function init(){
   if(tg){ try{ tg.ready(); tg.expand(); tg.BackButton.onClick(()=>{ sClick(); if(document.getElementById('sheetBg').classList.contains('show')) closeSheet(); else back(); }); }catch(e){} }
